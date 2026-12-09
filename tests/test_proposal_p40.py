@@ -7,6 +7,8 @@ import torch
 from torch import nn
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import train_proposal_p40 as p
+import summarize_proposal_p40 as summary
+import json
 
 class Tiny(nn.Module):
     def __init__(self):
@@ -72,4 +74,32 @@ def test_common_recipe_and_cosine_are_identical_and_do_not_restart():
     assert {k:v for k,v in c.items() if k not in ('arm','stages')}=={k:v for k,v in g.items() if k not in ('arm','stages')}
     assert p.lr_factor(0)==1 and p.lr_factor(129)==.1
     assert p.lr_factor(24)>p.lr_factor(25)>p.lr_factor(49)>p.lr_factor(50)>p.lr_factor(79)>p.lr_factor(80)
+
+def complete_fixture(tmp_path):
+    from proposal_p3_utils import score_points
+    rows=[]
+    for i in range(522):
+        points=[(10+5*j,10) for j in range(10)]
+        gt=[(4 if i<11 else 1,point,True,10) for point in points]
+        row=score_points(points,gt);row.update(image=i,tissue='Lung');rows.append(row)
+    for seed in (19,1):
+        for arm in ('C','G'):
+            run=tmp_path/f'{arm}_s{seed}';run.mkdir()
+            (run/'complete.json').write_text(json.dumps(dict(epochs=130,exit_code=0,last_final_model_equal=True,final_reload_equal=True)))
+            (run/'manifest.json').write_text(json.dumps(dict(config=p.run_config(arm,seed),fit=[522],audit=list(range(522)),cohort_sha256='same',weights_sha256='same',input_sha256={'fold1':'same'})))
+            (run/'evaluation.json').write_text(json.dumps(rows))
+    return tmp_path
+
+def test_summarizer_uses_original_paired_rule_and_rejects_provenance_mismatch(tmp_path):
+    root=complete_fixture(tmp_path)
+    result=summary.summarize(root)
+    assert result['decision']['pass'] is False
+    assert result['decision']['details']['19']['delta']==0
+    path=root/'G_s1'/'manifest.json';manifest=json.loads(path.read_text());manifest['cohort_sha256']='different';path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError,match='paired provenance'):summary.summarize(root)
+
+def test_summarizer_rejects_partial_or_wrong_epoch_endpoints(tmp_path):
+    run=tmp_path/'C_s19';run.mkdir()
+    (run/'complete.json').write_text(json.dumps(dict(epochs=81,exit_code=0,last_final_model_equal=True,final_reload_equal=True)))
+    with pytest.raises(ValueError,match='endpoint'):summary.summarize(tmp_path)
 
