@@ -156,3 +156,27 @@ def test_binned_reliability_structure():
     assert len(out['development']['by_quality']) == 10
     assert len(out['development']['by_support']) == 15
     assert len(out['development']['by_max_score']) == 9
+
+
+def test_pareto_aggregate_keys_and_render_d39(tmp_path):
+    from diagnose_extra_points_and_supplement_d39 import aggregate, render_d39, score_points
+
+    inst, typ, expected, gt = _synthetic_mask_and_gt()
+    oid_map = build_oid_map(inst, typ, expected)
+    pts = [(20.0, 20.0), (40.5, 40.0), (5.0, 5.0)]
+    per_img = [dict(image=0, tissue="Breast", **score_points(pts, gt))]
+    rates = aggregate(per_img)
+    assert set(("precision", "recall", "dead_recall")).issubset(rates.keys())
+    assert np.isclose(rates["recall"], 1.0)
+    assert np.isclose(rates["precision"], 2.0 / 3.0)
+    assert np.isclose(rates["dead_recall"], 1.0)
+
+    img = np.full((64, 64, 3), 200, dtype=np.uint8)
+    out_png = tmp_path / "d39_test.png"
+    render_d39(
+        img, gt, inst, oid_map,
+        [("Original", [(40.0, 40.0)]), ("P38", pts), ("Supp1", pts), ("Supp2", pts)],
+        out_png,
+        "D39 unit render",
+    )
+    assert out_png.is_file() and out_png.stat().st_size > 1000

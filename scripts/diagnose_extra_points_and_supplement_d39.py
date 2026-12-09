@@ -695,7 +695,7 @@ def evaluate_development(p36_folder, p38_folder, out, selection, sel_cal_records
                 cnts = {k: int(sum(r[k] for r in per_img)) for k in COUNTS}
                 rates = aggregate(per_img)
                 grid_rows.append(dict(**cand, added_points=int(added_pts), **cnts,
-                                      precision=rates['precision'], recall=rates['overall_recall'],
+                                      precision=rates['precision'], recall=rates['recall'],
                                       dead_recall=rates['dead_recall']))
             pareto[mode] = grid_rows
 
