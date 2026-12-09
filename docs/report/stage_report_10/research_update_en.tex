@@ -1,0 +1,232 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[margin=18mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+
+\usepackage{graphicx,booktabs,amsmath,xcolor,pgfplots,hyperref}
+\pgfplotsset{compat=1.18}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\emergencystretch=3em
+\begin{document}
+\section*{Research update: optimization, localization and candidate utility}
+December 9, 2026. This report selects the most informative earlier experiments and completes the P40 and D39 analyses. The principal result is a sharper separation of three problems: detecting a nucleus, placing its center within three pixels, and deciding whether an additional candidate improves the existing prediction set.
+
+P40 completed four independent 130-epoch runs. Progressive unfreezing lost 480/347 total matches and increased unmatched points by 202/260. Interior Dead matches changed by -2/+6. D39 completed on the CPU allocation, with eight detectors, eight fixed figures and 100 preserved files verified. Its preservation-plus-addition rules lost zero previously matched nuclei, while the added candidates still reduced precision.
+
+The frozen point-development scope is fold 1: 2,134 training and 522 development images; 12,250 development nuclei, including 145 interior Dead nuclei in 11 images. Dead includes apoptotic and necrotic nuclei. One-to-one matching uses a three-pixel radius; the P40 decoder threshold is 0.5. All formal outputs use the final epoch-130 model.
+
+The original decision requires both seeds, Dead recall at least 0.60, a gain at least 0.05 with a positive lower bootstrap bound, precision at least 0.75, and recall/precision deterioration no greater than 0.02. P40 and all D39 paired decisions are false. The following analyses retain those rules.
+
+
+\clearpage
+\section*{Earlier experiments form the control chain}
+\begin{center}\small\begin{tabular}{lll}\toprule
+Experiment & Intervention & Observation\\\midrule
+P15 & Translation during training & Dead -28/-13 at threshold .5\\
+P22 & All 24 vs last 12 blocks & Dead +18/+20; precision 72.84/73.36\%\\
+P34 & Frozen detector + offset readout & Gains 158-172; losses 158-182 (first 3)\\
+P35 & Sixteen patch-grid alignments & 11-14\% never; 51-61\% some alignments\\
+P36 & Training-selected low-score rules & Translation Dead 101/99 vs 44/44\\
+P38 & Six-feature candidate quality & Removes 676/377 extra vs support\\
+\bottomrule\end{tabular}\end{center}
+P15 asked whether training with random translations would reduce dependence on the 16-pixel token grid. It retained the original 256-pixel input and detection head. At the original 0.5 threshold, interior Dead matches fell by 28/13. Later low-score analysis found a different pattern: the translated detector produced useful weak candidates. This makes it an informative control for representation stability versus score calibration.
+
+P22 varied encoder adaptation depth alone: all 24 blocks versus the final 12, with the original learning rate. It added 18/20 interior Dead matches and 738/753 total matches, while removing 250/211 unmatched points. This consistent paired signal motivated the optimization study, but its absolute Dead recall and precision remained below the fixed requirements. P40 adds a fresh shared-head-warmup comparison rather than treating P22 as an identical control.
+
+P34 kept the P22 detectors frozen and fitted a 73,986-parameter offset readout. Training localization reached 99.4-99.8\% within three pixels, while development localization was 71-81\%. Moving points gained and lost similar numbers of matches. The completed seed-1 recovery confirms that a strong training readout alone does not guarantee better retained development points.
+
+P35 applied sixteen fixed alignments to the same frozen model. Interior training nuclei were matched at 97.4-99.2\% in their trained alignment but only 67.1-72.6\% at the other fifteen; development values were 61-68\% in both conditions. This directly measures alignment sensitivity. Averaging score maps at threshold 0.5 suppressed many peaks, leading P36 to select score and point-group rules on translated training images.
+
+P36 selected a 0.2 threshold and consensus rules using training images before development evaluation. Translation-trained detectors then matched 101/99 interior Dead nuclei versus 44/44 at 0.5, with precision 66.04/66.50\%. The increased recall identifies usable weak responses; its precision cost motivates candidate discrimination. D37 subsequently replayed the same decoders to separate alignment-sensitive and low-score misses.
+
+P38 fitted six-feature candidate quality on 120 training images and selected rules on a separate 120. Quality filtering reduced unmatched points by 676/377 relative to support filtering in translation-trained detectors, improving precision to 71.99/70.17\%. Replacing predictions could still remove valid original matches, and all-layer quality filtering added extra points. D39 directly tests retention and marginal utility while attributing extra points to native masks.
+
+D32 found that development matches were displaced from annotated centers by a median 1.41 pixels, versus 0 in the selected training images. The loss calculation predicted that position uncertainty can depress an exact-center peak. These two observations motivated offset and alignment controls, but neither identifies a complete causal mechanism.
+
+P34 all-layer seed 1 has since been fully evaluated: original 7,933 matches and 84 interior Dead, versus moved-and-merged 7,909 matches and 83 Dead; 142 gained and 166 lost. This supersedes the earlier pending status. P35/P36 show that alignment and score selection materially change the retained point set. P38 improves candidate ranking, but leaves the rare-class precision trade-off unresolved.
+
+
+\clearpage
+\section*{P40: completed paired results}
+C denotes one-step all-layer unfreezing; G denotes progressive unfreezing. Seeds are 19 and 1.
+
+\begin{center}\small\begin{tabular}{lllllll}\toprule
+Run & Match & Extra & Recall \% & Prec. \% & Dead & Train \%\\\midrule
+C s19 & 7593 & 2930 & 61.98 & 72.16 & 70/145 & 98.31\\
+G s19 & 7113 & 3132 & 58.07 & 69.43 & 68/145 & 94.00\\
+C s1 & 7518 & 2857 & 61.37 & 72.46 & 64/145 & 98.49\\
+G s1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
+\bottomrule\end{tabular}\end{center}
+Both progressive runs have lower training recall (94.00/94.42\% versus 98.31/98.49\%) and lower development recall. The observed deficit is therefore broader than a training-to-development gap. It is consistent with less effective adaptation in this schedule; a claim that staging prevents overfitting is not supported by these endpoints.
+
+The total matched count falls in all 19 tissues for seed 19; in seed 1 it falls in 17 tissues, is equal in Ovarian tissue and increases by two in Kidney. Breast and Colon account for 244/189 of the lost matches. These are descriptive counts, not separately selected tissue endpoints.
+
+\begin{center}\small\begin{tabular}{llll}\toprule
+Image & Tissue & Dead support & Seed1 change\\\midrule
+178 & Breast & 1 & 0\\
+776 & Colon & 7 & 4\\
+1025 & Lung & 25 & -1\\
+1037 & Lung & 20 & 0\\
+1038 & Lung & 15 & 0\\
+1482 & Colon & 49 & 6\\
+1756 & Cervix & 15 & -1\\
+2076 & Esophagus & 8 & -2\\
+2482 & Stomach & 3 & 0\\
+2485 & Stomach & 1 & 0\\
+2587 & Uterus & 1 & 0\\
+\bottomrule\end{tabular}\end{center}
+Seed 1 adds ten Dead matches in the two Colon images and loses four elsewhere, giving a net gain of six. Seed 19 gains four in Cervix 1756 but loses four in Esophagus 2076. The small number of positive images limits how broadly these rare-class patterns can be generalized.
+
+
+\clearpage
+\section*{The schedule changes the amount and timing of adaptation}
+\begin{center}\small\begin{tabular}{llll}\toprule
+Blocks & C epochs/steps & G epochs/steps & G/C LR sum\\\midrule
+0-11 & 105 / 14070 & 50 / 6700 & 21.25\%\\
+12-19 & 105 / 14070 & 80 / 10720 & 56.25\%\\
+20-23 & 105 / 14070 & 105 / 14070 & 100\%\\
+\bottomrule\end{tabular}\end{center}
+The early twelve blocks are first activated at epoch 81, when their learning rate is 3.84e-6; the one-step control begins at epoch 26 with 9.19e-6. Under the unchanged global cosine schedule, the sum of early-block learning rates over updates is only 21.25\% of the control. This sum describes exposure, not actual parameter movement or a causal attribution.
+
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.94\linewidth,height=7cm,xlabel={Epoch},ylabel={Training loss},legend style={at={(.5,-.25)},anchor=north,legend columns=2},grid=major,ymin=0,ymax=3.2]
+\addplot[color=blue,thick] coordinates {(1,3.002529) (2,2.424891) (3,2.128409) (4,2.013628) (5,1.961771) (6,1.867398) (7,1.79334) (8,1.811804) (9,1.915543) (10,1.663358) (11,1.694301) (12,1.668063) (13,1.650961) (14,1.615339) (15,1.569244) (16,1.560194) (17,1.577759) (18,1.532422) (19,1.54176) (20,1.543637) (21,1.510008) (22,1.490059) (23,1.470719) (24,1.470077) (25,1.449493) (26,1.44718) (27,1.403862) (28,1.380597) (29,1.358707) (30,1.32653) (31,1.307379) (32,1.275768) (33,1.278351) (34,1.23164) (35,1.205888) (36,1.171287) (37,1.147167) (38,1.108147) (39,1.071162) (40,1.02591) (41,0.9936532) (42,0.9556098) (43,0.9141833) (44,0.8789621) (45,0.8336062) (46,0.8050156) (47,0.7573548) (48,0.7207197) (49,0.6848186) (50,0.6609877) (51,0.623506) (52,0.5858703) (53,0.5651631) (54,0.5344243) (55,0.5179217) (56,0.5050431) (57,0.4689378) (58,0.4592173) (59,0.4336772) (60,0.4263445) (61,0.3927842) (62,0.3867616) (63,0.3653893) (64,0.3458797) (65,0.339977) (66,0.3262555) (67,0.3101729) (68,0.300628) (69,0.2895269) (70,0.2721591) (71,0.2721702) (72,0.2596019) (73,0.2517757) (74,0.2425907) (75,0.2272573) (76,0.2220136) (77,0.2156808) (78,0.2062217) (79,0.193215) (80,0.1907726) (81,0.1837707) (82,0.179671) (83,0.1697067) (84,0.1649709) (85,0.1604938) (86,0.159787) (87,0.1508033) (88,0.1477898) (89,0.1380788) (90,0.1334424) (91,0.1312031) (92,0.1305577) (93,0.1305208) (94,0.1200545) (95,0.116291) (96,0.1139543) (97,0.1069869) (98,0.1040309) (99,0.09704713) (100,0.0977108) (101,0.09200734) (102,0.09321078) (103,0.08970927) (104,0.08390577) (105,0.08636287) (106,0.08332663) (107,0.0782565) (108,0.07553833) (109,0.07250186) (110,0.07601676) (111,0.07262152) (112,0.07055644) (113,0.06615725) (114,0.06393114) (115,0.06186236) (116,0.06011502) (117,0.06128841) (118,0.06043942) (119,0.0574907) (120,0.05571318) (121,0.0541054) (122,0.05248814) (123,0.05447358) (124,0.05222724) (125,0.05109641) (126,0.05012188) (127,0.05073865) (128,0.04777423) (129,0.04462835) (130,0.04682218)};\addlegendentry{C}
+\addplot[color=orange,thick] coordinates {(1,3.003267) (2,2.367587) (3,2.25256) (4,2.04942) (5,1.940279) (6,1.981456) (7,1.810261) (8,1.770977) (9,1.742429) (10,1.696506) (11,1.640487) (12,1.628999) (13,1.622992) (14,1.625686) (15,1.59083) (16,1.602847) (17,1.621962) (18,1.54336) (19,1.572222) (20,1.525859) (21,1.530159) (22,1.500304) (23,1.488518) (24,1.482498) (25,1.462754) (26,1.444149) (27,1.439905) (28,1.423283) (29,1.429832) (30,1.422658) (31,1.40518) (32,1.382397) (33,1.384247) (34,1.371653) (35,1.354023) (36,1.335937) (37,1.356268) (38,1.33529) (39,1.320779) (40,1.324461) (41,1.297448) (42,1.29249) (43,1.2708) (44,1.269782) (45,1.243448) (46,1.23052) (47,1.217526) (48,1.195862) (49,1.189657) (50,1.168574) (51,1.156796) (52,1.122143) (53,1.090809) (54,1.060862) (55,1.036182) (56,1.017625) (57,0.9814205) (58,0.9440885) (59,0.9138858) (60,0.8878604) (61,0.8565974) (62,0.8305704) (63,0.7976668) (64,0.762851) (65,0.7447604) (66,0.7119228) (67,0.6944691) (68,0.6735228) (69,0.6496298) (70,0.6278685) (71,0.6083787) (72,0.588194) (73,0.5767621) (74,0.5555786) (75,0.5330463) (76,0.513585) (77,0.5045182) (78,0.482733) (79,0.4647259) (80,0.4616371) (81,0.4418081) (82,0.4312255) (83,0.4152338) (84,0.4088698) (85,0.3891894) (86,0.3804301) (87,0.3773922) (88,0.3578382) (89,0.3506328) (90,0.3353932) (91,0.3264425) (92,0.3211056) (93,0.3175208) (94,0.3061914) (95,0.3003653) (96,0.2881611) (97,0.2743976) (98,0.269129) (99,0.2599031) (100,0.2539053) (101,0.2463059) (102,0.2401397) (103,0.2401592) (104,0.2276004) (105,0.2273081) (106,0.2204921) (107,0.2133715) (108,0.2047875) (109,0.1995459) (110,0.2013668) (111,0.194309) (112,0.1918562) (113,0.1820148) (114,0.1777913) (115,0.1792955) (116,0.1704161) (117,0.1727961) (118,0.1686399) (119,0.1652051) (120,0.1604997) (121,0.1561233) (122,0.1531211) (123,0.1583398) (124,0.1503021) (125,0.1482694) (126,0.1443483) (127,0.1449168) (128,0.1390297) (129,0.1389479) (130,0.1367661)};\addlegendentry{G}
+\end{axis}\end{tikzpicture}\end{center}
+Training-only elapsed time was 1.11/1.34 hours for C/G seed 19 and 1.33/1.49 for seed 1. Shared load, checkpoint time and evaluation time differ; these observations do not isolate an intrinsic speed advantage.
+
+
+\clearpage
+\section*{Colon 776: gains and losses within one fixed image}
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/p40_C_19_776.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/p40_G_19_776.png}
+\\Image 776 (Colon): C/G, seed 19
+\end{center}
+The panels retain the original annotations: green means matched, red missed and orange an unmatched prediction. All coordinates below are (row, column) in native 256-pixel images.
+
+\begin{center}\small\begin{tabular}{lllll}\toprule
+Object & Center & C distance & G distance & Outcome\\\midrule
+9, Dead & (205,201) & 37.01 & 2.00 & Gained\\
+11, Dead & (230,19) & 64.40 & 1.41 & Gained\\
+10, Dead & (231,172) & 3.00 & 40.46 & Lost\\
+3, Inflammatory & (99,144) & 2.24 & 3.61 & Lost\\
+\bottomrule\end{tabular}\end{center}
+The two gained Dead nuclei have no nearby original point under C; G adds a point near each center. Object 10 loses a nearby point entirely, whereas inflammatory object 3 crosses the three-pixel matching boundary. Thus this image includes both response changes and localization changes. Saved point coordinates establish these outcomes; score-map differences were not saved for this experiment.
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/p40_C_1_776.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/p40_G_1_776.png}
+\\Image 776 (Colon): C/G, seed 1
+\end{center}
+Seed 1 changes this image from zero to four matched interior Dead nuclei. The individual outcomes across seeds differ, which explains why a single attractive image is insufficient for the overall schedule conclusion.
+
+
+\clearpage
+\section*{Lung 1037: distinguish a displaced point from an absent point}
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/p40_C_19_1037.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/p40_G_19_1037.png}
+\\Image 1037 (Lung): C/G, seed 19
+\end{center}
+\begin{center}\small\begin{tabular}{llll}\toprule
+Object & Center & C distance & G distance\\\midrule
+79, Dead & (244,221) & 12.08 & 2.83\\
+63, Dead & (67,158) & 1.00 & 19.80\\
+71, Dead & (170,23) & 1.41 & 21.02\\
+35, Connective & (24,196) & 3.00 & 4.00\\
+\bottomrule\end{tabular}\end{center}
+Dead object 79 is gained; objects 63 and 71 are lost with the nearest retained point almost twenty pixels away. Connective object 35 instead remains close but falls outside the fixed radius. These measured distances support different follow-up questions for score formation and localization. They do not establish a morphology-based cause.
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/p40_C_1_1037.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/p40_G_1_1037.png}
+\\Image 1037 (Lung): C/G, seed 1
+\end{center}
+Seed 1 has the same total of twelve matched interior Dead nuclei under both arms, yet the full image loses matches from other classes. Counts by class and object identity therefore complement the aggregate Dead endpoint.
+
+
+\clearpage
+\section*{D39: extra predictions occupy several different locations}
+D39 replays preserved P36 point records. Earlier P22 results use their original saved evaluations; these distinct numerical sources retain separate provenance.
+
+\begin{center}\small\begin{tabular}{lllll}\toprule
+Model & Extra & Unmatched mask & Matched mask & Outside\\\midrule
+P22 M s19 & 2966 & 1796 & 14 & 1156\\
+P22 M s1 & 2871 & 1714 & 15 & 1142\\
+P15 J s19 & 740 & 501 & 0 & 239\\
+P15 J s1 & 725 & 495 & 0 & 230\\
+\bottomrule\end{tabular}\end{center}
+Across all eight original detectors, 59.7-68.3\% of unmatched predictions lie in an annotated nucleus mask with no uniquely matched point. They are nuclear-region responses that fail the three-pixel center criterion. Outside-mask predictions are outside the annotation coverage; without independent annotation, their biological identity remains unresolved.
+
+Replacing the all-layer model predictions with P38-quality-selected groups increases duplicates: 594/472 extra points lie inside already matched masks, versus 14/15 in the original outputs. This counts a measurable duplication mechanism rather than treating all extra points as background.
+
+The mask attribution uses GT only for diagnosis. No mask-based filter is applied at inference. The analysis preserves original center definitions, one-to-one matching and all eight detector identities.
+
+
+\clearpage
+\section*{Ranking quality persists while reliability changes}
+\begin{center}\small\begin{tabular}{lllll}\toprule
+Model & Train AUC & Dev AUC & Top train \% & Top dev \%\\\midrule
+P22 M s19 & 0.883 & 0.863 & 97.67 & 92.13\\
+P22 M s1 & 0.886 & 0.861 & 98.35 & 92.64\\
+P15 J s19 & 0.931 & 0.886 & 98.25 & 87.34\\
+P15 J s1 & 0.935 & 0.888 & 98.13 & 87.34\\
+\bottomrule\end{tabular}\end{center}
+AUC measures whether a matched candidate tends to receive a higher score than an unmatched candidate. In the translation-trained detector it remains about 0.886-0.888 on development images. Yet candidates with quality score 0.9-1.0 match at 98.1-98.3\% on selection images and only 87.34\% on development images; the mean predicted score stays near 0.954 in both.
+
+The same high-score development bin lies inside some GT mask at 96.25-96.36\%. This separates nuclear presence from precise center matching: many high-score groups occupy nuclei while their representative positions miss the center criterion. AUC alone cannot certify a transferable precision threshold.
+
+
+\clearpage
+\section*{Preserving detections succeeds; additions exceed the precision budget}
+\begin{center}\small\begin{tabular}{llllll}\toprule
+Model & Added & Gained & Lost & Dead+ & Precision \%\\\midrule
+P15 J s19 & 5517 & 3125 & 0 & 53 & 71.60\\
+P15 J s1 & 6308 & 3475 & 0 & 54 & 69.41\\
+P22 M s19 & 0 & 0 & 0 & 0 & 72.90\\
+P22 M s1 & 0 & 0 & 0 & 0 & 73.43\\
+\bottomrule\end{tabular}\end{center}
+The primary seven-feature marginal-utility rule selects a threshold on training images under an 80\% combined-precision constraint. Its development precision is 71.60/69.41\% for the translation-trained detectors; 53/54 extra interior Dead nuclei are matched and no original match is lost. The new candidates match only 56.64/55.09\%. For all-layer detectors, this rule chooses no additions, leaving the original 72.90/73.43\% precision.
+
+\[\frac{M+t}{N+a}\ge q\quad\Longleftrightarrow\quad t-qa\ge qN-M.\]
+Here M/N is the original precision, a the added points, and t the net new matches. At q=0.75, the translation-trained seed-19 detector starts with a surplus of 637.75 matches. Its additions consume 1,012.75 of that budget, leaving a deficit of 375. Seed 1 leaves a deficit of 649.75. This is an algebraic description of the frozen outputs, not a new threshold selection.
+
+Therefore retention fixes deletion, but does not fix addition quality. For a detector already below 75\%, retaining everything and appending candidates with less than 75\% precision cannot cross that floor. Coordinate improvement or independent rejection evidence must address the remaining deficit.
+
+
+\clearpage
+\section*{Fixed-object checks explain what retention changes}
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/colon10_original.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/colon10_replacement.png}
+\\Colon 1482: original / P38 replacement
+\end{center}
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/colon10_support.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/colon10_marginal.png}
+\\Preserve + support / preserve + marginal utility
+\end{center}
+Colon object 10 is at (81,44). Its nearest original point is 47.71 pixels away. Replacement leaves it missed (15.87 pixels); preservation plus support finds it at 1.69 pixels; the seven-feature marginal rule still misses it. Object 7 at (141,65) is recovered by all three candidate methods, while object 51 at (145,86) remains missed. These outcomes show both retained valid detections and unrecovered candidate utility.
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/lung78_original.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/lung78_replacement.png}
+\\Lung 1037 object78: original / replacement
+\end{center}
+For the all-layer detector, Lung object 78 at (222,125) has an original point on its annotated center; replacement moves its nearest retained point to 22.72 pixels. Both preserve-and-add rules retain its original match. The images show point-set changes, not a biological diagnosis.
+
+
+\clearpage
+\section*{What to resolve before another training comparison}
+Formal P40 losses differ during the common head-only epochs: maximum absolute epoch-loss differences are 0.1731/0.2234. Image shuffling and geometric/photometric augmentation are indexed by seed, epoch and image; the new probe verified repeated augmented input and target bytes exactly. Both initialized and final-model probes repeated a fixed forward/gradient calculation exactly within each numerical mode, with no optimizer step and unchanged model tensors.
+
+The trained model gives different forward and gradient values after switching deterministic algorithms, showing that the numerical mode matters. A separate four-process trajectory probe reproduced head-state divergence at update 8 under default numerics, with equal initial states and augmented batches. Deterministic algorithms produced identical states for all ten updates. This directly establishes short-trajectory numerical variability; the responsible operator and full-epoch effect still require localization. The formal recipe outcomes remain preserved.
+
+Priority 1 is a bounded, separate-process trajectory diagnostic: record initial full state, exact augmented batch bytes, model state after each update, numerical flags and shared-GPU resource conditions, and identify the first divergence. The completed ten-update comparison now supplies this first checkpoint; any longer check must retain the same fixed protocol and budget. The completed P40 models are preserved and are not retrained by this report.
+
+Priority 2 is to separate presence and location on saved candidates. Freeze diagnostic grouping before reading development outcomes; quantify whether a candidate lies in an unmatched nucleus and whether its position crosses the three-pixel radius, then compare training-selected and development marginal accuracy. P34 offset fitting and P38/D39 quality selection remain informative negative controls. Any new trainable method needs a distinct frozen design, resource budget and training-only selection.
+
+Reproduction: the portable analyzer consumes preserved P40/D39 roots and writes two JSON analyses. All 520 P40 epoch records, eight D39 detector summaries, file hashes and object identities were checked. CPU recomputation and report-number checks accompany the release. Expanse job 56340795 completed 0:0 in 437 seconds; the two numerical probes used LM1 GPU4 with peak allocated memory about 1.30 GiB and no persistent model writes. The separate trajectory diagnostic used four processes with ten head-only updates each and completed in 111.86 seconds.
+
+\end{document}

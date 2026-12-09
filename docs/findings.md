@@ -2196,3 +2196,14 @@ P23 is adaptive after P22,not independent confirmation:original last12 model,one
 ## 2026-11-21: P34 recovery completed
 
 All-layer seed 1 completed both offset readouts. On 522 fold-1 development images, the translation-readout merged comparison gained 142 matches and lost 166 (7,933 to 7,909); interior Dead matches were 84 to 83 of 145. Seed 19 gained 172 and lost 158 (7,979 to 7,993), with interior Dead 85 to 83. The frozen paired decision did not pass for either seed. [Detailed analysis and provenance](results/alignment_p34_p36_2026-11-19/P34_RECOVERY_2026-11-21.md).
+
+
+## 2026-12-09 — Completed P40/D39 and bounded numerical trajectory diagnosis
+
+P40 C/G x seeds19/1 all completed130epochs, last/final equality, reload equality and48fixed figures/preservation verified. C/G development matched7593/7113 and7518/7171; precision.721562292/.694289898 and.724626506/.697025661; interior Dead70/68 and64/70 of145. Original paired decision false. Progressive early-block learning-rate exposure is21.2461% of control, with6700 versus14070updates; training recall also drops from98.31/98.49% to94.00/94.42%.
+
+D39 job56340795 COMPLETED0:0/437s; eight frozen detectors, eight fixed figures and100preserved files verified. Original extras lie inside unmatched GT masks59.7-68.3% of the time. P38 replacement creates594/472duplicates in already matched masks in all-layer detectors versus14/15originally. Seven-feature preserve-and-supplement on translated detectors gains3125/3475total and53/54interior Dead matches, losing0existing matches; new-candidate precision56.64/55.09%, combined precision71.60/69.41%. Its75% precision budget has deficits375/649.75matches. D39 uses preserved P36 point outputs; historical P22 numbers retain their separate original evaluation provenance.
+
+Formal P40 common-head-warmup losses differ despite indexed data/augmentation. New bounded probes preserve completed models: identical repeated input/target bytes and repeated within-mode forward/gradient; four separate processes x ten head-only updates111.8563s. Identical initial states/all batches, default first head-state divergence at update8, deterministic ten-update identity. This establishes short-trajectory numerical variability; responsible operator and full-epoch effect remain unmeasured. No new formal training or test evaluation. Next fix numerical mode and verify common warmup state before a future distinct frozen optimization comparison; separate presence/location/marginal utility on saved candidates.
+
+Pinned LM1 analysis and local independent recomputation agree across6934numeric leaves within1e-12 (six floating summation last-bit differences). Public JSON uses LM1 Python3.10 bytes. Forty focused checks pass2.57s;311independent report-count/identity checks pass. English/Chinese reports15pages each andChinese reader4pages use XeLaTeX/PGFPlots and unchanged fixed-image crops. [Report, source and evidence](report/stage_report_10/README.md).

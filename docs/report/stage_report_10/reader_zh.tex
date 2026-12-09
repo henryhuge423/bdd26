@@ -1,0 +1,64 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[margin=18mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{xeCJK}\setCJKmainfont{Microsoft YaHei}
+
+\usepackage{graphicx,booktabs,amsmath,xcolor,pgfplots,hyperref}
+\pgfplotsset{compat=1.18}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\emergencystretch=3em
+\begin{document}
+\section*{模型找到核之后，还需要把点放对}
+阅读导引，2026年12月9日。当前最有价值的进展是：把“核内有响应”“中心落在三像素以内”和“新增点是否值得保留”分开。逐步解冻实验已经完成，但总体匹配下降；保存结果的额外点诊断则指出，许多未匹配点其实位于核内。
+
+举例：标注中心在（99，144），预测点距离2.24像素时会匹配，距离3.61像素时就会漏检。因此，核附近有预测点与满足当前严格中心评价是两个不同事件。
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/p40_C_19_776.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/p40_G_19_776.png}
+\\图像776（结肠）：一次／逐步解冻，种子19
+\end{center}
+这个固定样例中，有些死亡核被新找到，有些原有近点消失，还有些点只是越过匹配边界。两个种子的全部522张图像合并分析后，逐步解冻总体少匹配480／347个核，精度各下降约2.7个百分点。
+
+
+\clearpage
+\section*{逐步解冻为什么没有带来稳定提升}
+这轮前25轮只训练预测头；对照从第26轮解冻全部24层，逐步方案依次解冻最后4层、后12层和全部24层。前12层直到第81轮才开始更新，此时全局学习率已经下降。它们获得的学习率累积只有对照的21.25\%。
+
+逐步方案的训练召回也从约98.4\%降至约94.2\%，评估召回同步下降。适配时长不足是值得验证的解释，但日程同时改变更新次数、学习率与优化器状态，现有结果尚未隔离各因素的贡献。
+
+此外，共同预测头预热阶段的正式损失已有差异。新探针验证了增强输入可重复，并在独立进程中找到默认模式第8次更新后的首次参数分歧；固定确定性算法后，前10次更新完全相同。后续对照先固定数值模式并验证共同预热轨迹。
+
+\begin{center}\small\begin{tabular}{llll}\toprule
+种子 & 死亡核变化 & 总体匹配变化 & 额外点变化\\\midrule
+19 & −2 & −480 & +202\\
+1 & +6 & −347 & +260\\
+\bottomrule\end{tabular}\end{center}
+这里的死亡核结果来自11张图像的145个内部死亡核；它是固定开发实验的结论。全部模型、原失败记录和最后检查点均保留。
+
+
+\clearpage
+\section*{保住原来的点，为何精度仍会下降}
+“保留原预测，再补候选”已经保住所有已有匹配。平移模型新增死亡核匹配53／54个，但新增点中只有约55\%–57\%形成有效匹配，整体精度降至71.60\%／69.41\%。只要新增点质量低于原预测，就可能把整体精度拉低。
+
+同样，候选质量评分虽然能把好候选排前面，分数可靠性仍会变化。评分最高一组在训练选择图像的匹配率约98\%，开发评估图像约87\%；但其中约96\%仍位于某个标注核内。这提示中心位置与核的存在应分别处理。
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/colon10_support.png}
+\hfill\includegraphics[width=.48\linewidth]{figures/colon10_marginal.png}
+\\结肠对象10：支持数补点找回；新增收益评分仍漏检
+\end{center}
+对象10中心为（81，44）。支持数方案在1.69像素处给出点；新增收益方案最近点距离15.87像素。应从这样的对象证据设计下一步，而不是只比较总体分数。
+
+
+\clearpage
+\section*{后续研究按两步推进}
+第一步已推进：完整回收额外点诊断，重算逐步解冻的逐轮、逐组织与逐对象结果，并检验精度预算。观察证据已经比“指标没达标”更具体：总体适配不足、核内偏移、重复预测以及新增候选有效匹配率不足。
+
+第二步优先定位训练轨迹差异，并在保存候选上区分存在与位置。偏移读出、对齐汇总与质量筛选的已有负对照需要保留；新的方法必须针对尚未被解释的具体差距。
+
+当前未启动新一轮正式训练。Expanse额外点诊断作业已完成；逐步解冻四组均完成130轮且保存通过。报告源文件、JSON数值、原始固定图和构建脚本同时交付。完整英文与中文报告逐项解释此前重要实验、最新结果、对象变化和下一步判据。
+
+\end{document}

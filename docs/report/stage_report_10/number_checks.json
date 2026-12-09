@@ -1,0 +1,4 @@
+{
+  "passed": 311,
+  "checks": "Independent raw-count sums, precision identities, phase update counts, eight-model attribution partitions, retention counts and numerical trajectory control."
+}

@@ -1,0 +1,94 @@
+{
+  "experiment": "P40",
+  "data_role": "reused fold1 point development",
+  "rule": "unchanged proposal_p3_utils.admission; C mapped to F1, G to T1",
+  "summaries": {
+    "C_s19": {
+      "recall": 0.6198367346938776,
+      "precision": 0.7215622921220184,
+      "dead_recall": 0.4827586206896552,
+      "dead_images": 11,
+      "dead_objects": 145,
+      "nondeg": 1.0
+    },
+    "G_s19": {
+      "recall": 0.5806530612244898,
+      "precision": 0.6942898975109809,
+      "dead_recall": 0.4689655172413793,
+      "dead_images": 11,
+      "dead_objects": 145,
+      "nondeg": 1.0
+    },
+    "C_s1": {
+      "recall": 0.6137142857142858,
+      "precision": 0.7246265060240964,
+      "dead_recall": 0.4413793103448276,
+      "dead_images": 11,
+      "dead_objects": 145,
+      "nondeg": 1.0
+    },
+    "G_s1": {
+      "recall": 0.5853877551020408,
+      "precision": 0.6970256609642301,
+      "dead_recall": 0.4827586206896552,
+      "dead_images": 11,
+      "dead_objects": 145,
+      "nondeg": 1.0
+    }
+  },
+  "decision": {
+    "pass": false,
+    "details": {
+      "19": {
+        "pass_seed": false,
+        "support": true,
+        "baseline": {
+          "recall": 0.6198367346938776,
+          "precision": 0.7215622921220184,
+          "dead_recall": 0.4827586206896552,
+          "dead_images": 11,
+          "dead_objects": 145,
+          "nondeg": 1.0
+        },
+        "trainable": {
+          "recall": 0.5806530612244898,
+          "precision": 0.6942898975109809,
+          "dead_recall": 0.4689655172413793,
+          "dead_images": 11,
+          "dead_objects": 145,
+          "nondeg": 1.0
+        },
+        "delta": -0.01379310344827589,
+        "ci95": [
+          -0.036458333333333336,
+          0.03227578872740161
+        ]
+      },
+      "1": {
+        "pass_seed": false,
+        "support": true,
+        "baseline": {
+          "recall": 0.6137142857142858,
+          "precision": 0.7246265060240964,
+          "dead_recall": 0.4413793103448276,
+          "dead_images": 11,
+          "dead_objects": 145,
+          "nondeg": 1.0
+        },
+        "trainable": {
+          "recall": 0.5853877551020408,
+          "precision": 0.6970256609642301,
+          "dead_recall": 0.4827586206896552,
+          "dead_images": 11,
+          "dead_objects": 145,
+          "nondeg": 1.0
+        },
+        "delta": 0.04137931034482761,
+        "ci95": [
+          0.02531645569620253,
+          0.05469393887362637
+        ]
+      }
+    }
+  }
+}

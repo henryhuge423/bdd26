@@ -1,0 +1,37 @@
+{
+  "numeric_leaves_checked": 6934,
+  "tolerance": 1e-12,
+  "last_bit_differences": [
+    [
+      "p40_analysis.json/runs/G_s19/exposure/0/lr_sum",
+      0.013421343003289777,
+      0.013421343003289775
+    ],
+    [
+      "p40_analysis.json/runs/G_s19/exposure/12/lr_sum",
+      0.03553134300328978,
+      0.03553134300328979
+    ],
+    [
+      "p40_analysis.json/runs/G_s1/exposure/0/lr_sum",
+      0.013421343003289777,
+      0.013421343003289775
+    ],
+    [
+      "p40_analysis.json/runs/G_s1/exposure/12/lr_sum",
+      0.03553134300328978,
+      0.03553134300328979
+    ],
+    [
+      "p40_analysis.json/pairs/19/early_block_lr_exposure_ratio",
+      0.2124613499076823,
+      0.21246134990768228
+    ],
+    [
+      "p40_analysis.json/pairs/1/early_block_lr_exposure_ratio",
+      0.2124613499076823,
+      0.21246134990768228
+    ]
+  ],
+  "public_json_source": "LM1 pinned Python3.10 environment; local independent recomputation also verified"
+}
