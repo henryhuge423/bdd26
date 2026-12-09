@@ -1,5 +1,15 @@
 # Progressive unfreezing experiment P40
 
+Update, December 9, 09:05 EST: C19, G19 and C1 have completed all 130 epochs and final development evaluation. C1's completed results have been saved after a storage-only recovery; raw checkpoints are retained and its compressed backup restores the original model bytes exactly. The remaining G1 run has started from the original initialization and completed its first three epochs. Full paired analysis will follow its final evaluation.
+
+| Completed model | All-nucleus recall | Precision | Interior Dead recall |
+|---|---:|---:|---:|
+| C19, one-step control | 61.98% | 72.16% | 48.28% |
+| G19, progressive | 58.07% | 69.43% | 46.90% |
+| C1, one-step control | 61.37% | 72.46% | 44.14% |
+
+These summaries use the unchanged 522-image fold-1 development cohort and145interior Dead nuclei. The first-seed progressive model has lower recall and precision than its paired control; both-seed analysis awaits G1. The schedule remains fixed.
+
 The four-run paired experiment is running on LM1 from a dedicated worktree. Both arms train the original prediction head for 25 epochs. The control then activates every encoder block; the progressive arm activates the last four, last twelve and all twenty-four blocks at fixed epochs. The image cohort, augmentation, loss, learning-rate curve, optimizer state and final evaluation rule are fixed before computation.
 
 | Training epochs, one-based | One-step control C | Progressive G |
