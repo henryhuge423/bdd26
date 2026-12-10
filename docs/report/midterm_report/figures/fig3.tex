@@ -1,24 +1,43 @@
-\begin{tikzpicture}[font=\sffamily\fontsize{9}{10.5}\selectfont]
-\begin{axis}[name=query,width=8.0cm,height=4.85cm,ybar,bar width=14pt,ymin=0,ymax=331,
- ylabel={Targets with IoU $>0.5$},xtick={0,1,2},xticklabels={{Raw masks},{Retained},{Final}},
- enlarge x limits=.23,ytick={0,100,200,300},grid=major,major grid style={gray!18},
- tick label style={font=\sffamily\fontsize{9}{10}\selectfont},
- title={A. Query-mask stage counts},title style={font=\sffamily\bfseries},
- legend style={at={(.5,.97)},anchor=north,legend columns=2,draw=none,font=\sffamily\fontsize{9}{10}\selectfont},
- nodes near coords,nodes near coords style={font=\sffamily\fontsize{8.8}{10}\selectfont}]
-\addplot[fill=teal!65,draw=teal!80!black] coordinates {(0,212)(1,104)(2,84)};
-\addplot[fill=orange!65,draw=orange!85!black] coordinates {(0,227)(1,119)(2,97)};
-\legend{Seed 19,Seed 1}
+\begingroup
+\linespread{1}\selectfont
+\begin{tikzpicture}[x=1cm,y=1cm,
+ font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont,
+ lab/.style={anchor=north,align=center,inner sep=0pt},
+ ttl/.style={anchor=north west,inner sep=0pt,font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont\bfseries},
+ img/.style={anchor=north west,inner sep=0pt},
+ box/.style={draw=black!55,line width=.5pt,fill=black!2,rounded corners=1.5pt,align=center,inner sep=3pt},
+ prop/.style={box,dashed,draw=blue!55!black,fill=blue!2},
+ arr/.style={-{Stealth[length=1.6mm]},line width=.6pt,draw=black!65}]
+
+\path[use as bounding box] (0,0) rectangle (15.2,-5.0);
+\definecolor{mfBlue}{HTML}{0072B2}\definecolor{mfOrange}{HTML}{E69F00}
+\node[ttl] at (0,0) {A\quad Query-mask stage counts};
+\node[ttl] at (8.0,0) {B\quad Low-score centers};
+\fill[mfBlue] (5.3,-.55) rectangle (5.55,-.80);
+\node[anchor=west,inner sep=0pt] at (5.7,-.68) {Seed 19};
+\fill[mfOrange] (7.45,-.55) rectangle (7.70,-.80);
+\node[anchor=west,inner sep=0pt] at (7.85,-.68) {Seed 1};
+\coordinate (qa) at (1.30,-1.25);
+\begin{axis}[at={(qa)},anchor=north west,width=6.6cm,height=4.55cm,
+ ybar,bar width=16pt,ymin=0,ymax=331,ytick={0,100,200,300},
+ ylabel={Targets with IoU $>0.5$},xtick={0,1,2},xticklabels={Raw,Retained,Final},
+ enlarge x limits=.25,axis line style={black!65},tick style={black!65},grid=major,major grid style={black!10},
+ tick label style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont},
+ label style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont},
+ nodes near coords,nodes near coords style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont,/pgf/number format/precision=0}]
+\addplot[fill=mfBlue,draw=none] coordinates {(0,212)(1,104)(2,84)};
+\addplot[fill=mfOrange,draw=none] coordinates {(0,227)(1,119)(2,97)};
 \end{axis}
-\begin{axis}[at={(query.east)},anchor=west,xshift=1.0cm,width=7.0cm,height=4.85cm,
- ybar,bar width=15pt,ymin=0,ymax=145,ylabel={Matched interior Dead nuclei},
- xtick={0,1},xticklabels={{Cutoff 0.5},{Cutoff 0.2}},ytick={0,50,100,145},enlarge x limits=.38,
- grid=major,major grid style={gray!18},tick label style={font=\sffamily\fontsize{9}{10}\selectfont},
- title={B. Low-score centers},title style={font=\sffamily\bfseries},
- legend style={at={(.5,.97)},anchor=north,legend columns=2,draw=none,font=\sffamily\fontsize{9}{10}\selectfont},
- nodes near coords,nodes near coords style={font=\sffamily\fontsize{8.8}{10}\selectfont}]
-\addplot[fill=teal!65,draw=teal!80!black] coordinates {(0,44)(1,101)};
-\addplot[fill=orange!65,draw=orange!85!black] coordinates {(0,44)(1,99)};
-\legend{Seed 19,Seed 1}
+\coordinate (cb) at (8.9,-1.25);
+\begin{axis}[at={(cb)},anchor=north west,width=6.1cm,height=4.55cm,
+ ybar,bar width=17pt,ymin=0,ymax=145,ytick={0,50,100,145},
+ ylabel={Interior Dead matches},xtick={0,1},xticklabels={Cutoff 0.5,Cutoff 0.2},
+ enlarge x limits=.4,axis line style={black!65},tick style={black!65},grid=major,major grid style={black!10},
+ tick label style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont},
+ label style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont},
+ nodes near coords,nodes near coords style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont,/pgf/number format/precision=0}]
+\addplot[fill=mfBlue,draw=none] coordinates {(0,44)(1,101)};
+\addplot[fill=mfOrange,draw=none] coordinates {(0,44)(1,99)};
 \end{axis}
-\end{tikzpicture}
+\end{tikzpicture}%
+\endgroup%

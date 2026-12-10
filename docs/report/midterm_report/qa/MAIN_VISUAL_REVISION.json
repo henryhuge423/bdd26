@@ -1,0 +1,32 @@
+{
+  "reviewer": "/root",
+  "documents": [
+    {
+      "document": "midterm_en",
+      "pages": 10,
+      "sha256": "33c8a28207664f01cab121d3c5d3e2d04a87c3481977078abd85538d14e3f2ef"
+    },
+    {
+      "document": "midterm_zh",
+      "pages": 8,
+      "sha256": "d1a442aad5c28b9a623cefac691adcefcda0e8b1abb48d85016c970c53027cd2"
+    },
+    {
+      "document": "reader_zh",
+      "pages": 3,
+      "sha256": "609180b2255208c149849a274b180891db5ddcae4a2e4dbf1743eaa8635f6f4e"
+    }
+  ],
+  "pages_reviewed": 21,
+  "scope": "Actual compiled English, Chinese and guide pages were inspected. The final English page8 match label was re-inspected; nine unchanged English pages are raster-identical. CJK figures with explicit Heros mapping and all guide pages were inspected again. After widening the Foreground text container to remove an internal warning, Chinese page2 and guide page1 were visually checked again; the other19page rasters are identical.",
+  "findings": [
+    "No text-image, arrow-text, chart-label or legend collisions observed",
+    "Two query inputs terminate at separate ports; shared spatial features reach the decoder",
+    "Fixed nucleus10 arrows identify the reference center; support and marginal are distinct",
+    "Final CJK figures use readable sans-serif text; all labels remain legible",
+    "English submission is10pages including cover and references",
+    "All18preserved source PNGs remain byte-identical",
+    "No overfull boxes,missing glyphs or undefined references in final report logs"
+  ],
+  "result": "PASS"
+}

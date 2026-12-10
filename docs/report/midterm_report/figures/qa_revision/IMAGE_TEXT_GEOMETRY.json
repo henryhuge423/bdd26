@@ -1,0 +1,42 @@
+[
+  {
+    "figure": 1,
+    "image_count": 12,
+    "image_text_overlaps": [],
+    "arrow_text_overlaps": [],
+    "pdf_dimensions_mm": [
+      151.99994905259874,
+      89.50007642110188
+    ]
+  },
+  {
+    "figure": 2,
+    "image_count": 0,
+    "image_text_overlaps": [],
+    "arrow_text_overlaps": [],
+    "pdf_dimensions_mm": [
+      151.99994905259874,
+      81.49977878994412
+    ]
+  },
+  {
+    "figure": 3,
+    "image_count": 0,
+    "image_text_overlaps": [],
+    "arrow_text_overlaps": [],
+    "pdf_dimensions_mm": [
+      151.99994905259874,
+      49.99989810519748
+    ]
+  },
+  {
+    "figure": 4,
+    "image_count": 4,
+    "image_text_overlaps": [],
+    "arrow_text_overlaps": [],
+    "pdf_dimensions_mm": [
+      151.99994905259874,
+      96.99977476331922
+    ]
+  }
+]

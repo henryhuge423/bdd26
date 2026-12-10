@@ -1,0 +1,107 @@
+[
+  {
+    "document": "midterm_en",
+    "page": 1,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 2,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 3,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 4,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 5,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 6,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 7,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 8,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 9,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_en",
+    "page": 10,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_zh",
+    "page": 1,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_zh",
+    "page": 2,
+    "raster_identical": false
+  },
+  {
+    "document": "midterm_zh",
+    "page": 3,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_zh",
+    "page": 4,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_zh",
+    "page": 5,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_zh",
+    "page": 6,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_zh",
+    "page": 7,
+    "raster_identical": true
+  },
+  {
+    "document": "midterm_zh",
+    "page": 8,
+    "raster_identical": true
+  },
+  {
+    "document": "reader_zh",
+    "page": 1,
+    "raster_identical": false
+  },
+  {
+    "document": "reader_zh",
+    "page": 2,
+    "raster_identical": true
+  },
+  {
+    "document": "reader_zh",
+    "page": 3,
+    "raster_identical": true
+  }
+]

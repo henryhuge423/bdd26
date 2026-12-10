@@ -1,0 +1,17 @@
+[
+  {
+    "document": "midterm_en",
+    "pages": 10,
+    "sha256": "33c8a28207664f01cab121d3c5d3e2d04a87c3481977078abd85538d14e3f2ef"
+  },
+  {
+    "document": "midterm_zh",
+    "pages": 8,
+    "sha256": "d1a442aad5c28b9a623cefac691adcefcda0e8b1abb48d85016c970c53027cd2"
+  },
+  {
+    "document": "reader_zh",
+    "pages": 3,
+    "sha256": "609180b2255208c149849a274b180891db5ddcae4a2e4dbf1743eaa8635f6f4e"
+  }
+]

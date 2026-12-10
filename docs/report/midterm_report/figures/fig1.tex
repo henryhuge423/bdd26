@@ -1,40 +1,49 @@
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{10.5}\selectfont,
- arr/.style={-{Stealth[length=2mm]},thick,draw=teal!70!black},
- box/.style={draw=teal!55!black,fill=teal!4,rounded corners=2pt,align=center,inner sep=4pt},
- lab/.style={align=center,inner sep=0pt},
- img/.style={anchor=north west,inner sep=0pt}]
-\path[use as bounding box] (0,-9.65) rectangle (16,0);
-\node[anchor=north west,inner sep=0pt,font=\sffamily\bfseries] at (0,.05) {A. Measured baseline: image $\rightarrow$ pixel maps $\rightarrow$ labeled instances};
-\node[img] at (.1,-.5) {\includegraphics[width=2.1cm]{figures/image2076_input.png}};
-\node[lab] at (1.15,-2.8) {H\&E input};
-\node[box,text width=1.95cm,minimum height=1cm] (features) at (3.6,-1.55) {Spatial image\\features + RGB};
-\draw[arr] (2.27,-1.55)--(features.west);
-\node[img] at (5.05,-.42) {\includegraphics[width=1.18cm]{figures/image2076_foreground.png}};
-\node[img] at (6.7,-.42) {\includegraphics[width=1.18cm]{figures/image2076_horizontal.png}};
-\node[img] at (5.05,-1.87) {\includegraphics[width=1.18cm]{figures/image2076_type.png}};
-\node[img] at (6.7,-1.87) {\includegraphics[width=1.18cm]{figures/image2076_vertical.png}};
-\node[lab,font=\sffamily\fontsize{8.8}{10}\selectfont] at (5.64,-1.68) {Foreground};
-\node[lab,font=\sffamily\fontsize{8.8}{10}\selectfont] at (7.29,-1.68) {Horizontal};
-\node[lab,font=\sffamily\fontsize{8.8}{10}\selectfont] at (5.64,-3.14) {Classes};
-\node[lab,font=\sffamily\fontsize{8.8}{10}\selectfont] at (7.29,-3.14) {Vertical};
-\draw[arr] (features.east)--(4.86,-1.55);
-\node[box,text width=2.05cm,minimum height=1.15cm] (decode) at (9.52,-1.55) {Watershed\\+ instance\\class vote};
-\draw[arr] (8.07,-1.55)--(decode.west);
-\node[img] at (12.1,-.5) {\includegraphics[width=2.1cm]{figures/image2076_instances.png}};
-\draw[arr] (decode.east)--(11.95,-1.55);
-\node[lab] at (13.15,-2.8) {Instance masks + classes};
-\draw[gray!35] (0,-3.45)--(16,-3.45);
-\node[anchor=north west,font=\sffamily\bfseries] at (0,-3.58) {B. Follow the same annotated nuclei: Esophagus, fold 1, image 2076};
-\node[lab,font=\sffamily\bfseries] at (1.47,-4.1) {Reference};
-\node[lab,font=\sffamily\bfseries] at (5.08,-4.1) {Baseline masks};
-\node[lab,font=\sffamily\bfseries] at (8.69,-4.1) {Center scores + points};
-\node[img] at (.42,-4.35) {\includegraphics[width=2.1cm]{figures/pair_reference.png}};
-\node[img] at (4.03,-4.35) {\includegraphics[width=2.1cm]{figures/pair_baseline.png}};
-\node[img] at (7.64,-4.35) {\includegraphics[width=2.1cm]{figures/pair_detector.png}};
-\node[anchor=west,align=left,text width=4.9cm] at (10.4,-5.4) {\textbf{Touching Neoplastic nuclei 18/20}\\Two masks: IoU 0.905/0.788.\\Center matched for 18; missed for 20.};
-\node[img] at (.42,-6.85) {\includegraphics[width=2.1cm]{figures/dead_reference.png}};
-\node[img] at (4.03,-6.85) {\includegraphics[width=2.1cm]{figures/dead_baseline.png}};
-\node[img] at (7.64,-6.85) {\includegraphics[width=2.1cm]{figures/dead_detector.png}};
-\node[anchor=west,align=left,text width=4.9cm] at (10.4,-7.9) {\textbf{Dead nucleus 28}\\Two Connective fragments: IoU 0.374/0.288.\\Center score 0.439; no match within 3 px.};
-\node[anchor=south west,inner sep=0pt,font=\sffamily\fontsize{8.8}{10}\selectfont] at (0,-9.65) {Cyan outlines: reference masks. Red/blue: Neoplastic/Connective masks. Cyan crosses: selected centers.};
-\end{tikzpicture}
+\begingroup
+\linespread{1}\selectfont
+\begin{tikzpicture}[x=1cm,y=1cm,
+ font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont,
+ lab/.style={anchor=north,align=center,inner sep=0pt},
+ ttl/.style={anchor=north west,inner sep=0pt,font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont\bfseries},
+ img/.style={anchor=north west,inner sep=0pt},
+ box/.style={draw=black!55,line width=.5pt,fill=black!2,rounded corners=1.5pt,align=center,inner sep=3pt},
+ prop/.style={box,dashed,draw=blue!55!black,fill=blue!2},
+ arr/.style={-{Stealth[length=1.6mm]},line width=.6pt,draw=black!65}]
+
+\path[use as bounding box] (0,0) rectangle (15.2,-8.95);
+\node[ttl] at (0,0) {A\quad Pixel maps to labeled instances};
+\node[img] at (.1,-.6) {\includegraphics[width=2.15cm]{figures/image2076_input.png}};
+\node[lab,text width=2.4cm] at (1.18,-2.95) {H\&E input};
+\node[box,text width=1.35cm,minimum height=1.05cm] (features) at (3.30,-1.6) {Spatial\\features};
+\draw[arr] (2.38,-1.6)--(features.west);
+\node[img] at (4.55,-.5) {\includegraphics[width=1.4cm]{figures/image2076_foreground.png}};
+\node[img] at (6.30,-.5) {\includegraphics[width=1.4cm]{figures/image2076_horizontal.png}};
+\node[lab,text width=1.7cm] at (5.25,-2.08) {Foreground};
+\node[lab,text width=1.6cm] at (7.00,-2.08) {Horizontal};
+\node[img] at (4.55,-2.6) {\includegraphics[width=1.4cm]{figures/image2076_type.png}};
+\node[img] at (6.30,-2.6) {\includegraphics[width=1.4cm]{figures/image2076_vertical.png}};
+\node[lab,text width=1.6cm] at (5.25,-4.18) {Classes};
+\node[lab,text width=1.6cm] at (7.00,-4.18) {Vertical};
+\draw[arr] (features.east)--(4.32,-1.6);
+\node[box,text width=1.85cm,minimum height=1.05cm] (decode) at (9.30,-1.6) {Watershed\\+ class vote};
+\draw[arr] (7.95,-1.6)--(decode.west);
+\node[img] at (11.45,-.6) {\includegraphics[width=2.15cm]{figures/image2076_instances.png}};
+\draw[arr] (decode.east)--(11.23,-1.6);
+\node[lab,text width=2.75cm] at (12.53,-2.95) {Masks + classes};
+\node[ttl] at (0,-4.8) {B\quad Touching Neoplastic nuclei 18/20};
+\node[ttl] at (7.9,-4.8) {C\quad Dead nucleus 28};
+\node[lab,text width=2.15cm] at (1.18,-5.3) {Reference};
+\node[lab,text width=2.15cm] at (3.63,-5.3) {Masks};
+\node[lab,text width=2.15cm] at (6.08,-5.3) {Centers};
+\node[lab,text width=2.15cm] at (9.05,-5.3) {Reference};
+\node[lab,text width=2.15cm] at (11.50,-5.3) {Masks};
+\node[lab,text width=2.15cm] at (13.95,-5.3) {Centers};
+\node[img] at (.1,-5.75) {\includegraphics[width=2.15cm]{figures/pair_reference.png}};
+\node[img] at (2.55,-5.75) {\includegraphics[width=2.15cm]{figures/pair_baseline.png}};
+\node[img] at (5.00,-5.75) {\includegraphics[width=2.15cm]{figures/pair_detector.png}};
+\node[img] at (7.975,-5.75) {\includegraphics[width=2.15cm]{figures/dead_reference.png}};
+\node[img] at (10.425,-5.75) {\includegraphics[width=2.15cm]{figures/dead_baseline.png}};
+\node[img] at (12.875,-5.75) {\includegraphics[width=2.15cm]{figures/dead_detector.png}};
+\node[lab,text width=7.25cm] at (3.65,-8.10) {Masks: IoU 0.905 / 0.788\\Centers: 18 matched; 20 missed};
+\node[lab,text width=7.25cm] at (11.45,-8.10) {Fragments: IoU 0.374 / 0.288\\Center score 0.439; no 3-pixel match};
+\end{tikzpicture}%
+\endgroup%

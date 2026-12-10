@@ -1,0 +1,42 @@
+[
+  {
+    "page": 1,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 2,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 3,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 4,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 5,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 6,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 7,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 8,
+    "raster_identical_to_previous_review": false
+  },
+  {
+    "page": 9,
+    "raster_identical_to_previous_review": true
+  },
+  {
+    "page": 10,
+    "raster_identical_to_previous_review": true
+  }
+]

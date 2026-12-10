@@ -1,43 +1,52 @@
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{10.5}\selectfont,
- img/.style={anchor=north west,inner sep=0pt}]
-\path[use as bounding box] (0,-10.5) rectangle (16,0);
-\node[anchor=north west,font=\sffamily\bfseries] at (0,0) {A. Fixed examples: replacement can lose a center; preservation retains it};
-\node[anchor=north west,align=left,text width=4.8cm] at (0,-.5) {\textbf{Lung 1037, nucleus 78}\\All-layer detector, seed 19.\\Center: (222,125).};
-\node[img] at (5.5,-.52) {\includegraphics[width=2.1cm]{figures/lung78_original.png}};
-\node[img] at (8.7,-.52) {\includegraphics[width=2.1cm]{figures/lung78_replacement.png}};
-\node[anchor=north west,align=left,text width=4.2cm] at (11.7,-.58) {\textbf{Preserve + additions}\\Original point retained.\\Distance remains 0.00 px.\\Support and marginal rules.};
-\node[align=center] at (6.55,-2.83) {Original: 0.00 px\\Matched};
-\node[align=center] at (9.75,-2.83) {Replacement: 22.72 px\\Missed};
-\draw[gray!30] (0,-3.2)--(16,-3.2);
-\node[anchor=north west,align=left,text width=4.8cm] at (0,-3.47) {\textbf{Colon 1482, nucleus 10}\\Translation-trained detector, seed 19.\\Center: (81,44).};
-\node[img] at (5.5,-3.47) {\includegraphics[width=2.35cm]{figures/colon10_original.png}};
-\node[img] at (8.7,-3.47) {\includegraphics[width=2.35cm]{figures/colon10_support.png}};
-\node[img] at (11.9,-3.47) {\includegraphics[width=2.35cm]{figures/colon10_marginal.png}};
-% Crop contains native x15..95, y50..115 at scale2.5. Object10 center(81,44)
-% maps to crop pixel(72.5,77.5), here(.851875cm,.910625cm) from top-left.
-% Native callout overlays identify the same GT center; source PNGs are unchanged.
-\foreach \x in {5.5,8.7,11.9}{
- \draw[white,line width=2pt] ({\x-.07},-4.380625)--({\x+.66},-4.380625);
- \draw[-{Stealth[length=1.8mm]},magenta!80!black,line width=.8pt] ({\x-.07},-4.380625)--({\x+.66},-4.380625);
- \node[fill=white,inner sep=1pt,font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at ({\x-.28},-4.380625) {10};
+\begingroup
+\linespread{1}\selectfont
+\begin{tikzpicture}[x=1cm,y=1cm,
+ font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont,
+ lab/.style={anchor=north,align=center,inner sep=0pt},
+ ttl/.style={anchor=north west,inner sep=0pt,font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont\bfseries},
+ img/.style={anchor=north west,inner sep=0pt},
+ box/.style={draw=black!55,line width=.5pt,fill=black!2,rounded corners=1.5pt,align=center,inner sep=3pt},
+ prop/.style={box,dashed,draw=blue!55!black,fill=blue!2},
+ arr/.style={-{Stealth[length=1.6mm]},line width=.6pt,draw=black!65}]
+
+\path[use as bounding box] (0,0) rectangle (15.2,-9.7);
+\definecolor{mfBlue}{HTML}{0072B2}\definecolor{mfOrange}{HTML}{E69F00}\definecolor{mfGreen}{HTML}{009E73}
+\node[ttl] at (0,0) {A\quad Lung 1037, nucleus 78};
+\node[ttl] at (7.85,0) {B\quad Colon 1482, nucleus 10};
+\node[img] at (.20,-.6) {\includegraphics[width=2.8cm]{figures/lung78_original.png}};
+\node[img] at (3.80,-.6) {\includegraphics[width=2.8cm]{figures/lung78_replacement.png}};
+\node[img] at (8.10,-.6) {\includegraphics[width=3.0cm]{figures/colon10_support.png}};
+\node[img] at (11.85,-.6) {\includegraphics[width=3.0cm]{figures/colon10_marginal.png}};
+% Exact stage10 crop: x15..95/y50..115 at2.5x. GT(81,44)→pixel(72.5,77.5).
+% At3cm width, this is(1.0875cm,1.1625cm) from the top-left; stop arrows outside its ring.
+\foreach \x in {8.10,11.85}{
+ \draw[white,line width=2.1pt] ({\x-.07},-1.7625)--({\x+.87},-1.7625);
+ \draw[-{Stealth[length=1.7mm]},magenta!75!black,line width=.8pt] ({\x-.07},-1.7625)--({\x+.87},-1.7625);
+ \node[anchor=east,fill=white,inner sep=1pt,font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont\bfseries] at ({\x-.12},-1.7625) {10};
 }
-\node[align=center] at (6.55,-5.8) {Original: 47.71 px\\Missed};
-\node[align=center] at (9.75,-5.8) {Preserve + support\\1.69 px: matched};
-\node[align=center] at (12.95,-5.8) {Preserve + marginal\\15.87 px: missed};
-\node[anchor=north west,font=\sffamily\bfseries] at (0,-6.45) {B. Additions recover nuclei but lower combined precision};
-\coordinate (plotanchor) at (.7,-7.38);
-\begin{axis}[at={(plotanchor)},anchor=north west,width=9.8cm,height=3.4cm,ybar,bar width=15pt,
- ymin=0,ymax=100,ytick={0,50,100},ylabel={Precision (\%)},xtick={0,1},xticklabels={{Seed 19},{Seed 1}},
- enlarge x limits=.4,grid=major,major grid style={gray!18},
- tick label style={font=\sffamily\fontsize{9}{10}\selectfont},
- legend style={at={(.5,1.02)},anchor=south,legend columns=3,draw=none,font=\sffamily\fontsize{8.8}{10}\selectfont},
- nodes near coords,nodes near coords style={font=\sffamily\fontsize{8.5}{10}\selectfont,/pgf/number format/fixed,/pgf/number format/precision=0}]
-\addplot[fill=teal!65,draw=none] coordinates {(0,86.572310)(1,86.384977)};
-\addplot[fill=orange!65,draw=none] coordinates {(0,56.643103)(1,55.088776)};
-\addplot[fill=blue!55,draw=none] coordinates {(0,71.599565)(1,69.414596)};
+\node[lab,text width=3.15cm] at (1.6,-3.65) {Original\\0.00 px; matched};
+\node[lab,text width=3.15cm] at (5.2,-3.65) {Replacement\\22.72 px; missed};
+\node[lab,text width=3.35cm] at (9.60,-3.65) {Preserve + support\\1.69 px; matched};
+\node[lab,text width=3.35cm] at (13.35,-3.65) {Preserve + marginal\\15.87 px; missed};
+\node[lab,text width=7.1cm] at (3.55,-4.45) {Seed 19, all-layer detector\\Preservation retains the original point.};
+\node[lab,text width=7.1cm] at (11.45,-4.45) {Seed 19, translation-trained detector\\Original prediction missed: 47.71 px.};
+\node[ttl] at (0,-5.45) {C\quad Precision of retained predictions and additions};
+\coordinate (pr) at (.7,-6.35);
+\begin{axis}[at={(pr)},anchor=north west,width=10.5cm,height=3.3cm,
+ ybar,bar width=18pt,ymin=0,ymax=110,ytick={0,50,100},ylabel={Precision (\%)},
+ xtick={0,1},xticklabels={Seed 19,Seed 1},enlarge x limits=.38,
+ axis line style={black!65},tick style={black!65},grid=major,major grid style={black!10},
+ tick label style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont},
+ label style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont},
+ legend style={at={(.5,1.03)},anchor=south,legend columns=3,draw=none,font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont},
+ nodes near coords,nodes near coords style={font=\ifdefined\XeTeXversion\fontspec{TeX Gyre Heros}\else\fontfamily{phv}\fi\fontsize{9}{10.5}\selectfont,/pgf/number format/fixed,/pgf/number format/precision=1}]
+\addplot[black!70,dashed,sharp plot,forget plot,update limits=false,nodes near coords={}] coordinates {(-.6,75)(1.6,75)};
+\addplot[fill=mfBlue,draw=none] coordinates {(0,86.572310)(1,86.384977)};
+\addplot[fill=mfOrange,draw=none] coordinates {(0,56.643103)(1,55.088776)};
+\addplot[fill=mfGreen,draw=none,nodes near coords style={anchor=north,yshift=-1.5pt,fill=white,inner sep=.5pt}] coordinates {(0,71.599565)(1,69.414596)};
 \legend{Original,Added,Combined}
-\addplot[black,dashed,sharp plot,update limits=false] coordinates {(-.6,75)(1.6,75)};
 \end{axis}
-\node[anchor=north west,align=left,text width=4.7cm] at (11,-7.38) {\textbf{Seven-feature marginal rule}\\Additional Dead matches: 53/54.\\Original matches lost: 0/0.\\Dashed line: 75\% precision target.};
-\node[anchor=south west,inner sep=0pt,font=\sffamily\fontsize{8.8}{10}\selectfont] at (0,-10.5) {Circles: annotated centers. Green crosses: matched points. Yellow circles: missed centers; original circles are cyan.};
-\end{tikzpicture}
+\node[anchor=north west,align=left,inner sep=0pt,text width=3.6cm] at (11.6,-6.35) {\textbf{Marginal rule}\\$53/54$ new Dead matches\\$0/0$ original matches lost\\75\% target: dashed line};
+\node[lab,text width=15.2cm] at (7.6,-8.85) {Circles mark annotated centers; green crosses are matched predictions.\\Yellow circles mark misses (original circles are cyan); magenta arrows identify nucleus 10.};
+\end{tikzpicture}%
+\endgroup%

@@ -1,34 +1,34 @@
-# 中期技术报告完整交付
+# 中期报告图文修订版
 
-课程提交：[midterm_en.pdf](midterm_en.pdf)，**10 页，包含封面和参考文献**，使用指定 ACM journal manuscript 格式。
+课程提交文件是 [midterm_en.pdf](midterm_en.pdf)，使用 ACM journal manuscript 模板，包含标题页、四位成员姓名和参考文献，总页数不超过 10 页。组内配套为 [中文对应报告](midterm_zh.pdf) 和 [中文导读](reader_zh.pdf)。Canvas 提交英文 PDF。
 
-组内配套：[中文对应报告](midterm_zh.pdf)（8 页）、[中文导读](reader_zh.pdf)（3 页）。Canvas 只需提交英文 PDF；另外两份供组内解释与审阅。
+本轮重新排版四幅 TikZ/PGFPlots 图，统一字体、面板宽度和标签间距，重新安排空间特征箭头与查询对照。真实病理图像裁切保持原像素。专门语言代理逐句修订英文、中文和图注，保留科学数字、实验条件与完成状态。
 
-报告综合阶段1--10，以实例恢复为主线：基线与方案演变、空间特征和中心/查询算法、不同协议的结果、具体核的恢复和丢失、精度与成本缺口，以及 proposal 三个目标的完成情况和剩余里程碑。
+## 构建
 
-## 源码与构建
-
-`midterm_en.tex`、`midterm_zh.tex`、`reader_zh.tex` 为完整正文；`figures/` 包含原生 TikZ/PGFPlots 与真实图像裁切。`references.bib` 和官方 `ACM-Reference-Format.bst` 提供参考文献，`acmart.cls` 是已下载官方生产版2.22。英文沿用 Overleaf 的 manuscript/screen/review 样式，nonacm选项去掉出版版权信息；字体、行距和边距沿用class。中文是组内对应版，采用ctexart与Fandol字体。
-
-从本目录运行：
+在本目录运行：
 
 ```text
 python build_reports.py
 python verify_report.py
 ```
 
-第一项使用已有TeX发行版的pdfLaTeX/BibTeX编译英文、XeLaTeX编译中文；不下载或升级依赖。安装了PyMuPDF时另输出页渲染图；没有它时仍可编译PDF。第二项只依赖Python标准库，核对保存结果、计数、精度和定义，既不训练模型，也不读取GPU。
+构建使用已安装的 pdfLaTeX/BibTeX 编译英文，XeLaTeX 编译中文。PyMuPDF 可选，用于输出页面预览。验证脚本仅依赖 Python 标准库，核对 59 项选取数值、来源和定义。
 
-Overleaf使用时上传完整源码目录，将主文件设为`midterm_en.tex`，采用pdfLaTeX编译。中文文件使用XeLaTeX。图内文字与位置由LaTeX生成；真实图像沿用保存的原图像素，裁切范围和摘要见`figures/provenance.json`。
+Overleaf 上传完整源码目录，将主文件设为 `midterm_en.tex`，选择 pdfLaTeX。中文文件使用 XeLaTeX。官方 `acmart.cls` 2.22 和参考文献样式均随源码提供。
 
-## 审核与科学来源
+## 来源与审核
 
-- 绘图专门子代理创建四图，22项创建者检查通过。
-- 独立图表代理完成69项来源/像素/数值核对和视觉审核，并检查实际英文与中文嵌入。
-- 主智能体逐页视觉检查英文10页、中文8页、导读3页，修复图宽、路径换行及中文嵌入字体/行距差异。
-- 独立终审代理逐项对照五个作业问题、老师原批注和proposal，见[最终审核](qa/FINAL_REPORT_REVIEW.md)。
-- 保存结果的代表性数值和定义检查59项通过，见`qa/NUMERICAL_CHECKS.json`。英文和中文编译无overfull、缺字或未解析引用；中文日志保留Fandol脚本与数学字体的非致命替代提示。
+科学截点为 `b1a183544c6dcb241efd36b1fdecaa5337baa351`。`source_records/` 保留科学核对记录；`number_sources.json` 绑定原始文件摘要。历史三划分基线、掩膜开发和中心开发分别报告。完整中心到掩膜系统及同查询数对照仍待实现和评价。
 
-科学截点为LM1 `master` 的`b1a183544c6dcb241efd36b1fdecaa5337baa351`。历史三划分结果、fold1→fold2 mask开发和fold1内部point开发分开报告。`source_records/`保留核查所需的公开科学记录；`number_sources.json`绑定源摘要和选取数值。未新增训练、模型前向或测试折评估。完整point-to-mask和同K对照、端到端成本及进一步验证仍按报告所列计划执行。
+本轮审核记录：
 
-`REPORT_MANIFEST.json`核对全部交付字节；`midterm_sources_and_reports.zip`包含PDF、源码、图像、科学核对和审核记录，排除运维/凭据/原始日志及私密指令副本。LM1报告路径为`docs/report/midterm_report/`；本地同步路径为`outputs/midterm_report_20261210/`。
+- [专门语言审稿](qa/LANGUAGE_REVISION.md)
+- [独立图表复审](qa/FIGURE_REVISION_REVIEW.md)
+- [五项作业要求独立终审](qa/FINAL_REVISION_REVIEW.md)
+- 主智能体实际 PDF 逐页视觉检查：`qa/MAIN_VISUAL_REVISION.json`
+- 数值核对：`qa/NUMERICAL_CHECKS.json`
+
+审核记录绑定本轮最终 PDF。上一版的结论保留在原交付目录，不作为本轮验收依据。
+
+`midterm_sources_and_reports.zip` 包含 PDF、LaTeX、图像、科学来源和本轮审核记录。`REPORT_MANIFEST.json` 记录包内文件摘要；归档排除运维日志、私密指令和凭据。远端正式报告目录为 `docs/report/midterm_report/`；本地修订交付目录为 `outputs/midterm_report_20261210_revision/`。

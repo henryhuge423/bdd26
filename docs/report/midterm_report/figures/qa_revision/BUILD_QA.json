@@ -1,0 +1,50 @@
+{
+  "old_pass_superseded": true,
+  "all_original_png_bytes_unchanged": true,
+  "input_aliases_equal": true,
+  "local_line_spread": 1,
+  "explicit_font": "Helvetica9pt/10.5pt",
+  "previews": [
+    {
+      "figure": 1,
+      "compiled": true,
+      "width_mm": 151.99994905259874,
+      "height_mm": 89.50007642110188,
+      "font_sizes": [
+        8.97
+      ]
+    },
+    {
+      "figure": 2,
+      "compiled": true,
+      "width_mm": 151.99994905259874,
+      "height_mm": 81.49977878994412,
+      "font_sizes": [
+        8.97
+      ]
+    },
+    {
+      "figure": 3,
+      "compiled": true,
+      "width_mm": 151.99994905259874,
+      "height_mm": 49.99989810519748,
+      "font_sizes": [
+        8.97
+      ]
+    },
+    {
+      "figure": 4,
+      "compiled": true,
+      "width_mm": 151.99994905259874,
+      "height_mm": 96.99977476331922,
+      "font_sizes": [
+        8.97
+      ]
+    }
+  ],
+  "creator_visual_review": {
+    "date": "2026-12-10",
+    "scope": "All four new standalone 152mm renders inspected; old PASS superseded.",
+    "pending": "Independent integrated checks of three actual report PDFs."
+  }
+}
