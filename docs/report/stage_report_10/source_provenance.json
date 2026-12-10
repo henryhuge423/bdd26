@@ -1,0 +1,252 @@
+{
+  "earlier_report": "Verified November 21 stage-nine revision; selected substantive method/results chapters",
+  "earlier_chapters": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    23,
+    24,
+    26,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    35,
+    36,
+    39,
+    41
+  ],
+  "current_report_base": "d70ad9dd0442075cf6614ae7d43650801c410593",
+  "assets": {
+    "figures/p40_C_19_776.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_C_19_776.png",
+      "sha256": "50ee1fbb28a0b366ce5e2cbee855ea1ec17c4491dac4ed65593cf2698aa41738"
+    },
+    "figures/p40_G_19_776.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_G_19_776.png",
+      "sha256": "0ae9e19903d6d165d3cc86bac947325bc011185e3ea7bd8a6a7cbacd9ecafafb"
+    },
+    "figures/colon10_support.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/colon10_support.png",
+      "sha256": "c1628e9c7fcbca4e183280cd75bbf2e48bb3b8617516b3c433f7035c8191d6e6"
+    },
+    "figures/colon10_marginal.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/colon10_marginal.png",
+      "sha256": "42f974789998246f026c2a7de5dde6a9a3e817bcd4ae98b0ca1868642091b25f"
+    },
+    "figs/p15_original_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p15_original_en.tex",
+      "sha256": "15f9e9d63521a294f6e8a4fcd7b989510fdad39a1dc2d60d0fd8457c59f9cf3a"
+    },
+    "figs/p22_original_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p22_original_en.tex",
+      "sha256": "615f60ddbfb4a1dbf4a1983f201545c1a755399b49eed574d10db25e3d55e4af"
+    },
+    "figs/d32_counts_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/d32_counts_en.tex",
+      "sha256": "ca6240bc55d90c7086b1f8f7f3d035f72dd7bcd4fa1fd873670c4032a2eed7d0"
+    },
+    "assets/d32_control178_0.png": {
+      "source": "outputs/report9_revision_20261121/assets/d32_control178_0.png",
+      "sha256": "85a418fab80a3eefc05e8661efe6f42f2ca559c8ceeba19a79a8f1c0f0090765"
+    },
+    "assets/d32_control178_1.png": {
+      "source": "outputs/report9_revision_20261121/assets/d32_control178_1.png",
+      "sha256": "b22104168a7e53b58b0052bd666da4dec6ac333f99ea90232c2368c97932ed60"
+    },
+    "assets/d32_control178_2.png": {
+      "source": "outputs/report9_revision_20261121/assets/d32_control178_2.png",
+      "sha256": "3ae5ad4819a260d0d6cf50c2a5cfebbd18e0e10426c730a842421ece0c8e81e8"
+    },
+    "assets/d32_control178_3.png": {
+      "source": "outputs/report9_revision_20261121/assets/d32_control178_3.png",
+      "sha256": "2c40cd3b93b6e85439316081a6a165757db4f565adbbb403d8ada925b9539516"
+    },
+    "assets/d33_depth178_original_2.png": {
+      "source": "outputs/report9_revision_20261121/assets/d33_depth178_original_2.png",
+      "sha256": "a8e339e314a1749ed5064822e9568f556185cdcaf2b53bfb4044a8c9eda09312"
+    },
+    "assets/d33_depth178_original_3.png": {
+      "source": "outputs/report9_revision_20261121/assets/d33_depth178_original_3.png",
+      "sha256": "b20185500e2822e7f59689690e940f1506189f4cd40468239d3c5f98acd06946"
+    },
+    "assets/d33_depth178_alternative_2.png": {
+      "source": "outputs/report9_revision_20261121/assets/d33_depth178_alternative_2.png",
+      "sha256": "140ab94f9e82cd2b5a1c4d56c504ac288b4f16efd4a71b8a226fe31bd0944b4c"
+    },
+    "assets/d33_depth178_alternative_3.png": {
+      "source": "outputs/report9_revision_20261121/assets/d33_depth178_alternative_3.png",
+      "sha256": "aa833ad3d792debb9a7fe28d54e95c02ea069e300b2ff4d881ade78aeb1b63fd"
+    },
+    "figs/p34_movement_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p34_movement_en.tex",
+      "sha256": "eee7aca8e45b46ab6f304cb6546dc7f0aee8aabd77c62223704a329c1abd6360"
+    },
+    "figs/p34_offset_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p34_offset_en.tex",
+      "sha256": "323dd74ac4ad93b686d5943453039cf92bcdfcaefd47b99b914919fbc2d6494b"
+    },
+    "figs/p35_alignment_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p35_alignment_en.tex",
+      "sha256": "3a159d4bba87467e6df8cc8c197cd83be0b85a654a7c7b66a452700109796641"
+    },
+    "figs/p35_average_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p35_average_en.tex",
+      "sha256": "e4a78cd7135c225bd5a1bae01e4de463da86472578cb13ed2e6bae663bfc28fb"
+    },
+    "figs/p36_shift_threshold_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p36_shift_threshold_en.tex",
+      "sha256": "3a146ad438a395616b10b0421b29d97e25856a4aab0518144c8d40a476ce1b07"
+    },
+    "figs/p36_threshold_precision_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p36_threshold_precision_en.tex",
+      "sha256": "ecec92da2923778e59337cd6d04f5f9091364851a8078af7b34c7fb096faf8c4"
+    },
+    "figs/p36_depth_consensus_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p36_depth_consensus_en.tex",
+      "sha256": "5fb50b803b2f8e516f0642b2b821f3baed18ca368ba8617a2533514d1bc9eda6"
+    },
+    "figs/d37_misses_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/d37_misses_en.tex",
+      "sha256": "b652b91f5c8a51c26fbda5142ae49868f73848d79c78e9cacd9b49195d998a07"
+    },
+    "figs/p38_extra_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p38_extra_en.tex",
+      "sha256": "9a180764b578f9ae8cbe7b898054f1aa19766c4ab02f2a2ad29d735ab95b6a49"
+    },
+    "figs/p38_precision_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p38_precision_en.tex",
+      "sha256": "fdb67fdb2a5b8715bd2f6c98332831c70e9c37bc95dc471a0cd846482dcb440c"
+    },
+    "figs/p38_paired_dead_en.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p38_paired_dead_en.tex",
+      "sha256": "47ad1581fe24e84a9e579af800696f5ce53b21d1e85d886503da1ac786d8b90d"
+    },
+    "assets/p38_object10_zoom_0.png": {
+      "source": "outputs/report9_revision_20261121/assets/p38_object10_zoom_0.png",
+      "sha256": "b7cc677db6eed1c32637234eaeef55ab6d1aea511ff349e3c82c4065120e627d"
+    },
+    "assets/p38_object10_zoom_2.png": {
+      "source": "outputs/report9_revision_20261121/assets/p38_object10_zoom_2.png",
+      "sha256": "a9be6e989424180170a372f070bbca0debbe1e006e42129ef62347536285c76b"
+    },
+    "assets/p38_object10_zoom_3.png": {
+      "source": "outputs/report9_revision_20261121/assets/p38_object10_zoom_3.png",
+      "sha256": "f3e7291802d37e2d3f01f92d1a424ebb3cfb12242fd9032f8221301e5e0894e0"
+    },
+    "figures/p40_C_1_776.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_C_1_776.png",
+      "sha256": "01d5cd7371299e45fd74cbf6f4cac64feeffbbe6806019803a74cf32d284ecbb"
+    },
+    "figures/p40_G_1_776.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_G_1_776.png",
+      "sha256": "c604fe0e11c08694d5a3e29074a2a05a2167f4d7e2d4a1f45a83379c5342de93"
+    },
+    "figures/p40_C_19_1037.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_C_19_1037.png",
+      "sha256": "d59497969de57e5013ea3f469fb54ac0c6df0ebeb2c4ba9f59027a12ed592b76"
+    },
+    "figures/p40_G_19_1037.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_G_19_1037.png",
+      "sha256": "c711064e09e679bb8d4ba1fe46b9ea357f5179381be7cc0b5f5fcb248ab4240e"
+    },
+    "figures/p40_C_1_1037.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_C_1_1037.png",
+      "sha256": "107e427bc31131b7f5defb9358fd66e328f8d3b813634da4ef045fa96dfa5835"
+    },
+    "figures/p40_G_1_1037.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/p40_G_1_1037.png",
+      "sha256": "a98782c5ea495ad4dbf6730f4376c92e4d3af2160f9c96f21f1bf8607d54826d"
+    },
+    "figures/colon10_original.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/colon10_original.png",
+      "sha256": "a8a8c5d47fce0f650b89065ed759194ccf469c341967f5aee2c2c6f40d8f6f7d"
+    },
+    "figures/colon10_replacement.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/colon10_replacement.png",
+      "sha256": "42f974789998246f026c2a7de5dde6a9a3e817bcd4ae98b0ca1868642091b25f"
+    },
+    "figures/lung78_original.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/lung78_original.png",
+      "sha256": "7001b2398f30b10b7e328117989421fa39d412a278a554c703b383480de18630"
+    },
+    "figures/lung78_replacement.png": {
+      "source": "outputs/review_2026-12-09_analysis/delivery_d70ad9d/docs/report/stage_report_10/figures/lung78_replacement.png",
+      "sha256": "25304423553d205c1408895e26e6bac2f639383456b12d7d8ccb1c2dc31d0e34"
+    },
+    "figs/p15_original_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p15_original_zh.tex",
+      "sha256": "0f78402c918ec2bda3b6cd8ef33527a4c6280670ca8f9663c38fdca768157762"
+    },
+    "figs/p22_original_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p22_original_zh.tex",
+      "sha256": "98a4d80f1a8ad30ddcdeb0ff32dd196587bae02e21e9bca913dd8aff1a771c2c"
+    },
+    "figs/d32_counts_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/d32_counts_zh.tex",
+      "sha256": "2220ecba3552585477d0d450dce9eb6119838cc15e5ecf63d0d719c8cdb2896f"
+    },
+    "figs/p34_movement_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p34_movement_zh.tex",
+      "sha256": "a45d4ffb3e6abdb9faf318c40bf4ad81dbb35447e6ef0423d0cacbb7838c520b"
+    },
+    "figs/p34_offset_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p34_offset_zh.tex",
+      "sha256": "68e751ff7a446c5375849cd1d02db1a475e5d263d368cdf6855c1659c49eb3b6"
+    },
+    "figs/p35_alignment_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p35_alignment_zh.tex",
+      "sha256": "d78150d1a23d443e8e6c7595ea5a4a6d3d936f9c79af19c618af83fbc5a2a862"
+    },
+    "figs/p35_average_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p35_average_zh.tex",
+      "sha256": "40c94fecd2fba8cff7f0c28284e9da841cbc9c430e3f8f142859a2c54d6b30fd"
+    },
+    "figs/p36_shift_threshold_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p36_shift_threshold_zh.tex",
+      "sha256": "ad360e17d4cbf800193f975be1f2499adf73ed12740915258ee1379429b153f8"
+    },
+    "figs/p36_threshold_precision_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p36_threshold_precision_zh.tex",
+      "sha256": "0bfff02809140c9d21718e0c9568e4ad09d85fc32daa850ad745e38642218b7d"
+    },
+    "figs/p36_depth_consensus_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p36_depth_consensus_zh.tex",
+      "sha256": "902c298ec1cba845a9271b1e4ba8422f187f4121f058c726aee273d4e5b90eef"
+    },
+    "figs/d37_misses_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/d37_misses_zh.tex",
+      "sha256": "c9ada0c7551f1b868dc65f8e04b2db99d186898b524f3521f0303c4c68d25f7e"
+    },
+    "figs/p38_extra_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p38_extra_zh.tex",
+      "sha256": "ae9ddc0f7191c0ae22e167c613a9ecb572a32826f8422870ca31358f56f81816"
+    },
+    "figs/p38_precision_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p38_precision_zh.tex",
+      "sha256": "c8c0b61efa6da2e18c26aaf93e93db0f089a42cb136930196dd4dac0f3e04369"
+    },
+    "figs/p38_paired_dead_zh.tex": {
+      "source": "outputs/report9_revision_20261121/figs/p38_paired_dead_zh.tex",
+      "sha256": "5beef750a75a331fecc4df3c92a1d721b30ec2d42e6327f1b33ba48fe5167a3d"
+    }
+  }
+}

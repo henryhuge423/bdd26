@@ -1,86 +1,654 @@
 \documentclass[14pt,a4paper]{extarticle}
 \usepackage[margin=18mm]{geometry}
-\usepackage{fontspec}
+\usepackage{fontspec,xeCJK}
 \setmainfont{TeX Gyre Pagella}
-\usepackage{xeCJK}\setCJKmainfont{Microsoft YaHei}
-
-\usepackage{graphicx,booktabs,amsmath,xcolor,pgfplots,hyperref}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKmainfont[Scale=1.0]{Microsoft YaHei}\setCJKsansfont[Scale=1.0]{Microsoft YaHei}}{\setCJKmainfont[Scale=1.0]{FandolSong-Regular}\setCJKsansfont[Scale=1.0]{FandolHei-Regular}}
+\usepackage{graphicx,booktabs,array,xcolor,tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \pgfplotsset{compat=1.18}
-\hypersetup{colorlinks=true,urlcolor=blue}
-\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
-\emergencystretch=3em
+\usepackage{amsmath,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\pagechapter}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
 \begin{document}
-\section*{研究进展：优化日程、中心定位与新增点收益}
-2026年12月9日。本报告选择此前最有研究价值的对照，并补齐逐步解冻实验及额外点诊断的结果分析。核心进展是把三个问题进一步分开：图像中是否有核、预测中心是否落在标注中心三像素以内，以及一个新增候选能否改善现有预测集合。
+\section*{阶段报告10：从找到细胞核到准确定位与有效补点}
+结果核查与报告修订：2026年12月9日。本报告沿着“学习图像特征—产生中心分数—筛选预测点—保留并补点”的过程，解释各项实验的目的、操作、结果和研究意义。
 
-逐步解冻的四组独立训练均完成130轮。相对一次解冻，逐步解冻减少480／347个总体匹配，增加202／260个未匹配点；内部死亡核匹配变化为−2／+6。额外点诊断在CPU额度完成，八个检测器、八张固定图及100个保存文件已核验。保留原预测再补点的规则保住了全部已有匹配，但新增候选仍降低精度。
+最新完成的逐步解冻实验使用四次独立训练，每次130轮，最终模型与48张样例图均已保存。相对一次解冻，两个种子总体少匹配480与347个核，内部死亡核变化为−2与+6。补点诊断完成了八个检测器的保存点分析：保留原预测使已有匹配丢失为零，平移训练模型增加53与54个内部死亡核匹配，整体精度为71.60\%与69.41\%。
 
-固定的点检测开发范围是fold 1：2134张训练图像与522张开发评估图像；评估集共12250个核，其中145个不接触边缘的死亡核分布在11张图像。死亡核包括凋亡与坏死核。唯一匹配要求预测点位于标注中心三像素以内；逐步解冻实验的分数阈值为0.5，正式结果均来自第130轮最后模型。
-
-原始判定要求两个种子均满足：死亡核召回至少0.60、提升至少0.05且成对重采样区间下界为正、精度至少0.75，以及总体召回和精度下降均不超过0.02。逐步解冻与全部额外点诊断成对判定均为false。以下分析保持原规则。
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {特征适配与网格对齐：随机平移、全层训练、位置修正与多次对齐};
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {分数与候选筛选：插值顺序、低阈值、位置汇总与质量评分};
+\draw[-{Stealth},thick,blue!65!black] (n0) -- (n1);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {最新实验：逐步解冻、未匹配点归属、保留原预测后补点};
+\draw[-{Stealth},thick,blue!65!black] (n1) -- (n2);
+\end{tikzpicture}\end{center}
+当前记录还确认：此前未完成的全层模型种子1位置读出评估已补齐。下一步以固定数值模式的共同预热检查，以及候选存在、中心位置和新增收益的分离诊断为重点。
 
 
 \clearpage
-\section*{此前实验构成的对照链}
-\begin{center}\small\begin{tabular}{lll}\toprule
-实验 & 改变 & 观察\\\midrule
-P15 & 训练时随机平移 & 阈值0.5下死亡核−28／−13\\
-P22 & 全24层对照后12层 & 死亡核+18／+20；精度72.84／73.36\%\\
-P34 & 冻结检测器加偏移读出 & 前三组新增158–172；丢失158–182\\
-P35 & 16种图像与分块网格对齐 & 11\%–14\%始终未匹配\\
-P36 & 在训练图像选择低分数规则 & 平移模型死亡核101／99对照44／44\\
-P38 & 六特征候选质量评分 & 比支持数筛选少676／377个额外点\\
+\section*{阅读路线与实验名称}
+P或D加数字是项目保存记录的实验编号；正文始终同时给出具体方法。P29和P31仅作为中间输出诊断的已完成模型来源，分别解释其前后层更新和组归一化操作。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{p{0.14\linewidth}p{0.49\linewidth}p{0.27\linewidth}}\toprule
+编号 & 具体方法 & 解释的问题\\\midrule
+P15 / P22 & 随机平移训练／全24层适配 & 特征与对齐\\
+D32 / D33 & 中间分数图／插值顺序 & 分数和位置\\
+P34 / P35 & 位置偏移读出／16次对齐 & 已有点的位置\\
+P36 / D37 & 低阈值与位置汇总／逐核诊断 & 弱分数与漏检\\
+P38 & 六特征候选质量评分 & 排序与删除损失\\
+P40 & 一次解冻与逐步解冻 & 适配日程\\
+D39 & 未匹配点归属与保留后补点 & 新增匹配价值\\
 \bottomrule\end{tabular}\end{center}
-随机平移训练实验检验模型是否依赖16像素分块网格，保持原256像素输入和检测头。固定0.5阈值下，内部死亡核匹配减少28／13个；后续低分数分析却发现该模型产生了可用的弱候选。因此，这一对照有助于分开表示稳定性与分数校准。
+训练集用于模型学习与候选规则选择，开发评估集用于比较已经固定的规则。所有实验中的19／1依次表示随机种子19和1；“内部死亡核”指人工标注区域不接触图像边缘的凋亡或坏死核。各实验使用自身成对对照，图注注明计算范围和数值模式。
 
-全层适配实验只改变编码器可训练层数，在原学习率下比较24层与后12层。内部死亡核增加18／20个，总体匹配增加738／753个，未匹配点减少250／211个。这一稳定成对信号推动优化日程研究，但绝对死亡核召回与精度仍低于固定要求。逐步解冻采用新的共同预测头预热对照，与原全层实验的控制条件分别说明。
-
-偏移读出实验冻结全层实验检测器，只训练73986参数的位置读出。训练图像中99.4\%–99.8\%的中心位于三像素以内，开发评估图像为71\%–81\%。移动预测点后，新增与丢失匹配数量相近。已完成的种子1补齐评估确认，训练位置读出准确，仍不能保证开发图像的保留点改善。
-
-16对齐实验对同一冻结模型使用固定平移。训练图像内部核在训练对齐方式下匹配97.4\%–99.2\%，其他15种方式下为67.1\%–72.6\%；评估图像两者均为61\%–68\%。这一对照直接测量对齐敏感性。0.5阈值下平均分数图压低许多峰，因而后续实验在平移训练图像上选择分数与候选点组规则。
-
-多对齐候选实验在开发评估之前，用训练图像选择0.2分数阈值与一致性规则。平移训练模型随后匹配101／99个内部死亡核，对照0.5阈值为44／44；精度为66.04\%／66.50\%。召回提升确认了可用弱响应，精度代价则要求进一步辨别候选。后续逐对象诊断重放相同解码，分开对齐敏感与低分数漏检。
-
-候选质量实验在120张训练图像上学习六特征评分，在另120张上选择规则。平移模型比支持数筛选减少676／377个未匹配点，精度改善至71.99\%／70.17\%。替换预测仍可能删除有效原匹配，全层模型的质量筛选还增加额外点。最新诊断据此直接检验保留策略与新增收益，并追踪额外点在原始掩膜中的位置。
-
-中间分数图诊断发现，开发评估图像中匹配点与标注中心的距离中位数为1.41像素，所选训练图像中为0。基于损失定义的计算提示，位置不确定性会压低精确中心处的分数。这些观察推动了偏移读出和对齐对照，但尚未形成完整的因果解释。
-
-偏移读出实验的全层种子1已补齐完整评估：原始匹配7933个、内部死亡核84个；移动并合并后为7909个与83个，新增142个、丢失166个。此前待完成状态由此更新。多对齐实验表明，对齐方式与分数选择显著改变预测点集合；候选质量评分改善排序，但死亡核召回与精度的权衡仍待解决。
+图中标注中心以（行，列）表示：行从上向下，列从左向右，坐标从0开始。“新增匹配”指原先漏检而被新规则找到的标注核，“丢失匹配”指原先找到而被新规则漏掉的核。
 
 
 \clearpage
+\section*{模型如何从图像得到一个预测点}\label{chapter2}
+检测器的编码器是 UNI：一个把组织图像转成特征向量的预训练模型。256×256 像素图像被切成 16×16 像素小块。每个小块对应一个 1,024 维向量；24 个编码层逐步处理这些向量。检测头把特征转成表示核中心位置的二维分数图。
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {输入：256×256 像素组织图像};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {读取第 6、12、18、24 层特征；每路投影到 192 通道};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {融合与放大：得到 128×128、64 通道特征};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {1×1 卷积输出原始预测值，再插值到 256×256};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n3] (n4) {转换成分数 → 找局部峰 → 按阈值保留预测点};
+\draw[-{Stealth},thick,blue!60!black] (n3) -- (n4);
+\end{tikzpicture}\end{center}
+原始预测值称为 logit，可以为正或负。sigmoid 是把它转换为 0 到 1 分数的函数；logit 为 0 时分数为 0.5。分数图上的局部峰，就是周围小窗口内最高的位置。解码指从分数图提取、筛选预测点的整个过程。
+
+
+\clearpage
+\section*{必要术语：这些数值和模块各是什么}\label{chapter3}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.25\linewidth}p{0.66\linewidth}}
+\toprule
+术语 & 在本报告里的含义\\
+\midrule
+参数与更新 & 参数是控制模型计算的数值；更新是训练时改变这些数值\\
+预训练 & 模型先在其他图像上学习，再用于当前核检测任务\\
+特征与通道 & 特征是描述图像模式的数值；1,024 维是 1,024 个数，64 通道是每个位置 64 个数\\
+卷积 & 组合一个小窗口内的数值；3×3 读取相邻位置，1×1 组合同一位置的各通道\\
+学习率 & 控制每次训练更新的步幅，值较小表示步幅较小\\
+最后检查点 & 训练结束保存的模型参数；这些检测器均使用第 130 轮的参数\\
+BF16 / FP32 & 16 位与 32 位数值表示；舍入差异可能改变个别峰值和匹配\\
+F1 & 2×精度×召回率 ÷（精度+召回率）；两者都高时 F1 才高\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{数据、标注中心与比较规则}\label{chapter4}
+沿用 PanNuke 第 1 折内部的固定划分：2,134 张训练图像和 522 张开发评估图像。训练集用于模型学习；开发评估集用于观察固定方法在新图像上的表现。开发图像含 12,250 个标注核，其中 145 个死亡核的标注区域不接触图像边界，分布在 11 张图像。死亡类包括凋亡和坏死细胞核。
+
+标注中心由核的人工标注区域计算：取区域内最接近质心的像素。坐标写成 (y,x)，y 从上向下，x 从左向右。若预测点距离该中心不超过 3 像素，它可以参与匹配；每个标注核和每个预测点各最多匹配一次，程序选择能匹配最多对象的分配。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.26\linewidth}p{0.65\linewidth}}
+\toprule
+量 & 直白解释\\
+\midrule
+召回率（检出率） & 匹配核数 ÷ 全部标注核数\\
+精度 & 匹配点数 ÷ 全部预测点数\\
+额外点 & 未获得一对一匹配的预测点\\
+F1 & 精度与召回率的调和平均\\
+种子 19、1 & 两次随机初始化与训练过程\\
+\bottomrule
+\end{tabular}
+\end{center}
+例如，100 个标注核中找到 70 个，模型共给出 90 个点，则召回率为 70\%，精度为 77.8\%，另有 20 个额外点。额外点可以在背景中，也可以位于核内但偏离中心，或重复另一预测。
+
+P34 后续中心比较使用同一次单精度浮点前向结果；D32 原中间图包含 BF16 混合精度结果。各章明确数据范围与数值精度。本阶段指标为中心检测；正式实例分割评价另按最后检查点、官方实现和三划分报告。
+
+
+\clearpage
+\section*{P15：训练时让图像移动，改变对齐经历}\label{chapter5}
+\subsection*{做了什么}
+在自身对照模型的基础上，训练时将图像沿两个轴各随机移动 −16 到 16 个整数像素。空出的区域填白色，标注中心同步移动，移出画面的中心删除。平移发生在原有旋转、翻转与颜色增强之前。模型仍更新编码器最后 12 层，使用相同的 130 轮训练、种子 19 和 1。
+
+\subsection*{发现了什么}
+本阶段重新读取最后检查点时，固定阈值 0.5 下平移模型找到 4,771、4,600 个开发核，自身对照为 7,255、7,285 个。它给出的点较少、精度较高，两个种子的内部死亡核都仅匹配 44 个。后续 P36 用训练集选择阈值后，发现了大量此前低于 0.5 的有效点。
+
+\begin{center}\input{figs/p15_original_zh}\end{center}
+\subsection*{这项实验有什么用}
+P15提供了一个经历过多种网格对齐的检测器，使我们能把预测位置稳定性和分数高低分开分析。后来观察到的“更稳定但分数更低”来自这一具体对照，后文把它与相同解码下的自身对照比较。
+
+
+\clearpage
+\section*{P22：让全部编码层适配核检测}\label{chapter6}
+\subsection*{做了什么}
+对照仅训练最后 12 个编码层；实验模型训练全部 24 个层。编码器学习率固定为 $10^{-5}$，检测头、图像划分、增强、损失和 130 轮训练保持同一设置。两个模型各使用种子 19 和 1。编码层是逐步提取图像特征的计算模块，扩大更新范围使早期特征也能适应中心检测任务。
+
+\begin{center}\input{figs/p22_original_zh}\end{center}
+\subsection*{发现与研究意义}
+本阶段单精度结果中，全层模型匹配 85、84 个内部死亡核，自身对照为 66、61 个；总体匹配数从 7,255、7,199 增到 7,979、7,933。D32 进一步发现全层适配减少了弱响应的观察，但核内峰偏离标注中心的现象仍在。更充分的特征适配有利于检出，位置读出和分数筛选仍需要分别处理。
+
+历史 BF16 结果与当前单精度重放分开保留：例如全层种子 1 的内部死亡核计数为 82 与 84。后续成对结果均从同一精度下的自身对照计算。
+
+
+\clearpage
+\section*{D32：记录预测产生的每一步}\label{chapter7}
+\subsection*{做了什么}
+复用 P22、P29、P31 的对照与实验模型、两个种子的 12 个最后检查点。P29 更新前 6 层与后 6 层；P31 在检测头加入组归一化，即按通道分组后调整特征的数值尺度。记录插值前后的预测值、分数、局部峰、筛选结果和逐核坐标，并检查单像素平移后的变化。全部 522 张开发图像用于检出统计；145 个内部死亡核用于中间响应的详细比较。
+
+\subsection*{看到了什么}
+12 个模型重复观察同样 145 个核，形成 1,740 次模型—核观察，其中 875 次漏检。334 次漏检的粗网格贡献含非负预测值、细网格中心附近却低于 0.5；183 次漏检在核内已有被保留的点，但离中心超过 3 像素。这些标记可以重叠。6,048 次单像素平移观察中，744 次跨过 0.5 阈值，约占 12.3\%。
+
+\begin{center}\input{figs/d32_counts_zh}\end{center}
+D32 用实际数组把三种问题分开：模型分数弱、插值后的中心附近分数下降、核内强峰位置偏离。180 张诊断 PNG 与数组、坐标已经保存。第一次绘图因缺少绘图包停止，后续仅改 PNG 绘制并完成原定计算。
+
+
+\clearpage
+\section*{D32 的具体例子：看见核，却没有匹配中心}\label{chapter8}
+乳腺组织图像 178 中，P22 对照种子 19 的死亡核标注中心为 (191,86)，面积 286 像素。该核内有预测点 (190,89)，分数约 0.963，距中心 √10≈3.16 像素。固定规则要求距离不超过 3 像素，因此该点计为额外点，该核计为漏检。中心 3 像素内的最高分数约为 0.108。
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {标注中心 (191,86)};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {核内预测 (190,89)，分数 0.963};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {相距 3.16 像素，超过 3 像素匹配半径};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {统计结果：1 个漏检核 + 1 个额外点};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+\subsection*{从这个例子得到什么}
+响应位置和中心位置是两个不同的量。一个核内可以有很高分的预测，最终却没有匹配到标注中心。这类对象适合检验位置修正；对核内整体分数很弱的对象，单纯移动已有点则缺少可移动的候选。
+
+同一位置的核在后续对象表中使用另一套行编号。本文用图像编号与中心坐标对应对象；“实例 4”来自原始掩膜编号，“对象 3”来自后续对象表的索引。
+
+
+\clearpage
+\section*{D32 图解：插值前后与实际匹配}\label{chapter9}
+P22 对照，种子 19，乳腺组织图像 178。原图包含 40 个标注核，保留 34 个点，匹配 20 个，额外点 14 个。分数图越接近白色，中心分数越高；黑色接近 0，两张图共用 0 到 1 色标。
+
+\begin{center}
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont 原图与标注中心\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_0.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont 128 网格中心分数\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_1.png}
+\end{minipage}\par\vspace{2mm}
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont 256 网格中心分数\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_2.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont 匹配结果：绿匹配 / 黄漏检 / 红额外\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_3.png}
+\end{minipage}\par\vspace{2mm}
+\end{center}
+原分数和坐标来自 D32 保存图。中心 (191,86) 的死亡核在原图为黄色圈；匹配图中附近出现红叉，对应前页解释的核内偏离点。
+
+
+\clearpage
+\section*{D33：交换插值与分数转换的顺序}\label{chapter10}
+\subsection*{做了什么}
+在 D32 保存的数组上比较两个计算顺序。原方法先对 logit 做双线性插值，再用 sigmoid 转为分数；对照先转分数，再对分数插值。双线性插值用相邻 4 个网格值加权得到新像素。两种方法使用相同权重、0.5 阈值、局部峰筛选和 3 像素匹配。
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {原方法：粗网格 logit → 插值 → sigmoid → 分数};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {对照：粗网格 logit → sigmoid → 插值 → 分数};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\end{tikzpicture}\end{center}
+因为 sigmoid 是非线性函数，交换顺序会改变数值。一个特定示意例子中，背景分数为 0.01，粗网格只有一个窄峰：原方法要求粗峰约 0.9727 才能使输出达到 0.5；先转换分数的方法约需 0.8811。真实图中的峰宽与形状由实际数组决定。
+
+\subsection*{评估范围}
+比较 12 个模型在固定 11 张含内部死亡核的开发图像上的结果：共 488 个标注核，包含全部 145 个内部死亡核。作业只处理数组，237 秒完成，生成 180 张对照图。
+
+
+\clearpage
+\section*{D33 结果：多找到一些核，也多出重复预测}\label{chapter11}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.35\linewidth}p{0.25\linewidth}p{0.14\linewidth}p{0.15\linewidth}}
+\toprule
+模型 / 种子 & 死亡核：原→新 & 新增匹配 & 新增额外点\\
+\midrule
+全层对照 / 19 & 67 → 80 & +20 & +91\\
+全层对照 / 1 & 62 → 70 & +23 & +64\\
+全层适配 / 19 & 85 → 89 & +13 & +161\\
+全层适配 / 1 & 82 → 90 & +17 & +122\\
+前后层对照 / 19 & 65 → 78 & +22 & +45\\
+前后层对照 / 1 & 67 → 76 & +22 & +75\\
+前后层适配 / 19 & 81 → 83 & +9 & +26\\
+前后层适配 / 1 & 80 → 82 & +9 & +30\\
+归一化对照 / 19 & 65 → 75 & +23 & +55\\
+归一化对照 / 1 & 68 → 72 & +14 & +72\\
+组归一化 / 19 & 73 → 84 & +22 & +28\\
+组归一化 / 1 & 70 → 77 & +18 & +44\\
+\bottomrule
+\end{tabular}
+\end{center}
+每个模型净增加 2 到 13 个死亡核匹配，额外点增加 26 到 161 个，固定 11 图上的精度全部下降。新增额外点的 813 次观察中，491 次在核内且距中心不超过 3 像素，但该核已被另一点分配；137 次在核内且偏离中心；185 次位于标注核外。
+
+\subsection*{研究意义}
+分数计算顺序能让已有弱峰跨过阈值，同时会让同一颗核附近出现多个预测。D33 因此把“多产生候选”与“得到更多独立的有效中心”分开。后续方法需要同时考虑候选的位置、重复关系和分数。
+
+
+\clearpage
+\section*{D33 图解：细网格峰变宽，额外点增加}\label{chapter12}
+全层适配模型，种子 19，乳腺组织图像 178，40 个核。上行原顺序匹配 20 个、额外 17 个；下行先转分数再插值，匹配 21 个、额外 22 个。以下比较同一分数色标下的细网格与匹配图。
+
+\begin{center}\begin{tabular}{cc}
+\includegraphics[width=.475\linewidth]{assets/d33_depth178_original_2.png} & \includegraphics[width=.475\linewidth]{assets/d33_depth178_original_3.png} \\
+\multicolumn{2}{c}{原顺序：细网格分数 / 匹配结果} \\
+\includegraphics[width=.475\linewidth]{assets/d33_depth178_alternative_2.png} & \includegraphics[width=.475\linewidth]{assets/d33_depth178_alternative_3.png} \\
+\multicolumn{2}{c}{先转换分数：细网格分数 / 匹配结果} \\
+\end{tabular}\end{center}
+细网格图中部分亮峰周围的高分区域扩大；匹配图新增红叉。颜色含义：黑到白是 0 到 1 的分数；绿点匹配、黄圈漏检、红叉额外。
+
+
+\clearpage
+\section*{P34：给已有预测点学习一个移动量}\label{chapter13}
+\subsection*{做了什么}
+冻结 4 个 P22 检测器，在它们的 64 通道特征图上增加位置读出：两个 3×3 卷积和一个输出 2 个位移分量的 1×1 卷积，共 73,986 个参数。核内每个像素都学习指向标注中心的纵向、横向位移；先对每个核的绝对误差取平均，再对核取平均，使大小核权重相同。
+
+每个检测器训练两个读出：一个使用原增强；另一个增加每轴 −8 到 8 像素平移。两者起始权重与图像顺序相同，在全部 2,134 张训练图像上训练 12 轮。解码比较原点、移动后的点、移动后合并 2 像素内相邻点。
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {冻结检测器给出预测点 (y,x)};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {读出预测位移 (Δy,Δx)};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {新位置：(y+Δy, x+Δx)};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {合并 2 像素内的点，再做一对一匹配};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+在 48 张按标注固定选择的训练图像、同样图像平移 (5,3) 后的版本、全部开发图像上评估。选定的 48 图仅用于诊断，读出训练使用全部训练集。
+
+
+\clearpage
+\section*{P34 结果：移动修正带来的新增与丢失接近}\label{chapter14}
+\begin{center}\input{figs/p34_movement_zh}\end{center}
+带平移读出、移动并合并后：对照种子 19 新增 158、丢失 173；对照种子 1 新增 172、丢失 182；全层种子 19 新增 172、丢失 158。净变化分别为 −15、−10、+14。全层种子19的内部死亡核从85变为83。补齐的全层种子1新增142、丢失166，净减少24；总体匹配7933→7909，内部死亡核84→83。
+
+\begin{center}\input{figs/p34_offset_zh}\end{center}
+
+
+\clearpage
+\section*{P34 的发现：位置读出在新图像上仍有误差}\label{chapter15}
+读出在训练图像上把中心放到 3 像素以内的比例约 99.4\% 到 99.8\%，在开发图像上约 70.6\% 到 80.6\%，取决于检测器和读出。加入平移改善了读出在移动图像上的误差，却没有转化为同等幅度的最终检出收益。
+
+原因可以从新增和丢失数量直接看到：移动能把一些原本偏离中心的点推入匹配半径，也把已经有效的点推了出去。对全层种子 19，净新增只有 14 个核，是 172 次找回与 158 次丢失的合计。
+
+\subsection*{对下一步有什么用}
+P34 实测了已有特征能否支持更准确的位置读出。当前结果把研究重点转向保留有效点、汇总多个对齐位置和选择候选；增加新的位置修正前，需要先说明它能保护哪些已有匹配。
+
+图中的“读出误差”在标注中心处查询位移模块；“最终匹配”在检测器实际给出的预测点处查询模块。两者回答不同问题，后者包含点选择、移动和合并的共同影响。
+
+
+\clearpage
+\section*{P35：同一张图像，换 16 种网格对齐}\label{chapter16}
+\subsection*{做了什么}
+冻结 4 个 P22 检测器，每个轴分别移动 −8、−4、0、4 像素，组合成 16 种对齐。每次预测后把坐标移回原图，比较原图单次预测、16 张分数图平均、16 张 logit 图平均后再转分数。三个解码都用 0.5 阈值。
+
+原对齐指没有平移的图像；其他对齐指 15 个非零组合。为了观察没有截边的同一颗核，单独统计距四边至少 24 像素的中心区域核：48 张选定训练图像中 1,227 个、开发图像中 7,014 个。
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {每轴偏移：−8、−4、0、4 像素};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {16 种组合，每次仍用同一个冻结模型};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {把所有预测位置还原到原图坐标};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {逐核计数：多少种对齐能找到这颗核？};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+图像内容与权重保持相同，变的是内容落在 16 像素图块内的位置。这个对照直接测量网格对齐依赖。
+
+
+\clearpage
+\section*{P35 结果：训练图像的高检出依赖原对齐}\label{chapter17}
+\begin{center}\input{figs/p35_alignment_zh}\end{center}
+训练图像原对齐约 97\% 到 99\%，其他对齐约 67\% 到 73\%；开发图像原与其他对齐均约 61\% 到 68\%。同一批训练核只移动几像素，就从近乎全部检出降到接近开发图像水平。
+
+\subsection*{逐核发现}
+中心区域开发核中，约 86\% 到 89\% 至少在一种对齐下匹配；约 51\% 到 61\% 仅在部分对齐下匹配。换对齐确实能找回单次预测漏掉的对象，多次预测提供了互补的位置候选。
+
+这些比例逐核利用标注检查“有没有一种对齐可匹配”；实际输出仍要从所有候选中选择。
+
+
+\clearpage
+\section*{P35 结果：直接平均窄峰会降低检出}\label{chapter19}
+\begin{center}\input{figs/p35_average_zh}\end{center}
+分数图平均仅匹配约 9\% 到 15\% 的开发核，精度约 95\% 到 96\%；logit 平均匹配约 4\% 到 8\%。即使某颗核在每种对齐都被找到，平均后的分数也可能低于 0.5：全层种子 19 这类对象的单次分数中位数约 0.892，平均后约 0.488。
+
+\subsection*{从操作中得到的解释}
+不同图的峰顶位于相邻像素。同一像素在一张图中是峰顶，在另一张图中可能只是低分数的侧面。逐像素平均把这些值混在一起，峰值因此下降。后续 P36 先提取点，再汇总点的位置，并单独选择分数阈值。
+
+
+\clearpage
+\section*{P36：分开选择阈值和汇总位置}\label{chapter20}
+\subsection*{做了什么}
+扩展到 P22 与 P15 的 8 个冻结检测器。固定抽取 240 张训练图像、全部 522 张开发图像；每张图像生成 16 种对齐，分别采用白色填充和镜像填充。镜像填充用边缘内容的反射补上空出部分。保存所有分数不低于 0.1 的局部峰，坐标回到原图。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.24\linewidth}p{0.67\linewidth}}
+\toprule
+解码 & 具体步骤\\
+\midrule
+原解码 & 原对齐，保留分数 ≥0.5 的局部峰\\
+选择阈值 & 训练图像上从 0.1 到 0.9 选择阈值，再应用到原对齐\\
+位置汇总 & 从 15 个平移对齐收集 ≥0.5 的点，在固定半径内归组，对组内位置取平均\\
+\bottomrule
+\end{tabular}
+\end{center}
+在平移后的训练图像上选择使 F1 最大的阈值；在训练图像上选择填充方式、2/3/4 像素半径和 1 到 15 个支持对齐的规则。所有规则先写入磁盘，再读取开发结果。原对齐不参与选择，避免训练图像原对齐近乎完美的检出主导规则。
+
+一个候选点的“支持数”是有多少种有效对齐在附近给出了点。靠近边缘时，一些对齐无法观察该位置，支持要求按有效对齐比例计算。
+
+
+\clearpage
+\section*{P36 的阈值结果：平移模型的大量点分数偏低}\label{chapter21}
+\begin{center}\input{figs/p36_shift_threshold_zh}\end{center}
+两个平移模型都在训练图像上选择了 0.2。开发核匹配数从 4,771、4,600 增到 8,463、8,542，召回率从 38.95\%、37.55\% 增到 69.09\%、69.73\%。新增 3,692、3,942 个匹配，保存点重放中原匹配没有丢失。内部死亡核从 44、44 增到 101、99。
+
+\begin{center}\input{figs/p36_threshold_precision_zh}\end{center}
+接纳低分数点扩大覆盖，同时精度从约 86\% 降到约 66\%。因此下一步要研究哪些新增点是真正漏检核的中心，哪些是背景、偏离或重复预测。
+
+
+\clearpage
+\section*{如何理解低分数：精确像素监督与中心容差}\label{chapter23}
+当前训练损失把标注中心的一个像素设为正样本，中心周围仍是负样本，只是惩罚较轻。评估则允许预测在中心 3 像素以内。模型学习时需要决定具体哪一个像素是中心；评估接受一个小范围内的位置。
+
+用一个简化理论例子理解这两种要求：模型对中心位置的判断有一定波动，最可能位置附近形成高斯分布。分布标准差越大，中心可能分散到更多像素。按照本项目损失计算，使平均损失最小的最高分数如下。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.31\linewidth}p{0.25\linewidth}p{0.33\linewidth}}
+\toprule
+位置标准差（像素） & 最优峰分数 & 预测落入 3 像素比例\\
+\midrule
+0.5 & 0.796 & >99.9\%\\
+1.0 & 0.480 & 98.9\%\\
+1.5 & 0.335 & 86.7\%\\
+2.0 & 0.265 & 68.1\%\\
+3.0 & 0.195 & 40.0\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+标准差是位置分散程度，表中为理论设定。一个峰分数低于 0.5 时，它的位置仍可能满足评估容差。实测依据是 P36 接纳 0.2 后大量核被匹配、平移模型的位置变化更小。具体的分数变化来自训练、表征和损失的哪些部分，是后续独立对照的问题。
+
+
+\clearpage
+\section*{P36 位置汇总：找回的核与移动丢失的核}\label{chapter24}
+\begin{center}\input{figs/p36_depth_consensus_zh}\end{center}
+全层种子 19 汇总新增 1,163 个匹配、丢失 871 个，净增 292；种子 1 新增 1,096、丢失 825，净增 271。对应精度为 73.63\%、72.29\%。位置平均可以补回其他对齐中出现的核，也会改变原有效点的坐标和选择。
+
+平移模型从 4,771、4,600 个匹配变为 6,475、6,399 个，精度为 80.88\%、81.38\%，内部死亡核为 71、69 个。它们选定只需一种有效对齐支持的规则；全层模型则要求 5 或 6 种对齐。
+
+\subsection*{研究意义}
+先提点再汇总位置，保留了分数图直接平均时被削弱的峰。平移模型低阈值单图的召回更高，高阈值位置汇总的精度更高；这个实测取舍推动 P38 把低分数接纳与候选筛选结合。
+
+
+\clearpage
+\section*{乳腺图像 178：位置与分数的逐核解释}\label{chapter26}
+\subsection*{找回：上皮核对象 23}
+中心 (71,38)，原对齐 3 像素内的最高峰分数为 0.202。0.5 和选定的 0.3 都会删除这个峰。4 种平移对齐能匹配这颗核，汇总位置为 (69.33,38.33)，距标注 1.70 像素。因此找回来自其他对齐的预测位置。
+
+\subsection*{保留但接近边界：死亡核对象 3}
+中心 (191,86)，面积 286 像素，三种解码都能匹配。原分数为 0.926；汇总点距中心 2.97 像素，接近固定 3 像素边界。增加对齐可以找回一些核，同时移动位置也会影响已经找到的核。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.15\linewidth}p{0.22\linewidth}p{0.27\linewidth}p{0.25\linewidth}}
+\toprule
+对象 & 原峰分数 & 汇总距中心 & 结果\\
+\midrule
+23 & 0.202 & 1.70 像素 & 找回\\
+3 & 0.926 & 2.97 像素 & 保持匹配\\
+\bottomrule
+\end{tabular}
+\end{center}
+两个例子分别说明：一个对齐方式下的分数与其他方式下的可用候选需要分别记录；位置汇总应同时报告实际坐标和支持次数。
+
+
+\clearpage
+\section*{结肠图像 1482：分数不足与持续漏检的差别}\label{chapter28}
+\subsection*{死亡核 7：已有合适位置，分数略低}
+中心 (141,65)，面积 504 像素。原对齐 3 像素内最高峰分数 0.486，低于 0.5，高于训练选择的 0.2。下调阈值找回该核；12 种平移对齐也能匹配，位置汇总距离为 1.90 像素。
+
+\subsection*{死亡核 51：保存范围内没有近中心点}
+中心 (145,86)，面积 67 像素。全层模型和平移模型在所有对齐、0.1 保存下限下都没有 3 像素内可匹配点。原对齐 6 像素内也没有已记录峰。这个对象需要新的位置或图像信息来产生合适候选。
+
+\subsection*{死亡核 55：更小的核仍可以找到}
+中心 (153,35)，面积 57 像素，比对象 51 更小。平移模型原分数为 0.575，汇总距中心 1.11 像素，可以匹配；全层模型漏检。图中小核的外观与相邻结构并不相同，面积只是描述困难的一项特征。
+
+
+\clearpage
+\section*{D37：用保存点解释每颗核的结局}\label{chapter29}
+\subsection*{做了什么}
+重放 P36 保存的全部预测点，在 8 个模型、240 张训练和 522 张开发图像上重现原解码、阈值解码和位置汇总。再按固定顺序把每个标注核分到以下唯一一类。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.32\linewidth}p{0.59\linewidth}}
+\toprule
+类别 & 具体含义\\
+\midrule
+1 原来匹配 & 原对齐、0.5 下已匹配\\
+2 换对齐匹配 & 原来漏检，另一对齐在 0.5 下匹配\\
+3 仅低分数匹配 & 需要接纳 0.1 到 0.5 的点才匹配\\
+4 分配竞争 & 附近有点，但一对一分配给另一核\\
+5 无近中心保存点 & 所有对齐在 0.1 下均无 3 像素内点\\
+\bottomrule
+\end{tabular}
+\end{center}
+顺序让类别互不重叠；降低阈值会改变相邻核的分配，也按这一顺序处理。标注用于解释点的可用性。该诊断复用保存记录，56.47 秒完成，固定图像与逐核坐标一起保存。
+
+
+\clearpage
+\section*{D37 结果：两类模型的主要漏检来源不同}\label{chapter30}
+\begin{center}\input{figs/d37_misses_zh}\end{center}
+白色填充、全部 12,250 个开发核。全层种子 19 原漏检 4,271 个，2,476 个可换对齐匹配，占 58.0\%；401 个仅低分数匹配，占 9.4\%；2 个涉及分配竞争；1,392 个无近中心保存点。平移种子 19 原漏检 7,479 个，对应为 2,104、4,141、0、1,234。
+
+\subsection*{研究意义}
+全层模型主要从换对齐获得候选；平移模型主要从接纳低分数点获得候选。两个种子重复了这一差异，因此 P38 选择同时使用分数、位置支持和位置离散程度来筛选低分数候选。
+
+第 5 类按“分数至少 0.1、距中心不超过 3 像素”的实际记录条件定义。远处的核内点和更低分数响应另属需要进一步测量的信息。
+
+
+\clearpage
+\section*{P38：把低分数点组成候选，再学习质量}\label{chapter32}
+\subsection*{问题与对照}
+P36 的低阈值单图找到了更多核，高阈值汇总给出更高精度。P38 接纳已有记录中 ≥0.1 的点，比较“仅按支持数筛选”和“学习六项特征的质量评分”。两者使用完全相同的候选组，因此可以单独观察质量评分的作用。
+
+\subsection*{具体操作}
+只用镜像填充的 15 个平移对齐，原对齐排除。按分数从高到低访问预测点，在距离首个点 4 像素内归到同组；每个对齐只贡献组内最高分点，避免一张图重复贡献多个峰。输出位置为这些点的平均坐标。
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {保存点：15 个对齐，分数 ≥0.1};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {4 像素归组；每个对齐只贡献一次};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {相同候选组 → 支持数筛选 / 学习质量筛选};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {筛选后重新一对一匹配，记录新增与丢失};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+检测器权重与保存点保持冻结，P38 只训练很小的候选评分模型。SLURM CPU 作业 55918618 已在 291 秒内完成，8 个模型和 8 张固定图保存完毕。
+
+
+\clearpage
+\section*{P38：质量评分输入的六个量}\label{chapter33}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.35\linewidth}p{0.56\linewidth}}
+\toprule
+输入 & 直白解释\\
+\midrule
+最高分数的 logit & 组内最强原检测分数，经 log(p/(1−p)) 转换\\
+平均分数的 logit & 组内平均原分数的同样转换\\
+支持比例 & 给出候选的对齐数 ÷ 有效对齐数\\
+位置离散程度 & 各点到组平均位置的均方距离开平方\\
+分数标准差 & 不同对齐的分数波动多大\\
+最高分减平均分 & 是否只有一个对齐特别高分\\
+\bottomrule
+\end{tabular}
+\end{center}
+逻辑回归把六个量加权组合，再用 sigmoid 得到 0 到 1 的质量分。训练标签来自候选组与标注的一对一分配：被分配到核的组记 1，其余记 0。拟合前按训练子集均值与标准差归一化特征；系数使用固定强度 1 的平方惩罚，降低过大权重。
+
+原检测分数回答“这里像不像中心”；质量分回答“这样的候选组在训练记录中是否能匹配核”。两者来自不同模型。质量模型应用时仅读取保存点的数值与坐标。
+
+
+\clearpage
+\section*{P38：如何学习与选择，怎样比较收益}\label{chapter34}
+将 P36 的 240 张训练图像按固定图像编号哈希分成两组，各 120 张。哈希把编号转换为固定排序键，因此同一编号始终得到相同分组。第一组学习逻辑回归，第二组选择筛选规则。支持数尝试 1/15 到 15/15；质量分阈值尝试 0.05 到 0.95，步长 0.05。在精度至少 75\% 且非空的规则中选择 F1 最高者，同分取更高阈值或更多支持。
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {120 张训练图像：学习质量模型};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {另 120 张训练图像：选择固定筛选规则};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {8 个模型的规则全部写入磁盘};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {522 张开发图像：按固定规则评估};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+两组图像分别承担质量拟合与规则选择，且都曾用于检测器训练。开发图像测量校准关系的迁移。主要比较平移模型与自身 P15 对照，两者都使用同样的质量筛选；还比较每个模型的质量筛选、支持数筛选、原解码、P36 阈值和 P36 汇总。
+
+这套比较分别回答：低分数候选是否有用、学习质量是否优于支持数、训练方式是否在相同筛选下提高死亡核检出。
+
+
+\clearpage
+\section*{P38 结果：平移模型的额外点有所减少}\label{chapter35}
+\begin{center}\input{figs/p38_extra_zh}\end{center}
+相对同一候选组的支持数筛选，种子 19、1 的额外点分别减少 676、377 个；匹配核数分别减少 166、增加 4 个。精度从 68.23\%、67.92\% 提高到 71.99\%、70.17\%，死亡核匹配从 105、101 变为 98、99。
+
+\begin{center}\input{figs/p38_precision_zh}\end{center}
+质量学习减少了一部分额外候选，种子 19 同时损失真实核。报告另与使用同样校准的对照比较，检验检测器训练本身带来的差异。
+
+
+\clearpage
+\section*{P38 结果：相同质量筛选下的成对比较}\label{chapter36}
+\begin{center}\input{figs/p38_paired_dead_zh}\end{center}
+质量筛选下，平移模型相对自身对照多匹配 12、14 个内部死亡核，召回提高 8.28、9.66 个百分点。按组织分层、以图像为单位重采样的成对 95\% 区间为 [4.17,11.18]、[3.03,14.56] 个百分点。
+
+成对自助法在同一组织内抽取图像并保持两个模型成对，重新计算差值；重复 1,000 次。两种子中差值方向一致，当前精度为 71.99\%、70.17\%，固定目标为 75\%。
+
+\subsection*{对全层模型的结果}
+相对支持数筛选，全层质量筛选新增 489、117 个匹配，同时新增 984、175 个额外点。精度从 75.86\%、73.48\% 变为 70.58\%、72.61\%。相同六项特征的筛选收益依赖检测器，支持数是有价值的简单对照。
+
+
+\clearpage
+\section*{P38 结肠图像：两个正确候选，一保留一删除}\label{chapter39}
+\subsection*{保留：死亡核 7}
+中心 (141,65)。低分数归组后，最近组得到 15/15 个对齐支持，质量分为 0.91579，距标注中心 1.89 像素。选定质量阈值为 0.5，候选保留并匹配。
+
+\subsection*{删除：死亡核 10}
+中心 (81,44)。候选距中心只有 1.69 像素，有 11/15 个对齐支持，质量分却为 0.30811。支持数规则保留它，质量规则把它删除。这是筛选造成的真实召回损失：点的位置已经足够准确，但六项特征组合给出的分数较低。
+
+\begin{center}\begin{minipage}[t]{.31\linewidth}\centering 标注核 10\par\includegraphics[width=\linewidth]{assets/p38_object10_zoom_0.png}\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}\centering 支持数：保留\par\includegraphics[width=\linewidth]{assets/p38_object10_zoom_2.png}\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}\centering 质量分：删除\par\includegraphics[width=\linewidth]{assets/p38_object10_zoom_3.png}\end{minipage}\hfill\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.13\linewidth}p{0.18\linewidth}p{0.2\linewidth}p{0.14\linewidth}p{0.23\linewidth}}
+\toprule
+对象 & 支持 & 质量分 & 中心误差 & 质量结果\\
+\midrule
+7 & 15/15 & 0.91579 & 1.89 & 匹配\\
+10 & 11/15 & 0.30811 & 1.69 & 删除\\
+\bottomrule
+\end{tabular}
+\end{center}
+两个误差单位均为像素。质量分与原检测分数不同；质量阈值是在训练图像上选出的。对象 51 仍漏检，最近候选组中心距它 20.14 像素，适当的近中心候选仍待产生。
+
+
+\clearpage
+\section*{P38 固定对象：保留原预测的研究依据}\label{chapter41}
+\subsection*{肺核 78：准确但支持较少}
+中心 (222,125)，面积 78 像素，原解码已匹配。新候选组距中心只有 0.25 像素，得到 4 个对齐支持，质量分 0.19840。支持数和质量两种新规则都删除该核。位置精确和跨对齐支持是不同的特征。
+
+\subsection*{结肠核 43：质量规则可以补回低支持候选}
+全层模型种子 19，图像 1482，中心 (73,19)，面积 89 像素。该候选得到 7 个对齐支持，质量分 0.39413，高于全层所选阈值 0.35。要求 9 个支持的规则删除它，质量规则保留并匹配。
+
+\subsection*{研究意义}
+候选组替换全部原预测时，既能补回新核，也会删除原来正确的核。下一步应把“保护可信原预测”与“评价补充候选的新增价值”分别建模，并同时比较每个点组自身的匹配质量。
+
+
+\clearpage
+\section*{逐步解冻：两条固定训练日程}
+解冻是允许预训练编码器的参数在训练中更新；冻结层继续参与计算，但参数保持原值。预测头把图像特征转成中心分数图。两组前25轮都只训练预测头；一次解冻从第26轮训练全部24层，逐步方案按下表增加可训练层。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{p{0.18\linewidth}p{0.33\linewidth}p{0.36\linewidth}}\toprule
+训练轮次 & 一次解冻 & 逐步解冻\\\midrule
+1–25 & 仅预测头 & 仅预测头\\
+26–50 & 全部24层 & 最后4层\\
+51–80 & 全部24层 & 后12层\\
+81–130 & 全部24层 & 全部24层\\
+\bottomrule\end{tabular}\end{center}
+每种方法各使用随机种子19与1，从相同预训练模型独立开始。输入为256×256像素；每次有效更新合并16张图像，每次显存内处理4张。原始旋转、翻转、颜色增强和中心监督保持固定。编码器初始学习率为0.00001，预测头为0.0003；余弦日程平滑减小学习率，结束时为初始值的10\%。
+
+优化器采用AdamW，它利用历史梯度调整更新并施加权重衰减。新解冻层在第一次收到梯度时建立历史状态，已激活层延续原状态；层激活时学习率与优化器均不重启。中心损失强化较难预测的精确中心，按有效批次中的标注核数归一化。
+
+这个比较测量整套解冻日程的效果：前层的更新次数、开始更新时的学习率和优化器历史都随日程变化。最终比较使用第130轮模型、0.5分数阈值与三像素一对一匹配。
+
+
+\clearpage
+
 \section*{逐步解冻：完整成对结果}
-C表示一次解冻全部层，G表示逐步解冻；随机种子为19与1。
+以下比较一次解冻和逐步解冻。表格中的19与1表示两次独立训练使用的随机种子。
 
 \begin{center}\small\begin{tabular}{lllllll}\toprule
-方案 & 匹配 & 额外点 & 召回\% & 精度\% & 死亡核 & 训练\%\\\midrule
-C s19 & 7593 & 2930 & 61.98 & 72.16 & 70/145 & 98.31\\
-G s19 & 7113 & 3132 & 58.07 & 69.43 & 68/145 & 94.00\\
-C s1 & 7518 & 2857 & 61.37 & 72.46 & 64/145 & 98.49\\
-G s1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
+方案 & 匹配 & 额外点 & 召回\% & 精度\% & 死亡核 & 训练召回\%\\\midrule
+一次／19 & 7593 & 2930 & 61.98 & 72.16 & 70/145 & 98.31\\
+逐步／19 & 7113 & 3132 & 58.07 & 69.43 & 68/145 & 94.00\\
+一次／1 & 7518 & 2857 & 61.37 & 72.46 & 64/145 & 98.49\\
+逐步／1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
 \bottomrule\end{tabular}\end{center}
-两个逐步方案的训练召回也较低：94.00\%／94.42\%，一次解冻为98.31\%／98.49\%。开发评估召回同步下降。观察到的差距因此不限于训练与评估之间的迁移；当前日程下适配不足与这些结果相容，“逐步解冻抑制过拟合”的解释尚无端点支持。
+两个逐步方案的训练召回也较低：94.00\%／94.42\%，一次解冻为98.31\%／98.49\%。开发评估召回同步下降。训练集与开发评估集的检出率同时下降，说明逐步方案在当前日程下学到的中心检测能力较弱。前层更新机会减少是一个需要单独检验的解释。
 
-种子19在全部19种组织中总体匹配均下降；种子1在17种组织下降，卵巢组织持平，肾组织增加2个。乳腺与结肠合计贡献244／189个匹配下降。这些是描述性计数，不是另行选择的组织判定端点。
+种子19在全部19种组织中总体匹配均下降；种子1在17种组织下降，卵巢组织持平，肾组织增加2个。乳腺与结肠合计贡献244／189个匹配下降。逐组织计数用于说明总体下降集中在哪里，正式比较仍采用预先固定的总体指标。
 
 \begin{center}\small\begin{tabular}{llll}\toprule
 图像 & 组织 & 死亡核数 & 种子1变化\\\midrule
-178 & Breast & 1 & 0\\
-776 & Colon & 7 & 4\\
-1025 & Lung & 25 & -1\\
-1037 & Lung & 20 & 0\\
-1038 & Lung & 15 & 0\\
-1482 & Colon & 49 & 6\\
-1756 & Cervix & 15 & -1\\
-2076 & Esophagus & 8 & -2\\
-2482 & Stomach & 3 & 0\\
-2485 & Stomach & 1 & 0\\
-2587 & Uterus & 1 & 0\\
+178 & 乳腺 & 1 & 0\\
+776 & 结肠 & 7 & 4\\
+1025 & 肺组织 & 25 & -1\\
+1037 & 肺组织 & 20 & 0\\
+1038 & 肺组织 & 15 & 0\\
+1482 & 结肠 & 49 & 6\\
+1756 & 宫颈 & 15 & -1\\
+2076 & 食管 & 8 & -2\\
+2482 & 胃 & 3 & 0\\
+2485 & 胃 & 1 & 0\\
+2587 & 子宫 & 1 & 0\\
 \bottomrule\end{tabular}\end{center}
 种子1在两张结肠图像共增加10个死亡核匹配，在其余图像净减少4个，总体增加6个。种子19在宫颈1756增加4个，在食管2076减少4个。阳性图像数量有限，死亡核的组织模式需要在新数据上确认。
 
 
+
 \clearpage
+\section*{逐步解冻：检出率与精度在两个种子中同步下降}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=65mm,ybar,bar width=11pt,ymin=0,ymax=80,enlarge x limits=.2,xtick={0,1},xticklabels={{种子19},{种子1}},ylabel={开发评估召回率（\%）},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,61.983673) (1,61.371429)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,58.065306) (1,58.538776)};
+\legend{{一次解冻},{逐步解冻}}\end{axis}\end{tikzpicture}\end{center}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=65mm,ybar,bar width=11pt,ymin=0,ymax=90,enlarge x limits=.2,xtick={0,1},xticklabels={{种子19},{种子1}},ylabel={开发评估精度（\%）},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,72.156229) (1,72.462651)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,69.428990) (1,69.702566)};
+\legend{{一次解冻},{逐步解冻}}\end{axis}\end{tikzpicture}\end{center}
+全部522张开发图像，12250个标注核；匹配半径为3像素，分数阈值为0.5。召回率下降3.92／2.83个百分点，精度下降2.73／2.76个百分点。对照和实验各自来自本次第130轮最后模型。
+
+
+\clearpage
+
 \section*{解冻日程同时改变适配时长与学习率}
 \begin{center}\small\begin{tabular}{llll}\toprule
 层 & 一次解冻轮数／更新 & 逐步轮数／更新 & 学习率累积比\\\midrule
@@ -88,33 +656,37 @@ G s1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
 12-19 & 105 / 14070 & 80 / 10720 & 56.25\%\\
 20-23 & 105 / 14070 & 105 / 14070 & 100\%\\
 \bottomrule\end{tabular}\end{center}
-前12层在第81轮才激活，此时学习率为3.84e−6；一次解冻在第26轮激活，学习率为9.19e−6。在相同的全局余弦日程下，逐步方案前层的逐更新学习率累积仅为对照的21.25\%。这个量描述更新机会，不等同于实际参数移动量，也不能单独构成因果归因。
+前12层在第81轮才激活，此时学习率为3.84e−6；一次解冻在第26轮激活，学习率为9.19e−6。在相同的全局余弦日程下，逐步方案前层的逐更新学习率累积仅为对照的21.25\%。学习率累积描述每层获得的更新机会；实际参数变化还由梯度、优化器状态和权重衰减共同决定。
 
-\begin{center}\begin{tikzpicture}\begin{axis}[width=.94\linewidth,height=7cm,xlabel={Epoch},ylabel={训练损失},legend style={at={(.5,-.25)},anchor=north,legend columns=2},grid=major,ymin=0,ymax=3.2]
-\addplot[color=blue,thick] coordinates {(1,3.002529) (2,2.424891) (3,2.128409) (4,2.013628) (5,1.961771) (6,1.867398) (7,1.79334) (8,1.811804) (9,1.915543) (10,1.663358) (11,1.694301) (12,1.668063) (13,1.650961) (14,1.615339) (15,1.569244) (16,1.560194) (17,1.577759) (18,1.532422) (19,1.54176) (20,1.543637) (21,1.510008) (22,1.490059) (23,1.470719) (24,1.470077) (25,1.449493) (26,1.44718) (27,1.403862) (28,1.380597) (29,1.358707) (30,1.32653) (31,1.307379) (32,1.275768) (33,1.278351) (34,1.23164) (35,1.205888) (36,1.171287) (37,1.147167) (38,1.108147) (39,1.071162) (40,1.02591) (41,0.9936532) (42,0.9556098) (43,0.9141833) (44,0.8789621) (45,0.8336062) (46,0.8050156) (47,0.7573548) (48,0.7207197) (49,0.6848186) (50,0.6609877) (51,0.623506) (52,0.5858703) (53,0.5651631) (54,0.5344243) (55,0.5179217) (56,0.5050431) (57,0.4689378) (58,0.4592173) (59,0.4336772) (60,0.4263445) (61,0.3927842) (62,0.3867616) (63,0.3653893) (64,0.3458797) (65,0.339977) (66,0.3262555) (67,0.3101729) (68,0.300628) (69,0.2895269) (70,0.2721591) (71,0.2721702) (72,0.2596019) (73,0.2517757) (74,0.2425907) (75,0.2272573) (76,0.2220136) (77,0.2156808) (78,0.2062217) (79,0.193215) (80,0.1907726) (81,0.1837707) (82,0.179671) (83,0.1697067) (84,0.1649709) (85,0.1604938) (86,0.159787) (87,0.1508033) (88,0.1477898) (89,0.1380788) (90,0.1334424) (91,0.1312031) (92,0.1305577) (93,0.1305208) (94,0.1200545) (95,0.116291) (96,0.1139543) (97,0.1069869) (98,0.1040309) (99,0.09704713) (100,0.0977108) (101,0.09200734) (102,0.09321078) (103,0.08970927) (104,0.08390577) (105,0.08636287) (106,0.08332663) (107,0.0782565) (108,0.07553833) (109,0.07250186) (110,0.07601676) (111,0.07262152) (112,0.07055644) (113,0.06615725) (114,0.06393114) (115,0.06186236) (116,0.06011502) (117,0.06128841) (118,0.06043942) (119,0.0574907) (120,0.05571318) (121,0.0541054) (122,0.05248814) (123,0.05447358) (124,0.05222724) (125,0.05109641) (126,0.05012188) (127,0.05073865) (128,0.04777423) (129,0.04462835) (130,0.04682218)};\addlegendentry{C}
-\addplot[color=orange,thick] coordinates {(1,3.003267) (2,2.367587) (3,2.25256) (4,2.04942) (5,1.940279) (6,1.981456) (7,1.810261) (8,1.770977) (9,1.742429) (10,1.696506) (11,1.640487) (12,1.628999) (13,1.622992) (14,1.625686) (15,1.59083) (16,1.602847) (17,1.621962) (18,1.54336) (19,1.572222) (20,1.525859) (21,1.530159) (22,1.500304) (23,1.488518) (24,1.482498) (25,1.462754) (26,1.444149) (27,1.439905) (28,1.423283) (29,1.429832) (30,1.422658) (31,1.40518) (32,1.382397) (33,1.384247) (34,1.371653) (35,1.354023) (36,1.335937) (37,1.356268) (38,1.33529) (39,1.320779) (40,1.324461) (41,1.297448) (42,1.29249) (43,1.2708) (44,1.269782) (45,1.243448) (46,1.23052) (47,1.217526) (48,1.195862) (49,1.189657) (50,1.168574) (51,1.156796) (52,1.122143) (53,1.090809) (54,1.060862) (55,1.036182) (56,1.017625) (57,0.9814205) (58,0.9440885) (59,0.9138858) (60,0.8878604) (61,0.8565974) (62,0.8305704) (63,0.7976668) (64,0.762851) (65,0.7447604) (66,0.7119228) (67,0.6944691) (68,0.6735228) (69,0.6496298) (70,0.6278685) (71,0.6083787) (72,0.588194) (73,0.5767621) (74,0.5555786) (75,0.5330463) (76,0.513585) (77,0.5045182) (78,0.482733) (79,0.4647259) (80,0.4616371) (81,0.4418081) (82,0.4312255) (83,0.4152338) (84,0.4088698) (85,0.3891894) (86,0.3804301) (87,0.3773922) (88,0.3578382) (89,0.3506328) (90,0.3353932) (91,0.3264425) (92,0.3211056) (93,0.3175208) (94,0.3061914) (95,0.3003653) (96,0.2881611) (97,0.2743976) (98,0.269129) (99,0.2599031) (100,0.2539053) (101,0.2463059) (102,0.2401397) (103,0.2401592) (104,0.2276004) (105,0.2273081) (106,0.2204921) (107,0.2133715) (108,0.2047875) (109,0.1995459) (110,0.2013668) (111,0.194309) (112,0.1918562) (113,0.1820148) (114,0.1777913) (115,0.1792955) (116,0.1704161) (117,0.1727961) (118,0.1686399) (119,0.1652051) (120,0.1604997) (121,0.1561233) (122,0.1531211) (123,0.1583398) (124,0.1503021) (125,0.1482694) (126,0.1443483) (127,0.1449168) (128,0.1390297) (129,0.1389479) (130,0.1367661)};\addlegendentry{G}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.94\linewidth,height=7cm,xlabel={训练轮次},ylabel={训练损失},legend style={at={(.5,-.25)},anchor=north,legend columns=2},grid=major,ymin=0,ymax=3.2]
+\addplot[color=blue,thick] coordinates {(1,3.002529) (2,2.424891) (3,2.128409) (4,2.013628) (5,1.961771) (6,1.867398) (7,1.79334) (8,1.811804) (9,1.915543) (10,1.663358) (11,1.694301) (12,1.668063) (13,1.650961) (14,1.615339) (15,1.569244) (16,1.560194) (17,1.577759) (18,1.532422) (19,1.54176) (20,1.543637) (21,1.510008) (22,1.490059) (23,1.470719) (24,1.470077) (25,1.449493) (26,1.44718) (27,1.403862) (28,1.380597) (29,1.358707) (30,1.32653) (31,1.307379) (32,1.275768) (33,1.278351) (34,1.23164) (35,1.205888) (36,1.171287) (37,1.147167) (38,1.108147) (39,1.071162) (40,1.02591) (41,0.9936532) (42,0.9556098) (43,0.9141833) (44,0.8789621) (45,0.8336062) (46,0.8050156) (47,0.7573548) (48,0.7207197) (49,0.6848186) (50,0.6609877) (51,0.623506) (52,0.5858703) (53,0.5651631) (54,0.5344243) (55,0.5179217) (56,0.5050431) (57,0.4689378) (58,0.4592173) (59,0.4336772) (60,0.4263445) (61,0.3927842) (62,0.3867616) (63,0.3653893) (64,0.3458797) (65,0.339977) (66,0.3262555) (67,0.3101729) (68,0.300628) (69,0.2895269) (70,0.2721591) (71,0.2721702) (72,0.2596019) (73,0.2517757) (74,0.2425907) (75,0.2272573) (76,0.2220136) (77,0.2156808) (78,0.2062217) (79,0.193215) (80,0.1907726) (81,0.1837707) (82,0.179671) (83,0.1697067) (84,0.1649709) (85,0.1604938) (86,0.159787) (87,0.1508033) (88,0.1477898) (89,0.1380788) (90,0.1334424) (91,0.1312031) (92,0.1305577) (93,0.1305208) (94,0.1200545) (95,0.116291) (96,0.1139543) (97,0.1069869) (98,0.1040309) (99,0.09704713) (100,0.0977108) (101,0.09200734) (102,0.09321078) (103,0.08970927) (104,0.08390577) (105,0.08636287) (106,0.08332663) (107,0.0782565) (108,0.07553833) (109,0.07250186) (110,0.07601676) (111,0.07262152) (112,0.07055644) (113,0.06615725) (114,0.06393114) (115,0.06186236) (116,0.06011502) (117,0.06128841) (118,0.06043942) (119,0.0574907) (120,0.05571318) (121,0.0541054) (122,0.05248814) (123,0.05447358) (124,0.05222724) (125,0.05109641) (126,0.05012188) (127,0.05073865) (128,0.04777423) (129,0.04462835) (130,0.04682218)};\addlegendentry{一次解冻}
+\addplot[color=orange,thick] coordinates {(1,3.003267) (2,2.367587) (3,2.25256) (4,2.04942) (5,1.940279) (6,1.981456) (7,1.810261) (8,1.770977) (9,1.742429) (10,1.696506) (11,1.640487) (12,1.628999) (13,1.622992) (14,1.625686) (15,1.59083) (16,1.602847) (17,1.621962) (18,1.54336) (19,1.572222) (20,1.525859) (21,1.530159) (22,1.500304) (23,1.488518) (24,1.482498) (25,1.462754) (26,1.444149) (27,1.439905) (28,1.423283) (29,1.429832) (30,1.422658) (31,1.40518) (32,1.382397) (33,1.384247) (34,1.371653) (35,1.354023) (36,1.335937) (37,1.356268) (38,1.33529) (39,1.320779) (40,1.324461) (41,1.297448) (42,1.29249) (43,1.2708) (44,1.269782) (45,1.243448) (46,1.23052) (47,1.217526) (48,1.195862) (49,1.189657) (50,1.168574) (51,1.156796) (52,1.122143) (53,1.090809) (54,1.060862) (55,1.036182) (56,1.017625) (57,0.9814205) (58,0.9440885) (59,0.9138858) (60,0.8878604) (61,0.8565974) (62,0.8305704) (63,0.7976668) (64,0.762851) (65,0.7447604) (66,0.7119228) (67,0.6944691) (68,0.6735228) (69,0.6496298) (70,0.6278685) (71,0.6083787) (72,0.588194) (73,0.5767621) (74,0.5555786) (75,0.5330463) (76,0.513585) (77,0.5045182) (78,0.482733) (79,0.4647259) (80,0.4616371) (81,0.4418081) (82,0.4312255) (83,0.4152338) (84,0.4088698) (85,0.3891894) (86,0.3804301) (87,0.3773922) (88,0.3578382) (89,0.3506328) (90,0.3353932) (91,0.3264425) (92,0.3211056) (93,0.3175208) (94,0.3061914) (95,0.3003653) (96,0.2881611) (97,0.2743976) (98,0.269129) (99,0.2599031) (100,0.2539053) (101,0.2463059) (102,0.2401397) (103,0.2401592) (104,0.2276004) (105,0.2273081) (106,0.2204921) (107,0.2133715) (108,0.2047875) (109,0.1995459) (110,0.2013668) (111,0.194309) (112,0.1918562) (113,0.1820148) (114,0.1777913) (115,0.1792955) (116,0.1704161) (117,0.1727961) (118,0.1686399) (119,0.1652051) (120,0.1604997) (121,0.1561233) (122,0.1531211) (123,0.1583398) (124,0.1503021) (125,0.1482694) (126,0.1443483) (127,0.1449168) (128,0.1390297) (129,0.1389479) (130,0.1367661)};\addlegendentry{逐步解冻}
 \end{axis}\end{tikzpicture}\end{center}
-纯训练时长：种子19的一次／逐步解冻为1.11／1.34小时，种子1为1.33／1.49小时。共享负载、保存与评估时间各有差异，这组观测尚未隔离算法本身的速度优势。
+纯训练时长：种子19的一次／逐步解冻为1.11／1.34小时，种子1为1.33／1.49小时。共享负载、保存与评估时间各有差异，控制速度比较需要固定设备负载与计时边界。
+
 
 
 \clearpage
+
 \section*{结肠776：同一固定图像中的新增与丢失}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_19_776.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/p40_G_19_776.png}
 \\图像776（结肠）：一次／逐步解冻，种子19
 \end{center}
-保留原图中的标记：绿色为匹配，红色为漏检，橙色为未匹配预测点。以下坐标均按原始256像素图像的（行，列）表示。
+保留原图中的标记：绿色为匹配，红色为漏检，橙色为未匹配预测点。以下坐标均按原始256像素图像的（行，列）表示。表内距离是标注中心到该方法最近保留点的距离，单位为像素。
 
 \begin{center}\small\begin{tabular}{lllll}\toprule
 对象 & 中心 & 一次距离 & 逐步距离 & 变化\\\midrule
-9, Dead & (205,201) & 37.01 & 2.00 & Gained\\
-11, Dead & (230,19) & 64.40 & 1.41 & Gained\\
-10, Dead & (231,172) & 3.00 & 40.46 & Lost\\
-3, Inflammatory & (99,144) & 2.24 & 3.61 & Lost\\
+9, 死亡核 & (205,201) & 37.01 & 2.00 & 新增匹配\\
+11, 死亡核 & (230,19) & 64.40 & 1.41 & 新增匹配\\
+10, 死亡核 & (231,172) & 3.00 & 40.46 & 丢失匹配\\
+3, 炎症核 & (99,144) & 2.24 & 3.61 & 丢失匹配\\
 \bottomrule\end{tabular}\end{center}
-两个新增死亡核在一次解冻方案中附近没有预测点，逐步方案在中心附近给出点。对象10原有近点消失；炎症核对象3则越过三像素匹配边界。这张图像同时包含预测响应和位置变化。保存的坐标支持这些观察；本实验尚未保存分数图差异。
+两个新增死亡核在一次解冻方案中附近没有预测点，逐步方案在中心附近给出点。对象10原有近点消失；炎症核对象3则越过三像素匹配边界。这张图像同时包含预测响应和位置变化。这里用保存坐标逐核追踪变化；后续分数图证据可进一步解释点产生或消失的过程。
 
+\clearpage
+\section*{结肠776：种子1的独立对照}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_1_776.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/p40_G_1_776.png}
@@ -123,7 +695,9 @@ G s1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
 种子1在这张图像的内部死亡核匹配由0增加到4。两个种子的具体对象变化不同，整体日程结论需要结合全部图像与种子。
 
 
+
 \clearpage
+
 \section*{肺组织1037：位置偏移与附近没有预测点}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_19_1037.png}
@@ -132,13 +706,15 @@ G s1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
 \end{center}
 \begin{center}\small\begin{tabular}{llll}\toprule
 对象 & 中心 & 一次距离 & 逐步距离\\\midrule
-79, Dead & (244,221) & 12.08 & 2.83\\
-63, Dead & (67,158) & 1.00 & 19.80\\
-71, Dead & (170,23) & 1.41 & 21.02\\
-35, Connective & (24,196) & 3.00 & 4.00\\
+79, 死亡核 & (244,221) & 12.08 & 2.83\\
+63, 死亡核 & (67,158) & 1.00 & 19.80\\
+71, 死亡核 & (170,23) & 1.41 & 21.02\\
+35, 结缔组织核 & (24,196) & 3.00 & 4.00\\
 \bottomrule\end{tabular}\end{center}
 死亡核79新增匹配；63与71丢失，最近保留点距离已接近20像素。结缔组织核对象35仍有近点，但超过固定半径。这些实测距离提示，预测分数形成与中心定位应分别诊断；具体形态原因仍需额外证据。
 
+\clearpage
+\section*{肺组织1037：种子1的独立对照}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_1_1037.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/p40_G_1_1037.png}
@@ -147,16 +723,38 @@ G s1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
 种子1两个方案的内部死亡核匹配均为12个，但整张图像的其他类别匹配仍有丢失。按类别和具体对象追踪能够补充单一死亡核端点。
 
 
+
 \clearpage
+\section*{补点诊断：怎样学习和选择新增候选}
+这项诊断复用八个已完成检测器的保存预测点：后12层对照与全24层模型，以及随机平移训练实验的对照与平移模型，每类两个种子。120张训练图像用于学习评分，另120张用于选阈值；规则保存后，再读取522张开发评估图像。
+
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {保留原对齐、分数至少0.5的全部原预测};
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {从其余15次镜像填充对齐中，以0.1分数门槛收集点};
+\draw[-{Stealth},thick,blue!65!black] (n0) -- (n1);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {将相距4像素内的点组成候选组，汇总位置与支持次数};
+\draw[-{Stealth},thick,blue!65!black] (n1) -- (n2);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {去掉距原预测不超过4像素的补充候选};
+\draw[-{Stealth},thick,blue!65!black] (n2) -- (n3);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n3] (n4) {用训练集学习评分并选择规则，再固定到开发评估集};
+\draw[-{Stealth},thick,blue!65!black] (n3) -- (n4);
+\end{tikzpicture}\end{center}
+支持次数是同一候选被多少种对齐方式找到；镜像填充用图像边缘的反射内容补齐平移后空出的区域。六特征评分沿用最高分数与平均分数转换后的预测值、支持比例、位置分散程度、分数标准差，以及最高分数减平均分数。标准差描述不同对齐下分数的波动程度。七特征新增收益评分再加入距原预测最近点的距离，最高按32像素记录。
+
+逻辑回归把这些数值加权后转换成0到1的评分。新增收益的学习目标是补充候选能否与原先漏检的核形成唯一匹配；质量评分的目标是候选自身能否匹配。选择时在合并精度至少75\%或80\%的条件下最大化F1；F1综合精度与召回率。主要分析使用4像素排重距离，并保留3像素敏感性对照。
+
+
+\clearpage
+
 \section*{额外点诊断：未匹配预测点的位置分解}
 额外点诊断重放保存的多对齐实验点记录；此前全层实验表使用其原始保存评估。这两套数值来源分别保留出处。
 
 \begin{center}\small\begin{tabular}{lllll}\toprule
 模型 & 额外点 & 未匹配核内 & 已匹配核内 & 标注外\\\midrule
-P22 M s19 & 2966 & 1796 & 14 & 1156\\
-P22 M s1 & 2871 & 1714 & 15 & 1142\\
-P15 J s19 & 740 & 501 & 0 & 239\\
-P15 J s1 & 725 & 495 & 0 & 230\\
+全层／19 & 2966 & 1796 & 14 & 1156\\
+全层／1 & 2871 & 1714 & 15 & 1142\\
+平移／19 & 740 & 501 & 0 & 239\\
+平移／1 & 725 & 495 & 0 & 230\\
 \bottomrule\end{tabular}\end{center}
 八个原始检测器的未匹配预测中，59.7\%–68.3\%落在没有唯一匹配点的标注核掩膜内。这些是核区域响应，但未达到三像素中心匹配条件。标注外预测位于已有标注覆盖范围之外；其生物学身份仍需要独立标注确认。
 
@@ -165,38 +763,70 @@ P15 J s1 & 725 & 495 & 0 & 230\\
 掩膜归属仅使用真实标注进行诊断；推理时没有应用标注掩膜筛选。分析保持原中心定义、唯一匹配规则和八个检测器的身份。
 
 
+
 \clearpage
+\section*{未匹配点：多数落在尚未匹配的标注核内}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=85mm,ybar,bar width=11pt,ymin=0,ymax=2200,enlarge x limits=.2,xtick={0,1,2,3},xticklabels={{全层19},{全层1},{平移19},{平移1}},ylabel={预测点数},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,1796.000000) (1,1714.000000) (2,501.000000) (3,495.000000)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,1156.000000) (1,1142.000000) (2,239.000000) (3,230.000000)};
+\legend{{未匹配核内},{标注区域外}}\end{axis}\end{tikzpicture}\end{center}
+统计使用原预测中未获三像素一对一匹配的点。另有14／15／0／0个点落在已匹配核内，属于重复预测。蓝柱说明核内已有预测点而中心条件仍未满足；橙柱的位置位于标注区域外，需要与已有标注范围一起解释。
+
+所有八个检测器中，未匹配点落在尚未匹配核内的比例为59.7\%–68.3\%。核内归属由人工标注掩膜计算；掩膜是逐像素给出的核区域，仅用于诊断。预测规则本身使用保存点及其分数。
+
+
+\clearpage
+
 \section*{排序能力保留，但分数可靠性发生变化}
 \begin{center}\small\begin{tabular}{lllll}\toprule
-模型 & 训练AUC & 评估AUC & 最高箱训练\% & 最高箱评估\%\\\midrule
-P22 M s19 & 0.883 & 0.863 & 97.67 & 92.13\\
-P22 M s1 & 0.886 & 0.861 & 98.35 & 92.64\\
-P15 J s19 & 0.931 & 0.886 & 98.25 & 87.34\\
-P15 J s1 & 0.935 & 0.888 & 98.13 & 87.34\\
+模型 & 训练AUC & 评估AUC & 高分组选择集召回\% & 高分组评估\%\\\midrule
+全层／19 & 0.883 & 0.863 & 97.67 & 92.13\\
+全层／1 & 0.886 & 0.861 & 98.35 & 92.64\\
+平移／19 & 0.931 & 0.886 & 98.25 & 87.34\\
+平移／1 & 0.935 & 0.888 & 98.13 & 87.34\\
 \bottomrule\end{tabular}\end{center}
-AUC衡量匹配候选是否通常排在未匹配候选之前。平移训练模型在开发评估图像仍达到约0.886–0.888。但质量分数在0.9–1.0的候选，训练选择图像中匹配率为98.1\%–98.3\%，评估图像中为87.34\%；两边的平均预测分数均约0.954。
+AUC是接收者操作特征曲线下面积，衡量排序能力：随机排序约为0.5，完全分开两类候选为1。这里比较匹配候选是否通常排在未匹配候选之前。平移训练模型在开发评估图像仍达到约0.886–0.888。但质量分数在0.9–1.0的候选，训练选择图像中匹配率为98.1\%–98.3\%，评估图像中为87.34\%；两边的平均预测分数均约0.954。
 
-同一个高分数箱在评估图像中位于某个标注核掩膜内的比例为96.25\%–96.36\%。这进一步分开了核的存在与精确中心匹配：不少高分数组位于核内，其代表位置却不满足中心条件。单靠AUC不能保证精度阈值可以迁移。
+同一个高分数箱在评估图像中位于某个标注核掩膜内的比例为96.25\%–96.36\%。这进一步分开了核的存在与精确中心匹配：不少高分数组位于核内，其代表位置却不满足中心条件。排序指标与分数箱内的实际匹配率回答不同问题：前者说明谁排在前面，后者说明给定分数实际有多可靠。
+
 
 
 \clearpage
-\section*{保住已有匹配，但新增点超过精度预算}
+
+\section*{保留已有匹配后的检出率与精度}
 \begin{center}\small\begin{tabular}{llllll}\toprule
 模型 & 新增点 & 新增匹配 & 丢失 & 死亡核+ & 精度\%\\\midrule
-P15 J s19 & 5517 & 3125 & 0 & 53 & 71.60\\
-P15 J s1 & 6308 & 3475 & 0 & 54 & 69.41\\
-P22 M s19 & 0 & 0 & 0 & 0 & 72.90\\
-P22 M s1 & 0 & 0 & 0 & 0 & 73.43\\
+平移／19 & 5517 & 3125 & 0 & 53 & 71.60\\
+平移／1 & 6308 & 3475 & 0 & 54 & 69.41\\
+全层／19 & 0 & 0 & 0 & 0 & 72.90\\
+全层／1 & 0 & 0 & 0 & 0 & 73.43\\
 \bottomrule\end{tabular}\end{center}
 主分析采用七特征新增收益评分，在训练图像以组合精度至少80\%选择阈值。平移模型在开发评估集的精度为71.60\%／69.41\%，新增内部死亡核匹配53／54个，已有匹配全部保留。但新增候选本身只有56.64\%／55.09\%形成有效匹配。全层模型的该规则选择不补点，保留原有72.90\%／73.43\%精度。
 
 \[\frac{M+t}{N+a}\ge q\quad\Longleftrightarrow\quad t-qa\ge qN-M.\]
-其中M／N为原精度，a是新增点数，t是净新增匹配。取q=0.75，平移模型种子19最初有637.75个匹配的余量；新增候选消耗1012.75，最终缺375个。种子1最终缺649.75个。这个等式描述固定结果，没有重新选择阈值。
+其中M是原匹配数，N是原预测点数，M／N为原精度，a是新增点数，t是净新增匹配，q是目标精度。取q=0.75，平移模型种子19最初有637.75个匹配的余量；新增候选消耗1012.75，最终缺375个。种子1最终缺649.75个。计算采用已冻结规则的实际预测点和匹配数。
 
-因此，保留策略解决了删除损失，但尚未解决新增点质量。原精度已低于75\%的模型，在全部保留的情况下再加入精度低于75\%的候选，无法跨过这条线。剩余差距需要位置改善或独立的拒绝依据。
+保留原预测把已有匹配的丢失降到零。下一项改进需要提高新增点的有效匹配比例。原精度已低于75\%的模型，在全部保留的情况下再加入精度低于75\%的候选，无法跨过这条线。剩余差距需要位置改善或独立的拒绝依据。
+
 
 
 \clearpage
+\section*{新增点的匹配比例决定合并后的精度}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=85mm,ybar,bar width=11pt,ymin=0,ymax=100,enlarge x limits=.2,xtick={0,1},xticklabels={{种子19},{种子1}},ylabel={比例（\%）},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,86.572310) (1,86.384977)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,56.643103) (1,55.088776)};
+\addplot[fill=teal!70!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,71.599565) (1,69.414596)};
+\legend{{原预测精度},{新增点匹配比例},{合并精度}}\end{axis}\end{tikzpicture}\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{lllll}\toprule
+种子 & 新增点 & 新增匹配 & 新增死亡核 & 原匹配丢失\\\midrule
+19 & 5517 & 3125 & 53 & 0\\
+1 & 6308 & 3475 & 54 & 0\\
+\bottomrule\end{tabular}\end{center}
+这两组使用七特征新增收益评分、训练选择精度要求80\%与4像素排重。新增点匹配比例是新增匹配数除以新增点数。它低于原预测精度，所以全部保留原预测后，整体精度仍下降。训练选择规则固定后才用于开发评估图像。
+
+
+\clearpage
+
 \section*{固定对象对照解释保留策略的作用}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/colon10_original.png}
@@ -210,24 +840,43 @@ P22 M s1 & 0 & 0 & 0 & 0 & 73.43\\
 \end{center}
 结肠对象10中心为（81，44），原最近点距离47.71像素；替换后仍漏检，距离15.87像素；保留并按支持数补点在1.69像素处找到它，七特征新增收益规则仍漏检。对象7（141，65）被三个候选方法找回，对象51（145，86）始终漏检。这些结果同时展示了可保留的已有检测与尚未恢复的候选价值。
 
+\clearpage
+\section*{肺组织对象78：保留规则保护原有匹配}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/lung78_original.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/lung78_replacement.png}
 \\肺组织1037对象78：原预测／替换
 \end{center}
-全层检测器中，肺组织对象78中心为（222，125），原预测点位于标注中心；替换方案的最近保留点距离22.72像素。两种保留并补点规则保住了该匹配。图中展示的是预测集合变化，而非生物学诊断。
+全层检测器中，肺组织对象78中心为（222，125），原预测点位于标注中心；替换方案的最近保留点距离22.72像素。两种保留并补点规则保住了该匹配。这组对照展示原有精确定位点如何被替换规则删除，以及保留规则如何维持该匹配。
+
 
 
 \clearpage
+
 \section*{下一次训练对照之前需要解决的问题}
 逐步解冻正式训练在共同预测头预热阶段已有损失差异，最大逐轮绝对差为0.1731／0.2234。图像顺序和几何／颜色增强按种子、轮次与图像编号生成；本轮探针确认重复增强输入与目标字节完全相同。在初始化模型和最后模型上，同一数值模式中的固定前向与梯度重复计算也完全一致；没有优化器更新，模型张量保持不变。
 
 最后模型在切换确定性算法后给出不同前向与梯度值，说明数值模式会影响计算。独立四进程轨迹探针复现了默认模式第8次更新后的预测头状态差异，而初始状态与增强批次相同；确定性算法下10次更新全部一致。这直接证明短轨迹存在数值变异，具体算子与整轮影响仍待定位。正式配方结果保留。
 
+\clearpage
+\section*{下一步：固定数值模式，分开存在与位置}
 首要工作是有界的独立进程轨迹诊断：记录完整初始状态、增强批次字节、每次更新后的模型状态、数值模式与共享GPU资源条件，寻找首次分歧。本轮已完成10次预测头更新对照；更长检查须保持固定协议并设置预算。本报告保留已完成的逐步解冻模型。
 
 第二优先级是在保存候选上分开诊断存在与位置：在读取开发评估结果之前冻结诊断分组，量化候选是否位于未匹配核内部、是否跨过三像素边界，并比较训练选择与评估的新增匹配比例。偏移读出与质量筛选仍保留为有信息量的负对照。新可训练方法需要独立固定设计、资源预算和仅基于训练数据的选择。
 
 复现：可移植分析脚本读取保存的逐步解冻与额外点结果，输出两份JSON分析。已核对520条逐轮记录、八个检测器汇总、文件哈希和对象身份，随交付提供CPU重算及报告数验。Expanse作业56340795完成，退出0:0，耗时437秒；两次数值探针使用LM1 GPU4，峰值分配约1.30 GiB，未写入新的模型文件。独立轨迹检查为四进程各10次预测头更新，实际111.86秒。
+
+
+\clearpage
+\section*{指标、比较条件与当前研究结论}
+原始组合判定要求两个随机种子均满足：内部死亡核召回率至少60\%，相对自身对照提高至少5个百分点，成对图像重采样区间下界大于0，精度至少75\%，总体召回率和精度各下降不超过2个百分点。逐步解冻及本次全部补点规则均未同时满足这组条件。
+
+成对重采样是在同一组织类别内重复抽取图像，保持两个方法在同一张图上的对应关系，再重新计算差值；95\%区间反映这批图像中差值的变化。死亡核来自11张图像中的145个内部对象。这个开发阶段已经多次使用固定图像，后续确认需要独立固定的新数据评价。
+
+单精度与混合精度分别指32位数值计算和部分16位数值计算。较早全层实验保存的混合精度结果与后续单精度重放分别列示，所有成对比较都使用同一数值模式下的自身对照。最新逐步解冻共同预热阶段出现轨迹差异；独立短轨迹确定性检查给出了下一次训练对照的具体前置条件。
+
+本阶段形成三项可追踪的结论：核内响应与精确中心匹配需要分开；扩大候选集合会同时改变检出与额外点；保留原预测能消除删除损失，新增点的匹配比例决定合并精度。下一步先固定数值模式并验证共同预热，再围绕存在、位置和新增收益分别冻结诊断。
+
+源码、统计JSON、固定样例图和逐核坐标随报告交付。逐步解冻四组130轮与48张样例图保存通过；补点诊断完成八个检测器和100个保存文件。既有6934项数值叶复算及311项计数验证保留，本次另核对历史实验表、图中数值和版面。
 
 \end{document}

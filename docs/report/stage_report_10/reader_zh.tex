@@ -4,12 +4,51 @@
 \setmainfont{TeX Gyre Pagella}
 \usepackage{xeCJK}\setCJKmainfont{Microsoft YaHei}
 
-\usepackage{graphicx,booktabs,amsmath,xcolor,pgfplots,hyperref}
+\usepackage{graphicx,booktabs,amsmath,xcolor,tikz,pgfplots,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
 \pgfplotsset{compat=1.18}
 \hypersetup{colorlinks=true,urlcolor=blue}
 \setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
 \emergencystretch=3em
 \begin{document}
+\section*{中文导读：三个问题，怎样一步步分开}
+先看模型能否在核内给出预测，再看预测点是否落在标注中心附近，最后看新增点是否让整体结果变好。报告中的早期实验逐步把这三个问题分开，最新实验检查训练日程和补点策略。
+
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {随机平移训练与全层适配：模型学到了怎样的图像特征？};
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {中间分数图与插值对照：分数和位置在哪一步改变？};
+\draw[-{Stealth},thick,blue!65!black] (n0) -- (n1);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {位置修正、多次对齐与低阈值：能找回哪些核，又丢失哪些核？};
+\draw[-{Stealth},thick,blue!65!black] (n1) -- (n2);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {候选质量与保留后补点：怎样减少额外点并保住原有匹配？};
+\draw[-{Stealth},thick,blue!65!black] (n2) -- (n3);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n3] (n4) {逐步解冻：让更多层晚一些训练，实际会怎样？};
+\draw[-{Stealth},thick,blue!65!black] (n3) -- (n4);
+\end{tikzpicture}\end{center}
+“对齐”是图像相对于模型16×16像素分块网格的位置；把图像挪几个像素，同一颗核就会由不同小块共同描述。“候选”是还未被最终接纳的预测点或点组；“支持数”是有多少种对齐方式找到了这个点组。
+
+19／1表示两个随机种子，依次报告两次独立训练的结果。内部死亡核指人工标注区域不接触图像边缘的凋亡或坏死核。所有最新指标来自固定的522张开发图像和最后模型。
+
+
+\clearpage
+\section*{用一个算例读懂召回率、精度和新增收益}
+100颗标注核中找到70颗，模型共给出90个点，召回率就是70\%，精度是70÷90=77.8\%。另20个点没有获得唯一匹配，称为额外点。它们可能位于核内但离中心太远，也可能重复另一点或位于标注核区域之外。
+
+若再加10个点，其中6个找到原先漏掉的核，就有76个匹配、100个预测点：召回率提高到76\%，精度变成76\%。已有匹配全部保留，整体精度仍可能下降，因为新增点的匹配比例只有60\%。这就是最新补点实验需要解决的问题。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{p{0.2\linewidth}p{0.69\linewidth}}\toprule
+术语 & 本报告中的含义\\\midrule
+分数 & 模型对某个位置为核中心的响应强度，取值0到1\\
+阈值 & 接纳预测点的最低分数，例如0.5\\
+一对一匹配 & 一个核和一个点各最多配对一次，距离至多3像素\\
+冻结／解冻 & 参数保持固定／允许在训练中更新\\
+学习率 & 控制训练每次更新步幅的数值\\
+校准 & 用训练数据学习分数与实际匹配比例的关系\\
+新增收益 & 新增点能否找到原预测漏掉的核\\
+\bottomrule\end{tabular}\end{center}
+
+\clearpage
+
 \section*{模型找到核之后，还需要把点放对}
 阅读导引，2026年12月9日。当前最有价值的进展是：把“核内有响应”“中心落在三像素以内”和“新增点是否值得保留”分开。逐步解冻实验已经完成，但总体匹配下降；保存结果的额外点诊断则指出，许多未匹配点其实位于核内。
 
@@ -23,7 +62,9 @@
 这个固定样例中，有些死亡核被新找到，有些原有近点消失，还有些点只是越过匹配边界。两个种子的全部522张图像合并分析后，逐步解冻总体少匹配480／347个核，精度各下降约2.7个百分点。
 
 
+
 \clearpage
+
 \section*{逐步解冻为什么没有带来稳定提升}
 这轮前25轮只训练预测头；对照从第26轮解冻全部24层，逐步方案依次解冻最后4层、后12层和全部24层。前12层直到第81轮才开始更新，此时全局学习率已经下降。它们获得的学习率累积只有对照的21.25\%。
 
@@ -39,7 +80,9 @@
 这里的死亡核结果来自11张图像的145个内部死亡核；它是固定开发实验的结论。全部模型、原失败记录和最后检查点均保留。
 
 
+
 \clearpage
+
 \section*{保住原来的点，为何精度仍会下降}
 “保留原预测，再补候选”已经保住所有已有匹配。平移模型新增死亡核匹配53／54个，但新增点中只有约55\%–57\%形成有效匹配，整体精度降至71.60\%／69.41\%。只要新增点质量低于原预测，就可能把整体精度拉低。
 
@@ -50,15 +93,32 @@
 \hfill\includegraphics[width=.48\linewidth]{figures/colon10_marginal.png}
 \\结肠对象10：支持数补点找回；新增收益评分仍漏检
 \end{center}
-对象10中心为（81，44）。支持数方案在1.69像素处给出点；新增收益方案最近点距离15.87像素。应从这样的对象证据设计下一步，而不是只比较总体分数。
+对象10中心为（81，44）。支持数方案在1.69像素处给出点；新增收益方案最近点距离15.87像素。应从这样的对象证据设计下一步，同时把这些变化与全体图像的计数对应起来。
+
 
 
 \clearpage
+\section*{新增点的匹配比例决定合并后的精度}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=85mm,ybar,bar width=11pt,ymin=0,ymax=100,enlarge x limits=.2,xtick={0,1},xticklabels={{种子19},{种子1}},ylabel={比例（\%）},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,86.572310) (1,86.384977)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,56.643103) (1,55.088776)};
+\addplot[fill=teal!70!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,71.599565) (1,69.414596)};
+\legend{{原预测精度},{新增点匹配比例},{合并精度}}\end{axis}\end{tikzpicture}\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{lllll}\toprule
+种子 & 新增点 & 新增匹配 & 新增死亡核 & 原匹配丢失\\\midrule
+19 & 5517 & 3125 & 53 & 0\\
+1 & 6308 & 3475 & 54 & 0\\
+\bottomrule\end{tabular}\end{center}
+这两组使用七特征新增收益评分、训练选择精度要求80\%与4像素排重。新增点匹配比例是新增匹配数除以新增点数。它低于原预测精度，所以全部保留原预测后，整体精度仍下降。训练选择规则固定后才用于开发评估图像。
+
+
+\clearpage
+
 \section*{后续研究按两步推进}
-第一步已推进：完整回收额外点诊断，重算逐步解冻的逐轮、逐组织与逐对象结果，并检验精度预算。观察证据已经比“指标没达标”更具体：总体适配不足、核内偏移、重复预测以及新增候选有效匹配率不足。
+第一步已推进：完整回收额外点诊断，重算逐步解冻的逐轮、逐组织与逐对象结果，并检验精度预算。观察证据已经比单一总体指标更具体：总体适配不足、核内偏移、重复预测以及新增候选有效匹配率不足。
 
 第二步优先定位训练轨迹差异，并在保存候选上区分存在与位置。偏移读出、对齐汇总与质量筛选的已有负对照需要保留；新的方法必须针对尚未被解释的具体差距。
 
-当前未启动新一轮正式训练。Expanse额外点诊断作业已完成；逐步解冻四组均完成130轮且保存通过。报告源文件、JSON数值、原始固定图和构建脚本同时交付。完整英文与中文报告逐项解释此前重要实验、最新结果、对象变化和下一步判据。
+当前分析使用已经完成的模型与保存结果。Expanse额外点诊断作业已完成；逐步解冻四组均完成130轮且保存通过。报告源文件、JSON数值、原始固定图和构建脚本同时交付。完整英文与中文报告逐项解释此前重要实验、最新结果、对象变化和下一步判据。
 
 \end{document}

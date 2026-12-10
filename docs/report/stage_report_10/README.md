@@ -1,19 +1,23 @@
-# Stage report 10: optimization, localization and marginal candidate utility
+# 阶段报告10：细胞核检测、中心定位与有效补点
 
-December 9, 2026. The English and Chinese reports each explain selected earlier experiments (P15/P22/P34-P38), completed P40 progressive-unfreezing results, and the completed D39 saved-point diagnostic. The Chinese reader introduces the findings through fixed nuclei and coordinates.
+2026年12月9日核查与修订。报告逐项解释随机平移训练、全层适配、中间分数图、插值顺序、位置修正、多次对齐、低分数筛选、候选质量、逐步解冻和保留原预测后的补点实验。每项说明目的、操作、对照、结果与研究意义，配合统计图、真实组织样例和逐核坐标。
 
-- [Detailed English report](research_update_en.pdf)
-- [详细中文报告](research_update_zh.pdf)
-- [中文导读](reader_zh.pdf)
-- [P40 analysis](p40_analysis.json): all tissues, 11 Dead-positive images, fixed object gains/losses and 520 phase records.
-- [D39 analysis](d39_analysis.json): eight detectors, attribution, calibration, both dedup radii and frozen marginal-utility rules.
-- [Numerical trajectory evidence](trajectory_summary.json): default first divergence at update 8; deterministic ten-update identity.
-- [Independent number checks](number_checks.json).
+- [详细中文报告（53页）](research_update_zh.pdf)
+- [Detailed English report (53 pages)](research_update_en.pdf)
+- [中文导读（7页）](reader_zh.pdf)
 
-Point results use the fixed reused fold1 development cohort (522 images/12,250 nuclei/145 interior Dead), final checkpoint and original matching/selection rules. D39 replays preserved P36 point records; historical P22 results retain their original evaluation provenance.
+最新结果：逐步解冻四组均完成130轮，48张最终样例保存完整。相对一次解冻，总体匹配变化−480／−347，内部死亡核变化−2／+6。保留后补点对照保住全部已有匹配，平移训练模型增加53／54个内部死亡核匹配，合并精度71.60%／69.41%。第四组位置修正评估已补齐：新增142个匹配、丢失166个。
 
-Rebuild each PDF with `xelatex -interaction=nonstopmode -halt-on-error <name>.tex` twice, from this directory. Statistics use PGFPlots. Chinese font is Microsoft YaHei; another installed CJK font can be substituted. Sources and bitmap crops are self-contained. Crops retain original pixel values from final-result images; the full preserved sources remain in the project run records. Generator `build_reports.py` documents the input layout and requires Pillow.
+报告使用固定的PanNuke第1折内部开发划分：2134张训练图像，522张开发评估图像、12250个标注核，其中145个内部死亡核分布在11张图像。原始三像素一对一匹配、最后模型与训练集规则选择保持固定；每项实验使用自身对照，并说明数值精度和数据来源。
 
-Reproduce statistics with `python scripts/analyze_p40_d39_results.py --p40-root <preserved P40 root> --d39-root <preserved D39 results> --out <new directory>`. The analyzer verifies stage boundaries and object identity before producing results; it does not change decoding or train a detector.
+## 构建与验证
 
-No new formal training was started. Two fixed forward/gradient probes and four separate ten-update head-only trajectories investigated numerical repeatability, preserving the completed scientific checkpoints. Specific operator-level localization and longer deterministic warmup verification remain next steps.
+在本目录执行 `python build_reports.py`，通过XeLaTeX分别编译两次。统计图由TikZ/PGFPlots随正文生成；图片和TeX源码完整保留。中文字体优先使用Microsoft YaHei，未安装时自动使用TeX Live的Fandol字体。
+
+执行 `python verify_numbers.py`，核对历史跨实验统计、补齐的位置修正结果、最新成对计数、额外点归属、精度计算和图中数值。[verification.json](verification.json)记录实测检查数，[QA.json](QA.json)记录逐页检查。53个图片或统计图源的像素摘要或数值坐标与LM1当前版本一致。
+
+## 科学数据
+
+[p40_analysis.json](p40_analysis.json)包含逐步解冻四组结果、逐轮训练、逐组织与逐核变化；[d39_analysis.json](d39_analysis.json)包含八检测器的额外点归属、排序与可靠性及补点规则。`assets/`保存前期实验JSON、逐图计数与对象证据，包括完成的四组位置修正结果。
+
+可在项目根目录使用已有分析器复算最新科学结果：`python scripts/analyze_p40_d39_results.py --p40-root <已保存逐步解冻结果> --d39-root <已保存补点诊断结果> --out <新目录>`。数值轨迹证据见[trajectory_summary.json](trajectory_summary.json)：默认模式第8次更新首次分歧，确定性模式前10次更新一致；后续重点是共同预热的更长轨迹与存在、位置、新增收益的分离诊断。

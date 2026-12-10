@@ -1,53 +1,609 @@
 \documentclass[14pt,a4paper]{extarticle}
 \usepackage[margin=18mm]{geometry}
-\usepackage{fontspec}
+\usepackage{fontspec,xeCJK}
 \setmainfont{TeX Gyre Pagella}
-
-\usepackage{graphicx,booktabs,amsmath,xcolor,pgfplots,hyperref}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKmainfont[Scale=1.0]{Microsoft YaHei}\setCJKsansfont[Scale=1.0]{Microsoft YaHei}}{\setCJKmainfont[Scale=1.0]{FandolSong-Regular}\setCJKsansfont[Scale=1.0]{FandolHei-Regular}}
+\usepackage{graphicx,booktabs,array,xcolor,tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \pgfplotsset{compat=1.18}
-\hypersetup{colorlinks=true,urlcolor=blue}
-\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
-\emergencystretch=3em
+\usepackage{amsmath,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\pagechapter}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
 \begin{document}
-\section*{Research update: optimization, localization and candidate utility}
-December 9, 2026. This report selects the most informative earlier experiments and completes the P40 and D39 analyses. The principal result is a sharper separation of three problems: detecting a nucleus, placing its center within three pixels, and deciding whether an additional candidate improves the existing prediction set.
+\section*{Stage report 10: nucleus detection, accurate centers and useful additions}
+Progress verification and report revision: December 9, 2026. The report follows feature learning, center scores, point selection and supplementary predictions. Each experiment explains its question, intervention, result and scientific implication.
 
-P40 completed four independent 130-epoch runs. Progressive unfreezing lost 480/347 total matches and increased unmatched points by 202/260. Interior Dead matches changed by -2/+6. D39 completed on the CPU allocation, with eight detectors, eight fixed figures and 100 preserved files verified. Its preservation-plus-addition rules lost zero previously matched nuclei, while the added candidates still reduced precision.
+The progressive-unfreezing experiment completed four independent 130-epoch runs, with final models and 48 example images preserved. Compared with one-step unfreezing, the two seeds lose 480 and 347 total matches; interior Dead matches change by −2 and +6. Saved-point diagnosis covers eight detectors. Retaining original predictions loses zero existing matches, and translation-trained detectors gain 53 and 54 interior Dead matches, with combined precision of 71.60\% and 69.41\%.
 
-The frozen point-development scope is fold 1: 2,134 training and 522 development images; 12,250 development nuclei, including 145 interior Dead nuclei in 11 images. Dead includes apoptotic and necrotic nuclei. One-to-one matching uses a three-pixel radius; the P40 decoder threshold is 0.5. All formal outputs use the final epoch-130 model.
-
-The original decision requires both seeds, Dead recall at least 0.60, a gain at least 0.05 with a positive lower bootstrap bound, precision at least 0.75, and recall/precision deterioration no greater than 0.02. P40 and all D39 paired decisions are false. The following analyses retain those rules.
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Features and alignment: translation training, full-depth adaptation, offsets and repeated alignments};
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {Scores and selection: interpolation order, lower cutoffs, position consensus and quality scoring};
+\draw[-{Stealth},thick,blue!65!black] (n0) -- (n1);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Latest experiments: progressive unfreezing, extra-point attribution and retention plus additions};
+\draw[-{Stealth},thick,blue!65!black] (n1) -- (n2);
+\end{tikzpicture}\end{center}
+The previously incomplete all-layer seed-1 offset-readout evaluation is also complete. The next priorities are a repeatable shared warmup under fixed numerical settings and separate diagnosis of nuclear presence, center location and incremental matches.
 
 
 \clearpage
-\section*{Earlier experiments form the control chain}
-\begin{center}\small\begin{tabular}{lll}\toprule
-Experiment & Intervention & Observation\\\midrule
-P15 & Translation during training & Dead -28/-13 at threshold .5\\
-P22 & All 24 vs last 12 blocks & Dead +18/+20; precision 72.84/73.36\%\\
-P34 & Frozen detector + offset readout & Gains 158-172; losses 158-182 (first 3)\\
-P35 & Sixteen patch-grid alignments & 11-14\% never; 51-61\% some alignments\\
-P36 & Training-selected low-score rules & Translation Dead 101/99 vs 44/44\\
-P38 & Six-feature candidate quality & Removes 676/377 extra vs support\\
+\section*{Reading route and experiment names}
+P and D followed by a number identify archived experiments. Each chapter also names the method. P29 and P31 supply completed models for intermediate-map diagnosis; their depth selection and group normalization are explained there.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{p{0.14\linewidth}p{0.49\linewidth}p{0.27\linewidth}}\toprule
+Record & Method & Question\\\midrule
+P15 / P22 & Translation training / all-layer adaptation & Features and alignment\\
+D32 / D33 & Intermediate maps / interpolation order & Scores and positions\\
+P34 / P35 & Offset readout / sixteen alignments & Existing point locations\\
+P36 / D37 & Lower cutoffs and consensus / object replay & Weak scores and misses\\
+P38 & Six-feature quality scoring & Ranking and deleted matches\\
+P40 & One-step / progressive unfreezing & Adaptation schedule\\
+D39 & Extra attribution and retention plus additions & Incremental matches\\
 \bottomrule\end{tabular}\end{center}
-P15 asked whether training with random translations would reduce dependence on the 16-pixel token grid. It retained the original 256-pixel input and detection head. At the original 0.5 threshold, interior Dead matches fell by 28/13. Later low-score analysis found a different pattern: the translated detector produced useful weak candidates. This makes it an informative control for representation stability versus score calibration.
+Training images support learning and rule selection. Development images compare rules after selection. Values separated by a slash list seeds 19 then 1. Interior Dead nuclei are apoptotic or necrotic nuclei whose annotated regions do not touch the image border. Each experiment uses its own paired control, with scope and numerical mode stated alongside the result.
 
-P22 varied encoder adaptation depth alone: all 24 blocks versus the final 12, with the original learning rate. It added 18/20 interior Dead matches and 738/753 total matches, while removing 250/211 unmatched points. This consistent paired signal motivated the optimization study, but its absolute Dead recall and precision remained below the fixed requirements. P40 adds a fresh shared-head-warmup comparison rather than treating P22 as an identical control.
-
-P34 kept the P22 detectors frozen and fitted a 73,986-parameter offset readout. Training localization reached 99.4-99.8\% within three pixels, while development localization was 71-81\%. Moving points gained and lost similar numbers of matches. The completed seed-1 recovery confirms that a strong training readout alone does not guarantee better retained development points.
-
-P35 applied sixteen fixed alignments to the same frozen model. Interior training nuclei were matched at 97.4-99.2\% in their trained alignment but only 67.1-72.6\% at the other fifteen; development values were 61-68\% in both conditions. This directly measures alignment sensitivity. Averaging score maps at threshold 0.5 suppressed many peaks, leading P36 to select score and point-group rules on translated training images.
-
-P36 selected a 0.2 threshold and consensus rules using training images before development evaluation. Translation-trained detectors then matched 101/99 interior Dead nuclei versus 44/44 at 0.5, with precision 66.04/66.50\%. The increased recall identifies usable weak responses; its precision cost motivates candidate discrimination. D37 subsequently replayed the same decoders to separate alignment-sensitive and low-score misses.
-
-P38 fitted six-feature candidate quality on 120 training images and selected rules on a separate 120. Quality filtering reduced unmatched points by 676/377 relative to support filtering in translation-trained detectors, improving precision to 71.99/70.17\%. Replacing predictions could still remove valid original matches, and all-layer quality filtering added extra points. D39 directly tests retention and marginal utility while attributing extra points to native masks.
-
-D32 found that development matches were displaced from annotated centers by a median 1.41 pixels, versus 0 in the selected training images. The loss calculation predicted that position uncertainty can depress an exact-center peak. These two observations motivated offset and alignment controls, but neither identifies a complete causal mechanism.
-
-P34 all-layer seed 1 has since been fully evaluated: original 7,933 matches and 84 interior Dead, versus moved-and-merged 7,909 matches and 83 Dead; 142 gained and 166 lost. This supersedes the earlier pending status. P35/P36 show that alignment and score selection materially change the retained point set. P38 improves candidate ranking, but leaves the rare-class precision trade-off unresolved.
+Coordinates use zero-based (row, column), increasing downward and rightward. A gained match is an annotated nucleus missed originally and matched by the new rule; a lost match is an originally matched nucleus missed by the new rule.
 
 
 \clearpage
+\section*{How an image becomes a predicted point}\label{chapter2}
+The encoder is UNI, a pretrained model that turns tissue images into feature vectors. A 256×256-pixel image is divided into 16×16-pixel patches. Each patch becomes a 1,024-dimensional vector processed by 24 encoder layers. A detection head turns the features into a two-dimensional map of nucleus-center scores.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Input: 256×256-pixel tissue image};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {Read layers 6, 12, 18, 24; project each branch to 192 channels};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Fuse and upsample: 128×128 features with 64 channels};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {A 1×1 convolution produces raw values; interpolate to 256×256};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n3] (n4) {Convert to scores → locate local peaks → retain points above a cutoff};
+\draw[-{Stealth},thick,blue!60!black] (n3) -- (n4);
+\end{tikzpicture}\end{center}
+A raw prediction value is a logit and can be positive or negative. The sigmoid function converts it to a score between zero and one; a logit of zero gives a score of 0.5. A local peak is the highest location within a small surrounding window. Decoding is the process of extracting and selecting points from the map.
+
+
+\clearpage
+\section*{Essential terms: what the numbers and modules mean}\label{chapter3}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.25\linewidth}p{0.66\linewidth}}
+\toprule
+Term & Meaning in this report\\
+\midrule
+Parameter and update & Parameters are numbers controlling model calculations; training updates change them\\
+Pretraining & Learning from earlier images before the current detection task\\
+Feature and channel & Features are numeric descriptions of image patterns; 1,024 dimensions means 1,024 numbers; 64 channels means 64 numbers per location\\
+Convolution & Combine values in a small window: 3×3 reads neighbors; 1×1 combines channels at one position\\
+Learning rate & Controls the size of a training update; smaller values give smaller steps\\
+Last checkpoint & Saved model parameters at training end; these detectors use epoch 130\\
+BF16 / FP32 & 16-bit and 32-bit number formats; rounding differences can change individual peaks or matches\\
+F1 & 2×precision×recall / (precision+recall); both quantities must be high for a high F1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{Data, annotated centers and comparison rules}\label{chapter4}
+We retain the fixed internal division of PanNuke fold 1: 2,134 training images and 522 development images. Training images teach the models; development images measure transfer of the fixed procedures. Development contains 12,250 annotated nuclei, including 145 Dead nuclei whose masks do not touch an image border, in 11 images. Dead includes apoptotic and necrotic nuclei.
+
+An annotated center is the pixel inside the annotated mask nearest its centroid. Coordinates are written (y,x): y increases downward and x increases rightward. A prediction within three pixels can match the center. Each nucleus and point can be used once; the assignment maximizes the number of matches.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.26\linewidth}p{0.65\linewidth}}
+\toprule
+Quantity & Meaning\\
+\midrule
+Recall & Matched nuclei / all annotated nuclei\\
+Precision & Matched points / all predicted points\\
+Extra point & Prediction without a one-to-one match\\
+F1 & Harmonic mean of precision and recall\\
+Seeds 19 and 1 & Two random initializations and training runs\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, matching 70 of 100 nuclei with 90 predictions gives 70\% recall and 77.8\% precision, with 20 extras. An extra can lie in background, inside a nucleus but away from its center, or duplicate another prediction.
+
+Later center comparisons use paired single-precision forward results; D32 intermediate maps include BF16 mixed precision. Each chapter identifies its scope and numerical precision. This stage measures center detection; formal instance segmentation follows the last-checkpoint, official-evaluator, three-split protocol.
+
+
+\clearpage
+\section*{P15: moving training images changes alignment exposure}\label{chapter5}
+\subsection*{What we did}
+Starting from its own control, P15 randomly moves training images by −16 to 16 integer pixels on each axis. Vacated pixels are white; centers move with the image and centers outside it are removed. Translation precedes the original rotations, flips and color augmentation. The detector still updates the last 12 encoder layers for 130 epochs with seeds 19 and 1.
+
+\subsection*{What we found}
+In this stage’s last-checkpoint replay at cutoff 0.5, translation-trained models match 4,771 and 4,600 development nuclei versus 7,255 and 7,285 for their own controls. They emit fewer points with higher precision, matching 44 interior Dead nuclei in both seeds. P36 subsequently selects thresholds on training images and finds many useful points below 0.5.
+
+\begin{center}\input{figs/p15_original_en}\end{center}
+\subsection*{What the experiment contributes}
+P15 provides a detector exposed to multiple patch alignments, allowing us to study position stability separately from score level. The later observation of more stable positions and lower scores comes from this specific comparison, evaluated against its own control under the same decoding procedure.
+
+
+\clearpage
+\section*{P22: adapting every encoder layer for nucleus detection}\label{chapter6}
+\subsection*{What we did}
+The control trains the final 12 encoder layers; the experiment trains all 24. Encoder learning rate remains $10^{-5}$, with the same head, data division, augmentation, loss and 130-epoch schedule. Both have seeds 19 and 1. Updating earlier feature-processing layers allows early features to adapt to center detection.
+
+\begin{center}\input{figs/p22_original_en}\end{center}
+\subsection*{Findings and insight}
+In this stage’s single-precision replay, all-layer models match 85 and 84 interior Dead nuclei versus 66 and 61 for their controls. Overall matches rise from 7,255 and 7,199 to 7,979 and 7,933. D32 finds fewer weak-response observations after full-depth adaptation, while in-mask peaks displaced from the center remain. Broader adaptation helps detection; position readout and score selection remain separate questions.
+
+Historical BF16 and current single-precision counts are retained separately: for example, all-layer seed 1 has 82 and 84 interior Dead matches respectively. Later paired results use each model’s control at the same precision.
+
+
+\clearpage
+\section*{D32: recording each step that produces a prediction}\label{chapter7}
+\subsection*{What we did}
+We reuse 12 last checkpoints: controls and experimental models from P22, P29 and P31, each with two seeds. P29 updates the first six and last six layers. P31 adds group normalization to the head, rescaling features within channel groups. We record raw maps before and after interpolation, scores, peaks, retained points and per-nucleus coordinates, then examine one-pixel translations. All 522 development images provide detection counts; 145 interior Dead nuclei provide detailed response comparisons.
+
+\subsection*{What we observed}
+The 12 models repeatedly observe the same 145 nuclei, giving 1,740 model–nucleus observations and 875 misses. In 334 misses, coarse-grid contributors include a nonnegative logit while fine-grid scores near the center are below 0.5. In 183 misses, a retained point lies inside the mask but farther than three pixels from the center. These flags can overlap. Among 6,048 one-pixel shift observations, 744 cross the 0.5 threshold, about 12.3\%.
+
+\begin{center}\input{figs/d32_counts_en}\end{center}
+D32 uses actual arrays to distinguish weak scores, lower scores near the center after interpolation, and strong in-mask peaks at displaced locations. The 180 diagnostic PNGs, arrays and coordinates are preserved. An initial plotting failure was followed by a rendering-only correction that completed the planned calculation.
+
+
+\clearpage
+\section*{A D32 example: responding inside a nucleus without matching its center}\label{chapter8}
+In breast image 178, the P22 control with seed 19 observes a Dead nucleus centered at (191,86), area 286 pixels. Its in-mask prediction at (190,89) scores about 0.963 and lies √10≈3.16 pixels away. With a three-pixel matching radius, the point is an extra and the nucleus a miss. The highest score within three pixels is about 0.108.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Annotated center (191,86)};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {In-mask prediction (190,89), score 0.963};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Distance 3.16 pixels exceeds the 3-pixel radius};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {Count: one missed nucleus + one extra point};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+\subsection*{What this example teaches}
+Response location and annotated center are different quantities. A high-scoring prediction can lie inside a nucleus while failing to match its center. Such objects motivate position correction. Nuclei with weak scores throughout their masks provide fewer candidate points to move.
+
+The same nucleus has a different row number in later object tables. We link it by image number and center coordinate: instance 4 is its mask ID, while object 3 is the later table index.
+
+
+\clearpage
+\section*{D32 maps: before interpolation, after interpolation and actual matches}\label{chapter9}
+P22 control, seed 19, breast image 178. The image has 40 annotated nuclei and 34 retained points, giving 20 matches and 14 extras. White indicates a higher center score; black is near zero. Both maps use the same zero-to-one color scale.
+
+\begin{center}
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont Image and annotated centers\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_0.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont 128-grid center scores\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_1.png}
+\end{minipage}\par\vspace{2mm}
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont 256-grid center scores\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_2.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.455\linewidth}\centering{\fontsize{13}{16}\selectfont Matched / missed / extra points\par}
+\includegraphics[width=\linewidth]{assets/d32_control178_3.png}
+\end{minipage}\par\vspace{2mm}
+\end{center}
+Preserved D32 maps. Green: matches; yellow: misses; red: extras. The displaced point beside center (191,86) is red.
+
+
+\clearpage
+\section*{D33: swapping interpolation and score conversion}\label{chapter10}
+\subsection*{What we did}
+Using D32 arrays, we compare two orders. The original bilinearly interpolates logits and then applies sigmoid. The alternative applies sigmoid first and interpolates scores. Bilinear interpolation forms a new pixel from a weighted average of four grid values. We keep the same weights, cutoff 0.5, peak selection and three-pixel matcher.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Original: coarse logits → interpolate → sigmoid → scores};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {Alternative: coarse logits → sigmoid → interpolate → scores};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\end{tikzpicture}\end{center}
+Sigmoid is nonlinear, so the orders produce different values. In one illustrative narrow-peak construction with background score 0.01, the original needs a coarse peak of about 0.9727 to reach 0.5; score-first interpolation needs about 0.8811. Actual peak width and shape are measured from image arrays.
+
+\subsection*{Evaluation scope}
+We compare 12 models on the fixed 11 development images containing interior Dead nuclei: 488 annotated nuclei, including all 145 interior Dead nuclei. The job processes arrays only, completes in 237 seconds, and generates 180 comparison figures.
+
+
+\clearpage
+\section*{D33 results: more detected nuclei and more competing predictions}\label{chapter11}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.35\linewidth}p{0.25\linewidth}p{0.14\linewidth}p{0.15\linewidth}}
+\toprule
+Model / seed & Dead: before→after & Match gain & Extra gain\\
+\midrule
+Depth control / 19 & 67 → 80 & +20 & +91\\
+Depth control / 1 & 62 → 70 & +23 & +64\\
+All layers / 19 & 85 → 89 & +13 & +161\\
+All layers / 1 & 82 → 90 & +17 & +122\\
+Ends control / 19 & 65 → 78 & +22 & +45\\
+Ends control / 1 & 67 → 76 & +22 & +75\\
+First/last layers / 19 & 81 → 83 & +9 & +26\\
+First/last layers / 1 & 80 → 82 & +9 & +30\\
+Norm control / 19 & 65 → 75 & +23 & +55\\
+Norm control / 1 & 68 → 72 & +14 & +72\\
+Group norm / 19 & 73 → 84 & +22 & +28\\
+Group norm / 1 & 70 → 77 & +18 & +44\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each model gains 2 to 13 Dead matches and 26 to 161 extras; precision drops for every model on these 11 images. Of 813 additional-extra observations, 491 lie inside a mask within three pixels of its center but compete with an assigned point, 137 are in-mask and displaced, and 185 lie outside all annotated masks.
+
+\subsection*{Insight}
+The score computation order can push existing weak peaks above the cutoff and generate multiple points near one nucleus. D33 separates generating more candidates from finding more distinct centers. Later methods must consider position, duplication and score together.
+
+
+\clearpage
+\section*{D33 maps: wider fine-grid peaks and more extra points}\label{chapter12}
+All-layer detector, seed 19, breast image 178; 40 nuclei. The original order matches 20 with 17 extras. Score-first interpolation matches 21 with 22 extras. Fine-grid maps use the same color scale.
+
+\begin{center}\begin{tabular}{cc}
+\includegraphics[width=.475\linewidth]{assets/d33_depth178_original_2.png} & \includegraphics[width=.475\linewidth]{assets/d33_depth178_original_3.png} \\
+\multicolumn{2}{c}{Original: fine-grid scores / matching} \\
+\includegraphics[width=.475\linewidth]{assets/d33_depth178_alternative_2.png} & \includegraphics[width=.475\linewidth]{assets/d33_depth178_alternative_3.png} \\
+\multicolumn{2}{c}{Score first: fine-grid scores / matching} \\
+\end{tabular}\end{center}
+Some bright peaks spread over a larger high-score area, with additional red crosses in the matching panel. Map colors run from black at zero to white at one; green points match, yellow circles miss, and red crosses are extras.
+
+
+\clearpage
+\section*{P34: learning a movement for each existing prediction}\label{chapter13}
+\subsection*{What we did}
+We freeze four P22 detectors and add an offset readout to their 64-channel features: two 3×3 convolutions and a two-output 1×1 convolution, totaling 73,986 parameters. Each pixel inside a nucleus learns vertical and horizontal offsets to its center. Absolute error is averaged within each nucleus and then across nuclei, giving large and small nuclei equal weight.
+
+Each detector receives two readouts: original augmentation and augmentation with −8 to 8-pixel translations per axis. They share initial weights and image order, training for 12 epochs on all 2,134 images. Decoding compares original points, moved points, and moved points merged within two pixels.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Frozen detector outputs a point (y,x)};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {Readout predicts an offset (Δy,Δx)};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {New position: (y+Δy, x+Δx)};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {Merge points within two pixels; rerun one-to-one matching};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+Evaluation uses 48 annotation-selected training images, their (5,3)-pixel shifted copies, and all development images. The 48-image subset is diagnostic; training uses the full training set.
+
+
+\clearpage
+\section*{P34 results: movement gains and losses nearly balance}\label{chapter14}
+\begin{center}\input{figs/p34_movement_en}\end{center}
+With the translation readout, movement and merging gain 158 and lose 173 matches for control seed 19, gain 172 and lose 182 for control seed 1, and gain 172 and lose 158 for all-layer seed 19. Net changes are −15, −10 and +14. Interior Dead matches for all-layer seed 19 change from 85 to 83.
+
+The completed fourth run, all-layer seed 1, gains 142 and loses 166 matches (net −24). Original matches are 7,933 with 84 interior Dead; moving and merging gives 7,909 matches with 83 interior Dead.
+
+\begin{center}\input{figs/p34_offset_en}\end{center}
+
+
+\clearpage
+\section*{P34 insight: position correction must transfer to new images}\label{chapter15}
+Depending on detector and readout, center error is within three pixels for about 99.4\%–99.8\% of training nuclei and 70.6\%–80.6\% of development nuclei. Translation improves readout error on shifted images, yet final detection gains remain small.
+
+The gains and losses reveal the practical effect: moving points brings some displaced predictions inside the radius and moves some valid predictions outside it. For all-layer seed 19, the net gain of 14 combines 172 recoveries and 158 losses.
+
+\subsection*{How this informs the next step}
+P34 measures whether the existing features support a more accurate offset readout. The results direct attention to preserving valid points, combining alignments and selecting candidates. A further correction method needs to establish which existing matches it can protect.
+
+Readout error queries the offset module at an annotated center; final matching queries it at the detector’s actual prediction points. The latter includes the combined effects of point selection, movement and merging.
+
+
+\clearpage
+\section*{P35: sixteen patch-grid alignments of the same image}\label{chapter16}
+\subsection*{What we did}
+We freeze four P22 detectors and shift each axis by −8, −4, 0 and 4 pixels, forming 16 alignments. Predictions are mapped back to original coordinates. We compare one original image, the mean of 16 score maps, and the mean of 16 logit maps followed by score conversion, all at cutoff 0.5.
+
+Original alignment means the unshifted image; other alignments are the 15 remaining combinations. To compare nuclei unaffected by truncation, central nuclei are at least 24 pixels from every border: 1,227 in the 48 selected training images and 7,014 in development.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Per-axis offsets: −8, −4, 0, 4 pixels};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {16 combinations, each using the same frozen model};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Return every prediction to original coordinates};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {For each nucleus: how many alignments find it?};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+Image content and weights stay fixed; the content’s position inside 16-pixel patches changes. This directly measures patch-grid alignment dependence.
+
+
+\clearpage
+\section*{P35 results: high training recall depends on the original alignment}\label{chapter17}
+\begin{center}\input{figs/p35_alignment_en}\end{center}
+Training recall is about 97\%–99\% at original alignment and 67\%–73\% elsewhere. Development recall is about 61\%–68\% at both. Moving the same training nuclei a few pixels reduces near-complete detection toward the development level.
+
+\subsection*{Per-nucleus finding}
+About 86\%–89\% of central development nuclei match at least one alignment; about 51\%–61\% match at only some alignments. Other alignments recover objects missed in one view and provide complementary candidate positions.
+
+These proportions use annotations to check whether any alignment can match each nucleus; an operational decoder still selects from the candidate points.
+
+
+\clearpage
+\section*{P35 results: averaging narrow peaks lowers detection}\label{chapter19}
+\begin{center}\input{figs/p35_average_en}\end{center}
+Mean score maps match about 9\%–15\% of development nuclei at 95\%–96\% precision; mean logits match about 4\%–8\%. Even nuclei found at every alignment can fall below 0.5 after averaging: for all-layer seed 19, this subgroup has median single-view score about 0.892 and median averaged score about 0.488.
+
+\subsection*{Explanation from the operation}
+Peak tops sit at neighboring pixels in different views. A pixel that is a peak in one map can lie on a low-scoring flank in another. Pixelwise averaging combines those values and reduces peak height. P36 therefore extracts points before combining positions and studies score thresholds separately.
+
+
+\clearpage
+\section*{P36: selecting score thresholds and combining positions separately}\label{chapter20}
+\subsection*{What we did}
+We extend to eight frozen P22 and P15 detectors. We use a fixed 240-image training sample and all 522 development images, generating 16 alignments with white and mirrored fill. Mirrored fill reflects edge content into vacated regions. We preserve all local peaks scoring at least 0.1 and map coordinates back to the original image.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.24\linewidth}p{0.67\linewidth}}
+\toprule
+Decoder & Steps\\
+\midrule
+Original & Original alignment; retain peaks ≥0.5\\
+Selected threshold & Select 0.1–0.9 on shifted training images; apply to original alignment\\
+Position consensus & Collect points ≥0.5 from 15 shifts; group within a radius and average positions\\
+\bottomrule
+\end{tabular}
+\end{center}
+Threshold selection maximizes F1 on shifted training images. Consensus selects fill, a 2/3/4-pixel radius, and support from 1 to 15 alignments on training images. Rules are persisted before development results are read. The original alignment is excluded from selection so near-perfect training alignment does not dominate the rule.
+
+Support is the number of valid alignments producing a nearby point. Near image edges, some alignments cannot observe the position, so support requirements are normalized by valid alignments.
+
+
+\clearpage
+\section*{P36 thresholds: many translation-trained points have low scores}\label{chapter21}
+\begin{center}\input{figs/p36_shift_threshold_en}\end{center}
+Both translation-trained models select cutoff 0.2 on training images. Development matches rise from 4,771 and 4,600 to 8,463 and 8,542; recall rises from 38.95\% and 37.55\% to 69.09\% and 69.73\%. The saved-point replay gains 3,692 and 3,942 matches without losing an original match. Interior Dead counts rise from 44 and 44 to 101 and 99.
+
+\begin{center}\input{figs/p36_threshold_precision_en}\end{center}
+Admitting low-score points expands coverage and reduces precision from about 86\% to about 66\%. The next question is which new candidates recover missed centers and which are background, displaced or duplicate predictions.
+
+
+\clearpage
+\section*{Understanding low scores: exact-pixel supervision and center tolerance}\label{chapter23}
+The training loss marks one annotated-center pixel positive. Surrounding pixels remain negative with reduced penalties. Evaluation accepts a point within three pixels. Training asks which exact pixel is the center; evaluation accepts a small region.
+
+A simplified theoretical example compares these requirements. Suppose possible center locations follow a Gaussian distribution around the most likely pixel. A larger standard deviation spreads the center over more pixels. Minimizing the expected implemented loss gives the following peak scores.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.31\linewidth}p{0.25\linewidth}p{0.33\linewidth}}
+\toprule
+Position SD (pixels) & Loss-optimal score & Within 3 pixels\\
+\midrule
+0.5 & 0.796 & >99.9\%\\
+1.0 & 0.480 & 98.9\%\\
+1.5 & 0.335 & 86.7\%\\
+2.0 & 0.265 & 68.1\%\\
+3.0 & 0.195 & 40.0\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Standard deviation measures position dispersion and is specified in this theoretical construction. A score below 0.5 can coexist with a position inside the evaluation tolerance. P36 empirically finds many matches after admitting 0.2 and lower position variation in translation-trained models. Separate controls can identify which aspects of training, representation and loss produce the score change.
+
+
+\clearpage
+\section*{P36 position consensus: recovered nuclei and lost matches}\label{chapter24}
+\begin{center}\input{figs/p36_depth_consensus_en}\end{center}
+All-layer seed 19 gains 1,163 and loses 871 matches, net +292; seed 1 gains 1,096 and loses 825, net +271. Precision is 73.63\% and 72.29\%. Averaging positions recovers nuclei appearing in other alignments and changes the coordinates and selection of previously valid predictions.
+
+Translation-trained matches rise from 4,771 and 4,600 to 6,475 and 6,399, with precision 80.88\% and 81.38\% and Dead counts 71 and 69. They select a rule requiring support equivalent to one valid alignment; all-layer models require five or six.
+
+\subsection*{Insight}
+Extracting points before averaging positions retains peaks suppressed by map averaging. The translation-trained low-cutoff single view has higher recall, while high-cutoff consensus has higher precision. This measured tradeoff motivates P38’s combination of low-score admission and candidate selection.
+
+
+\clearpage
+\section*{Breast image 178: tracing position and score per nucleus}\label{chapter26}
+\subsection*{Recovered: epithelial object 23}
+Center (71,38). The highest original peak within three pixels scores 0.202 and is removed by both 0.5 and selected 0.3. Four shifted alignments match it. Consensus places the point at (69.33,38.33), 1.70 pixels away, recovering it from complementary positions.
+
+\subsection*{Retained near the radius: Dead object 3}
+Center (191,86), area 286 pixels, matched by all three decoders. Original score is 0.926; the consensus point lies 2.97 pixels away, near the fixed three-pixel boundary. Additional alignments recover some nuclei while moving positions also changes existing matches.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.15\linewidth}p{0.22\linewidth}p{0.27\linewidth}p{0.25\linewidth}}
+\toprule
+Object & Original score & Consensus error & Outcome\\
+\midrule
+23 & 0.202 & 1.70 pixels & Recovered\\
+3 & 0.926 & 2.97 pixels & Retained\\
+\bottomrule
+\end{tabular}
+\end{center}
+The examples separate a low score at one alignment from the availability of candidates at others. Consensus is interpreted using both its coordinate and support count.
+
+
+\clearpage
+\section*{Colon image 1482: low scores and persistent misses differ}\label{chapter28}
+\subsection*{Dead object 7: a useful position with a low score}
+Center (141,65), area 504 pixels. The original peak within three pixels scores 0.486, below 0.5 and above selected 0.2. Lowering the cutoff recovers it. Twelve shifts also match it; consensus error is 1.90 pixels.
+
+\subsection*{Dead object 51: no nearby point in the saved range}
+Center (145,86), area 67 pixels. Neither the all-layer nor translation-trained detector has a matching point within three pixels at any alignment down to the saved floor 0.1. There is no recorded original peak within six pixels either. This object needs an appropriate new position or information supporting a new candidate.
+
+\subsection*{Dead object 55: a smaller nucleus is detected}
+Center (153,35), area 57 pixels, smaller than object 51. The translation-trained original score is 0.575 and consensus error is 1.11 pixels, producing a match; the all-layer model misses it. The small nuclei differ in appearance and nearby structures; area is one descriptive feature of difficulty.
+
+
+\clearpage
+\section*{D37: explaining each nucleus with preserved points}\label{chapter29}
+\subsection*{What we did}
+We replay all P36 preserved points and reproduce original, threshold and consensus decoding for eight models on 240 training and 522 development images. Each annotated nucleus then enters one category in the following fixed order.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.32\linewidth}p{0.59\linewidth}}
+\toprule
+Category & Definition\\
+\midrule
+1 Original match & Matched originally at cutoff 0.5\\
+2 Other alignment & Originally missed; matched at another alignment at 0.5\\
+3 Low score only & Requires admitting points between 0.1 and 0.5\\
+4 Assignment competition & Nearby point assigned to another nucleus\\
+5 No saved near-center point & No point within three pixels at any alignment down to 0.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The order makes categories exclusive, including assignment changes caused by lower thresholds. Annotations determine point availability. The diagnostic reuses saved records, completes in 56.47 seconds, and preserves fixed images and per-nucleus coordinates.
+
+
+\clearpage
+\section*{D37 results: the two detectors have different dominant misses}\label{chapter30}
+\begin{center}\input{figs/d37_misses_en}\end{center}
+White fill, all 12,250 development nuclei. Of 4,271 all-layer seed-19 original misses, 2,476 are recovered at another alignment (58.0\%), 401 require low scores (9.4\%), two involve competition, and 1,392 have no saved nearby point. Translation-trained seed 19 has 7,479 original misses, with corresponding counts 2,104, 4,141, zero and 1,234.
+
+\subsection*{Insight}
+All-layer models mainly gain candidates from alternative alignments; translation-trained models mainly gain them from lower scores. Both seeds repeat the contrast, motivating P38’s use of score, alignment support and position dispersion to select low-score candidates.
+
+Category five is defined by the actual recording conditions: score at least 0.1 and distance at most three pixels. More distant in-mask points and lower scores are separate information for further measurement.
+
+
+\clearpage
+\section*{P38: grouping low-score points and learning their quality}\label{chapter32}
+\subsection*{Question and controls}
+P36’s low-cutoff single view finds more nuclei, while high-cutoff consensus has higher precision. P38 admits saved points scoring at least 0.1 and compares support-only selection with a learned six-feature quality score. Both operate on exactly the same groups, isolating the quality model’s effect.
+
+\subsection*{Procedure}
+Use mirrored fill and 15 shifted alignments, excluding the original. Visit points from highest score downward and group within four pixels of a fixed first point. Each alignment contributes only its highest-score member, preventing repeated peaks from one view from multiplying support. Output position is the mean of these points.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Saved peaks: 15 shifts, scores ≥0.1};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {Group within 4 pixels; one contribution per alignment};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Same groups → support-only / learned-quality filtering};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {Rematch after filtering; record gains and losses};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+Detector weights and saved predictions stay frozen; P38 trains only a small candidate-scoring model. CPU job 55918618 completes in 291 seconds, preserving eight models’ results and eight fixed figures.
+
+
+\clearpage
+\section*{P38: the six quality-score inputs}\label{chapter33}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.35\linewidth}p{0.56\linewidth}}
+\toprule
+Input & Plain meaning\\
+\midrule
+Maximum-score log odds & Strongest detector score, converted with log(p/(1−p))\\
+Mean-score log odds & The same conversion of the group mean score\\
+Support fraction & Contributing alignments / valid alignments\\
+Position dispersion & Root mean squared distance from the group mean\\
+Score standard deviation & Variation in scores across alignments\\
+Maximum minus mean & Whether one view scores much higher than the rest\\
+\bottomrule
+\end{tabular}
+\end{center}
+Logistic regression combines the six measurements and applies sigmoid to output a quality score from zero to one. A group assigned to a nucleus by one-to-one matching receives label one; other groups receive zero. Features are standardized using fitting-subset means and standard deviations. A fixed squared-coefficient penalty of strength one discourages extreme weights.
+
+The detector score rates a center at a location; the quality score rates whether a group with these measurements matches a nucleus in training records. They come from different models. At application, the quality model reads only saved-point values and coordinates.
+
+
+\clearpage
+\section*{P38: fitting, selecting and comparing the gains}\label{chapter34}
+A fixed image-ID hash divides the 240 P36 training images into two subsets of 120. A hash converts an ID to a fixed sorting key, making membership repeatable. The first fits logistic regression; the second selects filters. Support thresholds range from 1/15 to 15/15; quality cutoffs range from 0.05 to 0.95 in steps of 0.05. Among nonempty rules with at least 75\% precision, select maximum F1, breaking ties toward stricter thresholds or more support.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\fontsize{13}{17}\selectfont}]
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {120 training images: fit quality model};
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {Another 120 training images: select fixed filter};
+\draw[-{Stealth},thick,blue!60!black] (n0) -- (n1);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Persist all eight models’ selections};
+\draw[-{Stealth},thick,blue!60!black] (n1) -- (n2);
+\node[draw=blue!60!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {522 development images: evaluate unchanged rules};
+\draw[-{Stealth},thick,blue!60!black] (n2) -- (n3);
+\end{tikzpicture}\end{center}
+Fitting and selection use separate images, both previously used to train the detector. Development measures transfer of the calibration relationship. The primary comparison is translation-trained versus its own P15 control, both with learned-quality selection. Within each model we also compare support-only, original, P36 threshold and P36 consensus decoding.
+
+These comparisons separate the usefulness of low-score candidates, the value of quality learning over support alone, and the contribution of detector training under the same filter.
+
+
+\clearpage
+\section*{P38 results: fewer extras from translation-trained models}\label{chapter35}
+\begin{center}\input{figs/p38_extra_en}\end{center}
+Relative to support-only selection of the same candidates, extras decrease by 676 and 377 for seeds 19 and 1; matches decrease by 166 and increase by four. Precision rises from 68.23\% and 67.92\% to 71.99\% and 70.17\%. Dead matches change from 105 and 101 to 98 and 99.
+
+\begin{center}\input{figs/p38_precision_en}\end{center}
+Quality learning removes some extra candidates and also loses true nuclei in seed 19. A separate comparison uses equally calibrated controls to examine the detector-training contribution.
+
+
+\clearpage
+\section*{P38 results: paired detectors under the same quality procedure}\label{chapter36}
+\begin{center}\input{figs/p38_paired_dead_en}\end{center}
+With learned-quality selection, translation-trained models match 12 and 14 more interior Dead nuclei than their own controls, improving recall by 8.28 and 9.66 percentage points. Tissue-stratified paired image-bootstrap 95\% intervals are [4.17,11.18] and [3.03,14.56] percentage points.
+
+The paired bootstrap resamples images within tissues, keeping both detectors paired, and recalculates differences over 1,000 draws. Both seeds have the same gain direction. Current precision is 71.99\% and 70.17\%, against the fixed 75\% target.
+
+\subsection*{All-layer result}
+Compared with support-only selection, all-layer quality filtering adds 489 and 117 matches and 984 and 175 extras. Precision changes from 75.86\% and 73.48\% to 70.58\% and 72.61\%. The six-feature procedure behaves differently across detectors, making support-only selection a useful simple control.
+
+
+\clearpage
+\section*{P38 colon image: one useful candidate retained, another deleted}\label{chapter39}
+\subsection*{Retained: Dead object 7}
+Center (141,65). Its nearest low-score group has support from 15 of 15 alignments, quality 0.91579 and center error 1.89 pixels. The selected cutoff is 0.5, so it is retained and matched.
+
+\subsection*{Deleted: Dead object 10}
+Center (81,44). Its candidate is only 1.69 pixels away with 11 of 15 supporting alignments, yet quality is 0.30811. Support-only retains it; quality filtering deletes it. This is a real recall loss from selection: the location is accurate enough, while the combined features score the group low.
+
+\begin{center}\begin{minipage}[t]{.31\linewidth}\centering Annotated object 10\par\includegraphics[width=\linewidth]{assets/p38_object10_zoom_0.png}\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}\centering Support: retained\par\includegraphics[width=\linewidth]{assets/p38_object10_zoom_2.png}\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}\centering Quality: deleted\par\includegraphics[width=\linewidth]{assets/p38_object10_zoom_3.png}\end{minipage}\hfill\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.13\linewidth}p{0.18\linewidth}p{0.2\linewidth}p{0.14\linewidth}p{0.23\linewidth}}
+\toprule
+Object & Support & Quality & Error & Quality outcome\\
+\midrule
+7 & 15/15 & 0.91579 & 1.89 & Matched\\
+10 & 11/15 & 0.30811 & 1.69 & Deleted\\
+\bottomrule
+\end{tabular}
+\end{center}
+Errors are in pixels. Quality differs from the detector score, and its cutoff was selected on training images. Object 51 remains missed; its nearest group center lies 20.14 pixels away, so an appropriate near-center candidate is still needed.
+
+
+\clearpage
+\section*{P38 fixed objects: why preserving original predictions matters}\label{chapter41}
+\subsection*{Lung object 78: accurate with limited support}
+Center (222,125), area 78 pixels, already matched by original decoding. The new group lies 0.25 pixels away, with four supporting alignments and quality 0.19840. Both new filters remove it. Positional accuracy and cross-alignment support are distinct measurements.
+
+\subsection*{Colon object 43: quality retains a lower-support candidate}
+All-layer seed 19, image 1482, center (73,19), area 89 pixels. The candidate has seven supporting alignments and quality 0.39413, above the selected cutoff 0.35. A nine-support rule deletes it; quality filtering retains and matches it.
+
+\subsection*{Insight}
+Replacing all original predictions with grouped candidates can recover new nuclei and remove valid originals. The next design separates preservation of credible original points from the marginal value of supplementary candidates, alongside the quality of each group itself.
+
+
+\clearpage
+\section*{Progressive unfreezing: two fixed training schedules}
+Unfreezing permits pretrained encoder parameters to update. Frozen layers still compute features while their parameters remain fixed. The prediction head converts those features into center scores. Both arms train only the head for 25 epochs. One-step unfreezing activates all 24 layers at epoch 26; the progressive arm follows the schedule below.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{p{0.18\linewidth}p{0.33\linewidth}p{0.36\linewidth}}\toprule
+Epochs & One-step & Progressive\\\midrule
+1–25 & Head only & Head only\\
+26–50 & All 24 layers & Last 4 layers\\
+51–80 & All 24 layers & Last 12 layers\\
+81–130 & All 24 layers & All 24 layers\\
+\bottomrule\end{tabular}\end{center}
+Each method runs independently from the same pretrained model with seeds 19 and 1. Inputs are 256×256 pixels. Each effective update combines 16 images, processed in microbatches of four. Rotation, flipping, color augmentation and center supervision are fixed. Initial learning rates are 0.00001 for the encoder and 0.0003 for the head; cosine decay reduces them smoothly to 10\% of their initial values.
+
+AdamW uses gradient history to adjust updates and applies weight decay. Newly activated layers acquire history on their first gradient; active layers retain it. Neither the optimizer nor the learning-rate schedule restarts at a stage boundary. The center loss emphasizes difficult exact-center predictions and is normalized by the number of annotated nuclei in the effective batch.
+
+The comparison measures the complete activation schedule, including update counts, learning rates at activation and optimizer history. Evaluation uses the epoch-130 model, a score cutoff of 0.5 and three-pixel one-to-one matching.
+
+
+\clearpage
+
 \section*{P40: completed paired results}
 C denotes one-step all-layer unfreezing; G denotes progressive unfreezing. Seeds are 19 and 1.
 
@@ -58,9 +614,9 @@ G s19 & 7113 & 3132 & 58.07 & 69.43 & 68/145 & 94.00\\
 C s1 & 7518 & 2857 & 61.37 & 72.46 & 64/145 & 98.49\\
 G s1 & 7171 & 3117 & 58.54 & 69.70 & 70/145 & 94.42\\
 \bottomrule\end{tabular}\end{center}
-Both progressive runs have lower training recall (94.00/94.42\% versus 98.31/98.49\%) and lower development recall. The observed deficit is therefore broader than a training-to-development gap. It is consistent with less effective adaptation in this schedule; a claim that staging prevents overfitting is not supported by these endpoints.
+Both progressive runs have lower training recall (94.00/94.42\% versus 98.31/98.49\%) and lower development recall. Recall decreases on both training and development images, indicating weaker center detection under this schedule. Reduced early-layer update opportunity is a concrete hypothesis for a separate control.
 
-The total matched count falls in all 19 tissues for seed 19; in seed 1 it falls in 17 tissues, is equal in Ovarian tissue and increases by two in Kidney. Breast and Colon account for 244/189 of the lost matches. These are descriptive counts, not separately selected tissue endpoints.
+The total matched count falls in all 19 tissues for seed 19; in seed 1 it falls in 17 tissues, is equal in Ovarian tissue and increases by two in Kidney. Breast and Colon account for 244/189 of the lost matches. These tissue counts locate the aggregate loss; the formal comparison retains the prespecified aggregate endpoints.
 
 \begin{center}\small\begin{tabular}{llll}\toprule
 Image & Tissue & Dead support & Seed1 change\\\midrule
@@ -79,7 +635,22 @@ Image & Tissue & Dead support & Seed1 change\\\midrule
 Seed 1 adds ten Dead matches in the two Colon images and loses four elsewhere, giving a net gain of six. Seed 19 gains four in Cervix 1756 but loses four in Esophagus 2076. The small number of positive images limits how broadly these rare-class patterns can be generalized.
 
 
+
 \clearpage
+\section*{Progressive unfreezing: lower recall and precision in both seeds}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=65mm,ybar,bar width=11pt,ymin=0,ymax=80,enlarge x limits=.2,xtick={0,1},xticklabels={{Seed 19},{Seed 1}},ylabel={Development recall (\%)},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,61.983673) (1,61.371429)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,58.065306) (1,58.538776)};
+\legend{{One-step},{Progressive}}\end{axis}\end{tikzpicture}\end{center}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=65mm,ybar,bar width=11pt,ymin=0,ymax=90,enlarge x limits=.2,xtick={0,1},xticklabels={{Seed 19},{Seed 1}},ylabel={Development precision (\%)},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,72.156229) (1,72.462651)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,69.428990) (1,69.702566)};
+\legend{{One-step},{Progressive}}\end{axis}\end{tikzpicture}\end{center}
+All 522 development images and 12,250 annotated nuclei; radius three pixels and cutoff 0.5. Recall falls by 3.92/2.83 percentage points and precision by 2.73/2.76. Both methods use their current epoch-130 models.
+
+
+\clearpage
+
 \section*{The schedule changes the amount and timing of adaptation}
 \begin{center}\small\begin{tabular}{llll}\toprule
 Blocks & C epochs/steps & G epochs/steps & G/C LR sum\\\midrule
@@ -87,21 +658,23 @@ Blocks & C epochs/steps & G epochs/steps & G/C LR sum\\\midrule
 12-19 & 105 / 14070 & 80 / 10720 & 56.25\%\\
 20-23 & 105 / 14070 & 105 / 14070 & 100\%\\
 \bottomrule\end{tabular}\end{center}
-The early twelve blocks are first activated at epoch 81, when their learning rate is 3.84e-6; the one-step control begins at epoch 26 with 9.19e-6. Under the unchanged global cosine schedule, the sum of early-block learning rates over updates is only 21.25\% of the control. This sum describes exposure, not actual parameter movement or a causal attribution.
+The early twelve blocks are first activated at epoch 81, when their learning rate is 3.84e-6; the one-step control begins at epoch 26 with 9.19e-6. Under the unchanged global cosine schedule, the sum of early-block learning rates over updates is only 21.25\% of the control. This sum measures update opportunity. Gradients, optimizer state and weight decay also determine the actual movement of parameters.
 
 \begin{center}\begin{tikzpicture}\begin{axis}[width=.94\linewidth,height=7cm,xlabel={Epoch},ylabel={Training loss},legend style={at={(.5,-.25)},anchor=north,legend columns=2},grid=major,ymin=0,ymax=3.2]
-\addplot[color=blue,thick] coordinates {(1,3.002529) (2,2.424891) (3,2.128409) (4,2.013628) (5,1.961771) (6,1.867398) (7,1.79334) (8,1.811804) (9,1.915543) (10,1.663358) (11,1.694301) (12,1.668063) (13,1.650961) (14,1.615339) (15,1.569244) (16,1.560194) (17,1.577759) (18,1.532422) (19,1.54176) (20,1.543637) (21,1.510008) (22,1.490059) (23,1.470719) (24,1.470077) (25,1.449493) (26,1.44718) (27,1.403862) (28,1.380597) (29,1.358707) (30,1.32653) (31,1.307379) (32,1.275768) (33,1.278351) (34,1.23164) (35,1.205888) (36,1.171287) (37,1.147167) (38,1.108147) (39,1.071162) (40,1.02591) (41,0.9936532) (42,0.9556098) (43,0.9141833) (44,0.8789621) (45,0.8336062) (46,0.8050156) (47,0.7573548) (48,0.7207197) (49,0.6848186) (50,0.6609877) (51,0.623506) (52,0.5858703) (53,0.5651631) (54,0.5344243) (55,0.5179217) (56,0.5050431) (57,0.4689378) (58,0.4592173) (59,0.4336772) (60,0.4263445) (61,0.3927842) (62,0.3867616) (63,0.3653893) (64,0.3458797) (65,0.339977) (66,0.3262555) (67,0.3101729) (68,0.300628) (69,0.2895269) (70,0.2721591) (71,0.2721702) (72,0.2596019) (73,0.2517757) (74,0.2425907) (75,0.2272573) (76,0.2220136) (77,0.2156808) (78,0.2062217) (79,0.193215) (80,0.1907726) (81,0.1837707) (82,0.179671) (83,0.1697067) (84,0.1649709) (85,0.1604938) (86,0.159787) (87,0.1508033) (88,0.1477898) (89,0.1380788) (90,0.1334424) (91,0.1312031) (92,0.1305577) (93,0.1305208) (94,0.1200545) (95,0.116291) (96,0.1139543) (97,0.1069869) (98,0.1040309) (99,0.09704713) (100,0.0977108) (101,0.09200734) (102,0.09321078) (103,0.08970927) (104,0.08390577) (105,0.08636287) (106,0.08332663) (107,0.0782565) (108,0.07553833) (109,0.07250186) (110,0.07601676) (111,0.07262152) (112,0.07055644) (113,0.06615725) (114,0.06393114) (115,0.06186236) (116,0.06011502) (117,0.06128841) (118,0.06043942) (119,0.0574907) (120,0.05571318) (121,0.0541054) (122,0.05248814) (123,0.05447358) (124,0.05222724) (125,0.05109641) (126,0.05012188) (127,0.05073865) (128,0.04777423) (129,0.04462835) (130,0.04682218)};\addlegendentry{C}
-\addplot[color=orange,thick] coordinates {(1,3.003267) (2,2.367587) (3,2.25256) (4,2.04942) (5,1.940279) (6,1.981456) (7,1.810261) (8,1.770977) (9,1.742429) (10,1.696506) (11,1.640487) (12,1.628999) (13,1.622992) (14,1.625686) (15,1.59083) (16,1.602847) (17,1.621962) (18,1.54336) (19,1.572222) (20,1.525859) (21,1.530159) (22,1.500304) (23,1.488518) (24,1.482498) (25,1.462754) (26,1.444149) (27,1.439905) (28,1.423283) (29,1.429832) (30,1.422658) (31,1.40518) (32,1.382397) (33,1.384247) (34,1.371653) (35,1.354023) (36,1.335937) (37,1.356268) (38,1.33529) (39,1.320779) (40,1.324461) (41,1.297448) (42,1.29249) (43,1.2708) (44,1.269782) (45,1.243448) (46,1.23052) (47,1.217526) (48,1.195862) (49,1.189657) (50,1.168574) (51,1.156796) (52,1.122143) (53,1.090809) (54,1.060862) (55,1.036182) (56,1.017625) (57,0.9814205) (58,0.9440885) (59,0.9138858) (60,0.8878604) (61,0.8565974) (62,0.8305704) (63,0.7976668) (64,0.762851) (65,0.7447604) (66,0.7119228) (67,0.6944691) (68,0.6735228) (69,0.6496298) (70,0.6278685) (71,0.6083787) (72,0.588194) (73,0.5767621) (74,0.5555786) (75,0.5330463) (76,0.513585) (77,0.5045182) (78,0.482733) (79,0.4647259) (80,0.4616371) (81,0.4418081) (82,0.4312255) (83,0.4152338) (84,0.4088698) (85,0.3891894) (86,0.3804301) (87,0.3773922) (88,0.3578382) (89,0.3506328) (90,0.3353932) (91,0.3264425) (92,0.3211056) (93,0.3175208) (94,0.3061914) (95,0.3003653) (96,0.2881611) (97,0.2743976) (98,0.269129) (99,0.2599031) (100,0.2539053) (101,0.2463059) (102,0.2401397) (103,0.2401592) (104,0.2276004) (105,0.2273081) (106,0.2204921) (107,0.2133715) (108,0.2047875) (109,0.1995459) (110,0.2013668) (111,0.194309) (112,0.1918562) (113,0.1820148) (114,0.1777913) (115,0.1792955) (116,0.1704161) (117,0.1727961) (118,0.1686399) (119,0.1652051) (120,0.1604997) (121,0.1561233) (122,0.1531211) (123,0.1583398) (124,0.1503021) (125,0.1482694) (126,0.1443483) (127,0.1449168) (128,0.1390297) (129,0.1389479) (130,0.1367661)};\addlegendentry{G}
+\addplot[color=blue,thick] coordinates {(1,3.002529) (2,2.424891) (3,2.128409) (4,2.013628) (5,1.961771) (6,1.867398) (7,1.79334) (8,1.811804) (9,1.915543) (10,1.663358) (11,1.694301) (12,1.668063) (13,1.650961) (14,1.615339) (15,1.569244) (16,1.560194) (17,1.577759) (18,1.532422) (19,1.54176) (20,1.543637) (21,1.510008) (22,1.490059) (23,1.470719) (24,1.470077) (25,1.449493) (26,1.44718) (27,1.403862) (28,1.380597) (29,1.358707) (30,1.32653) (31,1.307379) (32,1.275768) (33,1.278351) (34,1.23164) (35,1.205888) (36,1.171287) (37,1.147167) (38,1.108147) (39,1.071162) (40,1.02591) (41,0.9936532) (42,0.9556098) (43,0.9141833) (44,0.8789621) (45,0.8336062) (46,0.8050156) (47,0.7573548) (48,0.7207197) (49,0.6848186) (50,0.6609877) (51,0.623506) (52,0.5858703) (53,0.5651631) (54,0.5344243) (55,0.5179217) (56,0.5050431) (57,0.4689378) (58,0.4592173) (59,0.4336772) (60,0.4263445) (61,0.3927842) (62,0.3867616) (63,0.3653893) (64,0.3458797) (65,0.339977) (66,0.3262555) (67,0.3101729) (68,0.300628) (69,0.2895269) (70,0.2721591) (71,0.2721702) (72,0.2596019) (73,0.2517757) (74,0.2425907) (75,0.2272573) (76,0.2220136) (77,0.2156808) (78,0.2062217) (79,0.193215) (80,0.1907726) (81,0.1837707) (82,0.179671) (83,0.1697067) (84,0.1649709) (85,0.1604938) (86,0.159787) (87,0.1508033) (88,0.1477898) (89,0.1380788) (90,0.1334424) (91,0.1312031) (92,0.1305577) (93,0.1305208) (94,0.1200545) (95,0.116291) (96,0.1139543) (97,0.1069869) (98,0.1040309) (99,0.09704713) (100,0.0977108) (101,0.09200734) (102,0.09321078) (103,0.08970927) (104,0.08390577) (105,0.08636287) (106,0.08332663) (107,0.0782565) (108,0.07553833) (109,0.07250186) (110,0.07601676) (111,0.07262152) (112,0.07055644) (113,0.06615725) (114,0.06393114) (115,0.06186236) (116,0.06011502) (117,0.06128841) (118,0.06043942) (119,0.0574907) (120,0.05571318) (121,0.0541054) (122,0.05248814) (123,0.05447358) (124,0.05222724) (125,0.05109641) (126,0.05012188) (127,0.05073865) (128,0.04777423) (129,0.04462835) (130,0.04682218)};\addlegendentry{One-step}
+\addplot[color=orange,thick] coordinates {(1,3.003267) (2,2.367587) (3,2.25256) (4,2.04942) (5,1.940279) (6,1.981456) (7,1.810261) (8,1.770977) (9,1.742429) (10,1.696506) (11,1.640487) (12,1.628999) (13,1.622992) (14,1.625686) (15,1.59083) (16,1.602847) (17,1.621962) (18,1.54336) (19,1.572222) (20,1.525859) (21,1.530159) (22,1.500304) (23,1.488518) (24,1.482498) (25,1.462754) (26,1.444149) (27,1.439905) (28,1.423283) (29,1.429832) (30,1.422658) (31,1.40518) (32,1.382397) (33,1.384247) (34,1.371653) (35,1.354023) (36,1.335937) (37,1.356268) (38,1.33529) (39,1.320779) (40,1.324461) (41,1.297448) (42,1.29249) (43,1.2708) (44,1.269782) (45,1.243448) (46,1.23052) (47,1.217526) (48,1.195862) (49,1.189657) (50,1.168574) (51,1.156796) (52,1.122143) (53,1.090809) (54,1.060862) (55,1.036182) (56,1.017625) (57,0.9814205) (58,0.9440885) (59,0.9138858) (60,0.8878604) (61,0.8565974) (62,0.8305704) (63,0.7976668) (64,0.762851) (65,0.7447604) (66,0.7119228) (67,0.6944691) (68,0.6735228) (69,0.6496298) (70,0.6278685) (71,0.6083787) (72,0.588194) (73,0.5767621) (74,0.5555786) (75,0.5330463) (76,0.513585) (77,0.5045182) (78,0.482733) (79,0.4647259) (80,0.4616371) (81,0.4418081) (82,0.4312255) (83,0.4152338) (84,0.4088698) (85,0.3891894) (86,0.3804301) (87,0.3773922) (88,0.3578382) (89,0.3506328) (90,0.3353932) (91,0.3264425) (92,0.3211056) (93,0.3175208) (94,0.3061914) (95,0.3003653) (96,0.2881611) (97,0.2743976) (98,0.269129) (99,0.2599031) (100,0.2539053) (101,0.2463059) (102,0.2401397) (103,0.2401592) (104,0.2276004) (105,0.2273081) (106,0.2204921) (107,0.2133715) (108,0.2047875) (109,0.1995459) (110,0.2013668) (111,0.194309) (112,0.1918562) (113,0.1820148) (114,0.1777913) (115,0.1792955) (116,0.1704161) (117,0.1727961) (118,0.1686399) (119,0.1652051) (120,0.1604997) (121,0.1561233) (122,0.1531211) (123,0.1583398) (124,0.1503021) (125,0.1482694) (126,0.1443483) (127,0.1449168) (128,0.1390297) (129,0.1389479) (130,0.1367661)};\addlegendentry{Progressive}
 \end{axis}\end{tikzpicture}\end{center}
-Training-only elapsed time was 1.11/1.34 hours for C/G seed 19 and 1.33/1.49 for seed 1. Shared load, checkpoint time and evaluation time differ; these observations do not isolate an intrinsic speed advantage.
+Training-only elapsed time was 1.11/1.34 hours for C/G seed 19 and 1.33/1.49 for seed 1. These observed durations include different shared-machine conditions; a controlled timing comparison would fix device load and measurement boundaries.
+
 
 
 \clearpage
+
 \section*{Colon 776: gains and losses within one fixed image}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_19_776.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/p40_G_19_776.png}
-\\Image 776 (Colon): C/G, seed 19
+\\Image 776 (Colon): one-step / progressive, seed 19
 \end{center}
 The panels retain the original annotations: green means matched, red missed and orange an unmatched prediction. All coordinates below are (row, column) in native 256-pixel images.
 
@@ -112,22 +685,26 @@ Object & Center & C distance & G distance & Outcome\\\midrule
 10, Dead & (231,172) & 3.00 & 40.46 & Lost\\
 3, Inflammatory & (99,144) & 2.24 & 3.61 & Lost\\
 \bottomrule\end{tabular}\end{center}
-The two gained Dead nuclei have no nearby original point under C; G adds a point near each center. Object 10 loses a nearby point entirely, whereas inflammatory object 3 crosses the three-pixel matching boundary. Thus this image includes both response changes and localization changes. Saved point coordinates establish these outcomes; score-map differences were not saved for this experiment.
+The two gained Dead nuclei have no nearby original point under C; G adds a point near each center. Object 10 loses a nearby point entirely, whereas inflammatory object 3 crosses the three-pixel matching boundary. Thus this image includes both response changes and localization changes. The analysis traces the saved point coordinates. Score-map evidence would clarify how these changes arise.
 
+\clearpage
+\section*{Colon 776: the independent seed-1 comparison}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_1_776.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/p40_G_1_776.png}
-\\Image 776 (Colon): C/G, seed 1
+\\Image 776 (Colon): one-step / progressive, seed 1
 \end{center}
 Seed 1 changes this image from zero to four matched interior Dead nuclei. The individual outcomes across seeds differ, which explains why a single attractive image is insufficient for the overall schedule conclusion.
 
 
+
 \clearpage
+
 \section*{Lung 1037: distinguish a displaced point from an absent point}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_19_1037.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/p40_G_19_1037.png}
-\\Image 1037 (Lung): C/G, seed 19
+\\Image 1037 (Lung): one-step / progressive, seed 19
 \end{center}
 \begin{center}\small\begin{tabular}{llll}\toprule
 Object & Center & C distance & G distance\\\midrule
@@ -136,26 +713,50 @@ Object & Center & C distance & G distance\\\midrule
 71, Dead & (170,23) & 1.41 & 21.02\\
 35, Connective & (24,196) & 3.00 & 4.00\\
 \bottomrule\end{tabular}\end{center}
-Dead object 79 is gained; objects 63 and 71 are lost with the nearest retained point almost twenty pixels away. Connective object 35 instead remains close but falls outside the fixed radius. These measured distances support different follow-up questions for score formation and localization. They do not establish a morphology-based cause.
+Dead object 79 is gained; objects 63 and 71 are lost with the nearest retained point almost twenty pixels away. Connective object 35 instead remains close but falls outside the fixed radius. These measured distances support different follow-up questions for score formation and localization. Linking these movements to particular nuclear appearances requires corresponding score-map evidence.
 
+\clearpage
+\section*{Lung 1037: the independent seed-1 comparison}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/p40_C_1_1037.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/p40_G_1_1037.png}
-\\Image 1037 (Lung): C/G, seed 1
+\\Image 1037 (Lung): one-step / progressive, seed 1
 \end{center}
 Seed 1 has the same total of twelve matched interior Dead nuclei under both arms, yet the full image loses matches from other classes. Counts by class and object identity therefore complement the aggregate Dead endpoint.
 
 
+
 \clearpage
+\section*{Supplement diagnosis: learning and selecting additional candidates}
+The diagnostic reuses saved points from eight completed detectors: last-twelve controls and all-layer models, plus controls and translation-trained models, each with two seeds. Scores are fitted on 120 training images and cutoffs selected on another 120. Rules are saved before the 522 development images are read.
+
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt] (n0) {Retain every original-alignment prediction with score at least 0.5};
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n0] (n1) {Collect points above 0.1 from the other fifteen mirror-filled alignments};
+\draw[-{Stealth},thick,blue!65!black] (n0) -- (n1);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Group points within four pixels and summarize location and support};
+\draw[-{Stealth},thick,blue!65!black] (n1) -- (n2);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n2] (n3) {Exclude supplementary groups within four pixels of an original point};
+\draw[-{Stealth},thick,blue!65!black] (n2) -- (n3);
+\node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n3] (n4) {Fit scores and select rules on training images, then apply unchanged to development};
+\draw[-{Stealth},thick,blue!65!black] (n3) -- (n4);
+\end{tikzpicture}\end{center}
+Support counts how many alignments produce a candidate. Mirror fill reflects border content into newly exposed areas. The six inputs are logit-transformed maximum and mean detector scores, support fraction, positional dispersion, score standard deviation and maximum-minus-mean score. Standard deviation describes score variation across alignments. Seven-feature incremental scoring adds distance to the nearest original prediction, capped at 32 pixels.
+
+Logistic regression weights these inputs and maps them to a score between zero and one. Incremental scoring targets a unique match to an originally missed nucleus; quality scoring targets a candidate match in its own right. Selection maximizes F1, which combines precision and recall, subject to combined precision of at least 75\% or 80\%. The primary exclusion radius is four pixels; a three-pixel sensitivity comparison is also retained.
+
+
+\clearpage
+
 \section*{D39: extra predictions occupy several different locations}
 D39 replays preserved P36 point records. Earlier P22 results use their original saved evaluations; these distinct numerical sources retain separate provenance.
 
 \begin{center}\small\begin{tabular}{lllll}\toprule
 Model & Extra & Unmatched mask & Matched mask & Outside\\\midrule
-P22 M s19 & 2966 & 1796 & 14 & 1156\\
-P22 M s1 & 2871 & 1714 & 15 & 1142\\
-P15 J s19 & 740 & 501 & 0 & 239\\
-P15 J s1 & 725 & 495 & 0 & 230\\
+All-layer 19 & 2966 & 1796 & 14 & 1156\\
+All-layer 1 & 2871 & 1714 & 15 & 1142\\
+Translation 19 & 740 & 501 & 0 & 239\\
+Translation 1 & 725 & 495 & 0 & 230\\
 \bottomrule\end{tabular}\end{center}
 Across all eight original detectors, 59.7-68.3\% of unmatched predictions lie in an annotated nucleus mask with no uniquely matched point. They are nuclear-region responses that fail the three-pixel center criterion. Outside-mask predictions are outside the annotation coverage; without independent annotation, their biological identity remains unresolved.
 
@@ -164,38 +765,70 @@ Replacing the all-layer model predictions with P38-quality-selected groups incre
 The mask attribution uses GT only for diagnosis. No mask-based filter is applied at inference. The analysis preserves original center definitions, one-to-one matching and all eight detector identities.
 
 
+
 \clearpage
+\section*{Unmatched points: most fall inside an unmatched annotated nucleus}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=85mm,ybar,bar width=11pt,ymin=0,ymax=2200,enlarge x limits=.2,xtick={0,1,2,3},xticklabels={{All-layer 19},{All-layer 1},{Translation 19},{Translation 1}},ylabel={Predicted points},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,1796.000000) (1,1714.000000) (2,501.000000) (3,495.000000)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,1156.000000) (1,1142.000000) (2,239.000000) (3,230.000000)};
+\legend{{Inside unmatched nuclei},{Outside annotated masks}}\end{axis}\end{tikzpicture}\end{center}
+Counts use original predictions without a three-pixel one-to-one match. A further 14/15/0/0 points fall in already matched nuclei, representing duplicates. Blue bars identify nuclear-region predictions that miss the center criterion; orange bars lie outside annotated regions.
+
+Across all eight detectors, 59.7\%–68.3\% of original unmatched points lie inside unmatched nuclei. Attribution uses the manual instance mask, the pixelwise annotated nuclear region, as diagnostic evidence. Prediction rules use the saved points and scores.
+
+
+\clearpage
+
 \section*{Ranking quality persists while reliability changes}
 \begin{center}\small\begin{tabular}{lllll}\toprule
 Model & Train AUC & Dev AUC & Top train \% & Top dev \%\\\midrule
-P22 M s19 & 0.883 & 0.863 & 97.67 & 92.13\\
-P22 M s1 & 0.886 & 0.861 & 98.35 & 92.64\\
-P15 J s19 & 0.931 & 0.886 & 98.25 & 87.34\\
-P15 J s1 & 0.935 & 0.888 & 98.13 & 87.34\\
+All-layer 19 & 0.883 & 0.863 & 97.67 & 92.13\\
+All-layer 1 & 0.886 & 0.861 & 98.35 & 92.64\\
+Translation 19 & 0.931 & 0.886 & 98.25 & 87.34\\
+Translation 1 & 0.935 & 0.888 & 98.13 & 87.34\\
 \bottomrule\end{tabular}\end{center}
 AUC measures whether a matched candidate tends to receive a higher score than an unmatched candidate. In the translation-trained detector it remains about 0.886-0.888 on development images. Yet candidates with quality score 0.9-1.0 match at 98.1-98.3\% on selection images and only 87.34\% on development images; the mean predicted score stays near 0.954 in both.
 
-The same high-score development bin lies inside some GT mask at 96.25-96.36\%. This separates nuclear presence from precise center matching: many high-score groups occupy nuclei while their representative positions miss the center criterion. AUC alone cannot certify a transferable precision threshold.
+The same high-score development bin lies inside some GT mask at 96.25-96.36\%. This separates nuclear presence from precise center matching: many high-score groups occupy nuclei while their representative positions miss the center criterion. Ranking and reliability answer separate questions: which candidates precede others, and how often candidates at a given score actually match.
+
 
 
 \clearpage
+
 \section*{Preserving detections succeeds; additions exceed the precision budget}
 \begin{center}\small\begin{tabular}{llllll}\toprule
 Model & Added & Gained & Lost & Dead+ & Precision \%\\\midrule
-P15 J s19 & 5517 & 3125 & 0 & 53 & 71.60\\
-P15 J s1 & 6308 & 3475 & 0 & 54 & 69.41\\
-P22 M s19 & 0 & 0 & 0 & 0 & 72.90\\
-P22 M s1 & 0 & 0 & 0 & 0 & 73.43\\
+Translation 19 & 5517 & 3125 & 0 & 53 & 71.60\\
+Translation 1 & 6308 & 3475 & 0 & 54 & 69.41\\
+All-layer 19 & 0 & 0 & 0 & 0 & 72.90\\
+All-layer 1 & 0 & 0 & 0 & 0 & 73.43\\
 \bottomrule\end{tabular}\end{center}
 The primary seven-feature marginal-utility rule selects a threshold on training images under an 80\% combined-precision constraint. Its development precision is 71.60/69.41\% for the translation-trained detectors; 53/54 extra interior Dead nuclei are matched and no original match is lost. The new candidates match only 56.64/55.09\%. For all-layer detectors, this rule chooses no additions, leaving the original 72.90/73.43\% precision.
 
 \[\frac{M+t}{N+a}\ge q\quad\Longleftrightarrow\quad t-qa\ge qN-M.\]
-Here M/N is the original precision, a the added points, and t the net new matches. At q=0.75, the translation-trained seed-19 detector starts with a surplus of 637.75 matches. Its additions consume 1,012.75 of that budget, leaving a deficit of 375. Seed 1 leaves a deficit of 649.75. This is an algebraic description of the frozen outputs, not a new threshold selection.
+Here M/N is the original precision, a the added points, and t the net new matches. At q=0.75, the translation-trained seed-19 detector starts with a surplus of 637.75 matches. Its additions consume 1,012.75 of that budget, leaving a deficit of 375. Seed 1 leaves a deficit of 649.75. This calculation uses the frozen rule and its observed predictions.
 
-Therefore retention fixes deletion, but does not fix addition quality. For a detector already below 75\%, retaining everything and appending candidates with less than 75\% precision cannot cross that floor. Coordinate improvement or independent rejection evidence must address the remaining deficit.
+Retention reduces the loss of existing matches to zero. If original precision and addition precision are both below 75\%, their combined precision also remains below 75\%. Improving coordinates or adding a discriminating selection feature can address this deficit.
+
 
 
 \clearpage
+\section*{The match fraction of additions determines combined precision}
+\begin{center}\begin{tikzpicture}\begin{axis}[width=.92\linewidth,height=85mm,ybar,bar width=11pt,ymin=0,ymax=100,enlarge x limits=.2,xtick={0,1},xticklabels={{Seed 19},{Seed 1}},ylabel={Percentage},tick label style={font=\small},legend style={at={(.5,1.04)},anchor=south,legend columns=2,draw=none,font=\small},grid=major,major grid style={gray!20}]
+\addplot[fill=blue!65!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,86.572310) (1,86.384977)};
+\addplot[fill=orange!80!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,56.643103) (1,55.088776)};
+\addplot[fill=teal!70!black,draw=none,nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2}] coordinates {(0,71.599565) (1,69.414596)};
+\legend{{Original precision},{Addition match fraction},{Combined precision}}\end{axis}\end{tikzpicture}\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}\begin{tabular}{lllll}\toprule
+Seed & Added points & Gained matches & Gained Dead & Lost originals\\\midrule
+19 & 5517 & 3125 & 53 & 0\\
+1 & 6308 & 3475 & 54 & 0\\
+\bottomrule\end{tabular}\end{center}
+Both use seven-feature incremental scoring, an 80\% training-selection precision requirement and four-pixel exclusion. Addition match fraction is gained matches divided by added points. It is below original precision, so combined precision decreases even with every original prediction retained. Rules are fixed before development evaluation.
+
+
+\clearpage
+
 \section*{Fixed-object checks explain what retention changes}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/colon10_original.png}
@@ -209,24 +842,43 @@ Therefore retention fixes deletion, but does not fix addition quality. For a det
 \end{center}
 Colon object 10 is at (81,44). Its nearest original point is 47.71 pixels away. Replacement leaves it missed (15.87 pixels); preservation plus support finds it at 1.69 pixels; the seven-feature marginal rule still misses it. Object 7 at (141,65) is recovered by all three candidate methods, while object 51 at (145,86) remains missed. These outcomes show both retained valid detections and unrecovered candidate utility.
 
+\clearpage
+\section*{Lung object 78: retention protects the original match}
 \begin{center}
 \includegraphics[width=.48\linewidth]{figures/lung78_original.png}
 \hfill\includegraphics[width=.48\linewidth]{figures/lung78_replacement.png}
 \\Lung 1037 object78: original / replacement
 \end{center}
-For the all-layer detector, Lung object 78 at (222,125) has an original point on its annotated center; replacement moves its nearest retained point to 22.72 pixels. Both preserve-and-add rules retain its original match. The images show point-set changes, not a biological diagnosis.
+For the all-layer detector, Lung object 78 at (222,125) has an original point on its annotated center; replacement moves its nearest retained point to 22.72 pixels. Both preserve-and-add rules retain its original match. The images trace how replacement deletes an accurately located original point and how retention preserves it.
+
 
 
 \clearpage
+
 \section*{What to resolve before another training comparison}
 Formal P40 losses differ during the common head-only epochs: maximum absolute epoch-loss differences are 0.1731/0.2234. Image shuffling and geometric/photometric augmentation are indexed by seed, epoch and image; the new probe verified repeated augmented input and target bytes exactly. Both initialized and final-model probes repeated a fixed forward/gradient calculation exactly within each numerical mode, with no optimizer step and unchanged model tensors.
 
 The trained model gives different forward and gradient values after switching deterministic algorithms, showing that the numerical mode matters. A separate four-process trajectory probe reproduced head-state divergence at update 8 under default numerics, with equal initial states and augmented batches. Deterministic algorithms produced identical states for all ten updates. This directly establishes short-trajectory numerical variability; the responsible operator and full-epoch effect still require localization. The formal recipe outcomes remain preserved.
 
-Priority 1 is a bounded, separate-process trajectory diagnostic: record initial full state, exact augmented batch bytes, model state after each update, numerical flags and shared-GPU resource conditions, and identify the first divergence. The completed ten-update comparison now supplies this first checkpoint; any longer check must retain the same fixed protocol and budget. The completed P40 models are preserved and are not retrained by this report.
+\clearpage
+\section*{Next steps: fixed numerics, separate presence and location}
+Priority 1 is a bounded, separate-process trajectory diagnostic: record initial full state, exact augmented batch bytes, model state after each update, numerical flags and shared-GPU resource conditions, and identify the first divergence. The completed ten-update comparison now supplies this first checkpoint; any longer check must retain the same fixed protocol and budget. The completed P40 models and their original results remain preserved.
 
 Priority 2 is to separate presence and location on saved candidates. Freeze diagnostic grouping before reading development outcomes; quantify whether a candidate lies in an unmatched nucleus and whether its position crosses the three-pixel radius, then compare training-selected and development marginal accuracy. P34 offset fitting and P38/D39 quality selection remain informative negative controls. Any new trainable method needs a distinct frozen design, resource budget and training-only selection.
 
 Reproduction: the portable analyzer consumes preserved P40/D39 roots and writes two JSON analyses. All 520 P40 epoch records, eight D39 detector summaries, file hashes and object identities were checked. CPU recomputation and report-number checks accompany the release. Expanse job 56340795 completed 0:0 in 437 seconds; the two numerical probes used LM1 GPU4 with peak allocated memory about 1.30 GiB and no persistent model writes. The separate trajectory diagnostic used four processes with ten head-only updates each and completed in 111.86 seconds.
+
+
+\clearpage
+\section*{Metrics, comparison conditions and current conclusions}
+The original combined criterion requires both seeds to achieve interior Dead recall of at least 60\%, a gain of at least five percentage points over their own control, a positive lower paired-image resampling bound, precision of at least 75\%, and overall recall and precision decreases no greater than two percentage points. Neither progressive unfreezing nor any supplementary rule satisfies all conditions.
+
+Paired resampling repeatedly draws images within tissue categories while keeping both methods paired on each image, then recomputes the difference. The 95\% interval describes variability across these sampled images. The rare-class endpoint comprises 145 interior Dead nuclei in eleven images. Repeated development use motivates a separately fixed evaluation on new data for confirmation.
+
+Single precision uses 32-bit values, while mixed precision uses 16-bit values in some operations. Earlier saved all-layer mixed-precision results and subsequent single-precision replays retain separate provenance. Each paired comparison uses its own control in the same mode. The new shared-warmup discrepancy and deterministic short-trajectory check provide a concrete prerequisite for the next training comparison.
+
+Three traceable conclusions emerge: nuclear-region response and exact center matching need separate measurement; enlarging the candidate pool changes both detection and extras; retaining originals eliminates deletion losses, while addition match fraction determines combined precision. The next steps fix numerical settings and verify shared warmup, then prespecify separate presence, location and incremental-utility diagnostics.
+
+Sources, statistical JSON, fixed examples and object coordinates accompany the report. All four 130-epoch progressive-unfreezing runs and 48 examples passed preservation; supplement diagnosis completed eight detectors and 100 preserved files. Existing checks of 6,934 numeric leaves and 311 count identities are retained, with earlier-result tables, chart values and layout checked in this revision.
 
 \end{document}
