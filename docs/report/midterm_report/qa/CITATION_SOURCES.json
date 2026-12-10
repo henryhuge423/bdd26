@@ -1,0 +1,315 @@
+{
+  "date": "2026-12-10",
+  "bibliography_sha256": "5b352e1462c3809aeed876104a960da4cd2a038a58e67eeb13cc9f3e4e87e7f4",
+  "queries": [
+    {
+      "name": "crossref_1",
+      "url": "https://api.crossref.org/works/10.1016/j.media.2019.101563",
+      "status": 200,
+      "resolved_url": "https://api.crossref.org/works/10.1016/j.media.2019.101563",
+      "bytes": 17760
+    },
+    {
+      "name": "crossref_2",
+      "url": "https://api.crossref.org/works/10.1016/j.media.2024.103143",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "crossref_3",
+      "url": "https://api.crossref.org/works/10.1038/s41591-024-02857-3",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "crossref_4",
+      "url": "https://api.crossref.org/works/10.1109/CVPR.2019.00963",
+      "status": 200,
+      "resolved_url": "https://api.crossref.org/works/10.1109/CVPR.2019.00963",
+      "bytes": 8819
+    },
+    {
+      "name": "crossref_5",
+      "url": "https://api.crossref.org/works/10.1109/CVPR52688.2022.00135",
+      "status": 200,
+      "resolved_url": "https://api.crossref.org/works/10.1109/CVPR52688.2022.00135",
+      "bytes": 11140
+    },
+    {
+      "name": "crossref_6",
+      "url": "https://api.crossref.org/works/10.1038/s41591-024-02856-4",
+      "status": 200,
+      "resolved_url": "https://api.crossref.org/works/10.1038/s41591-024-02856-4",
+      "bytes": 34565
+    },
+    {
+      "name": "pannuke_arxiv",
+      "url": "https://export.arxiv.org/api/query?id_list=2003.10778",
+      "status": 200,
+      "resolved_url": "https://export.arxiv.org/api/query?id_list=2003.10778",
+      "bytes": 3405
+    },
+    {
+      "name": "pannuke_metrics_code",
+      "url": "https://raw.githubusercontent.com/TissueImageAnalytics/PanNuke-metrics/master/run.py",
+      "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    },
+    {
+      "name": "pannuke_metrics_repository",
+      "url": "https://api.github.com/repos/TissueImageAnalytics/PanNuke-metrics",
+      "status": 200,
+      "resolved_url": "https://api.github.com/repos/TissueImageAnalytics/PanNuke-metrics",
+      "bytes": 7155
+    },
+    {
+      "name": "project_snapshot",
+      "url": "https://api.github.com/repos/henryhuge423/bdd26/commits/b1a183544c6dcb241efd36b1fdecaa5337baa351",
+      "status": 200,
+      "resolved_url": "https://api.github.com/repos/henryhuge423/bdd26/commits/b1a183544c6dcb241efd36b1fdecaa5337baa351",
+      "bytes": 4865
+    },
+    {
+      "name": "cellvit_metadata",
+      "url": "https://api.crossref.org/works/10.1016/j.media.2024.103143",
+      "status": 200,
+      "bytes": 25913
+    },
+    {
+      "name": "uni_metadata",
+      "url": "https://api.crossref.org/works/10.1038/s41591-024-02857-3",
+      "status": 200,
+      "bytes": 62551
+    },
+    {
+      "name": "cvf_pq",
+      "url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Kirillov_Panoptic_Segmentation_CVPR_2019_paper.html",
+      "status": 200,
+      "bytes": 4705
+    },
+    {
+      "name": "cvf_mask2former",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Cheng_Masked-Attention_Mask_Transformer_for_Universal_Image_Segmentation_CVPR_2022_paper.html",
+      "status": 200,
+      "bytes": 6081
+    },
+    {
+      "name": "algorithm_arxiv",
+      "url": "https://export.arxiv.org/api/query?id_list=1904.07850,2005.12872,2112.01527",
+      "status": 200,
+      "bytes": 6850
+    },
+    {
+      "name": "official_metrics_contents",
+      "url": "https://api.github.com/repos/TissueImageAnalytics/PanNuke-metrics/contents",
+      "status": 200,
+      "bytes": 4386
+    },
+    {
+      "name": "pannuke_pdf",
+      "url": "https://arxiv.org/pdf/2003.10778",
+      "status": 200,
+      "bytes": 8781064
+    },
+    {
+      "name": "mask2former_pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Cheng_Masked-Attention_Mask_Transformer_for_Universal_Image_Segmentation_CVPR_2022_paper.pdf",
+      "status": 200,
+      "bytes": 995669
+    },
+    {
+      "name": "official_metrics_run",
+      "url": "https://api.github.com/repos/TissueImageAnalytics/PanNuke-metrics/contents/run.py?ref=master",
+      "status": 200,
+      "bytes": 9229
+    },
+    {
+      "name": "official_metrics_utils",
+      "url": "https://api.github.com/repos/TissueImageAnalytics/PanNuke-metrics/contents/utils.py?ref=master",
+      "status": 200,
+      "bytes": 9727
+    },
+    {
+      "name": "official_metrics_commit",
+      "url": "https://api.github.com/repos/TissueImageAnalytics/PanNuke-metrics/commits/master",
+      "status": 200,
+      "bytes": 5015
+    },
+    {
+      "name": "detr_metadata",
+      "url": "https://api.crossref.org/works/10.1007/978-3-030-58452-8_13",
+      "status": 200,
+      "bytes": 18568
+    },
+    {
+      "name": "centernet_pdf",
+      "url": "https://arxiv.org/pdf/1904.07850",
+      "status": 200,
+      "bytes": 9186306
+    },
+    {
+      "name": "detr_pdf",
+      "url": "https://arxiv.org/pdf/2005.12872",
+      "status": 200,
+      "bytes": 7634041
+    }
+  ],
+  "local_evidence": [
+    {
+      "local_review_file": "algorithm_arxiv.txt",
+      "bytes": 6850,
+      "sha256": "2dce85a19177e3eeb5623073d66a85f8a75302893a44ead1516250f1636f7246"
+    },
+    {
+      "local_review_file": "cellvit_metadata.txt",
+      "bytes": 25913,
+      "sha256": "e30c2d29956c7b9140f8d72a4aa520c16f99c0985cddbb7a7170f1d369948ec6"
+    },
+    {
+      "local_review_file": "centernet_paper_text.txt",
+      "bytes": 51284,
+      "sha256": "2a91026540282b7f5a1999e558d469756662a89157039a99ba813b7580ad58f4"
+    },
+    {
+      "local_review_file": "centernet_pdf.pdf",
+      "bytes": 9186306,
+      "sha256": "69e4ae852862159402758c2130dde572c2d4e9927a1df22aa977e8eac14a876e"
+    },
+    {
+      "local_review_file": "complete_fetch_results.json",
+      "bytes": 996,
+      "sha256": "5c9e95bd8272a0123df1186a9de1a2f1bbb0e2ad21b5df7e83b00311b7564fb8"
+    },
+    {
+      "local_review_file": "crossref_1.txt",
+      "bytes": 17760,
+      "sha256": "4e9b96276a31e19c7f0171a2adb213f44a57c074da05cf896d10a461794b00c0"
+    },
+    {
+      "local_review_file": "crossref_4.txt",
+      "bytes": 8819,
+      "sha256": "551d584b8fb4d7513808f9c35b144caa01d115dcad679f2beea47f9a6d3e75fa"
+    },
+    {
+      "local_review_file": "crossref_5.txt",
+      "bytes": 11140,
+      "sha256": "8da30227a86f8b003b0a2f464cbad84895b4c04dcaef77405b05bbe2a2c8afbf"
+    },
+    {
+      "local_review_file": "crossref_6.txt",
+      "bytes": 34565,
+      "sha256": "ec91a693818d1fff5c541fbf6f4df9b997bb4e07d4be99b12794499c9f95a6b5"
+    },
+    {
+      "local_review_file": "cvf_mask2former.txt",
+      "bytes": 6081,
+      "sha256": "d16bb9705b79f8abe29f6c70ade7cff3758068eadf1c44c762faaaccef18f45a"
+    },
+    {
+      "local_review_file": "cvf_pq.txt",
+      "bytes": 4705,
+      "sha256": "94e93a63334da5063c852b9b03ba95464a1f24749af7c01ef23bf30c5c109094"
+    },
+    {
+      "local_review_file": "detr_metadata.json",
+      "bytes": 18568,
+      "sha256": "a3f4fcc6d0dce8f99b9c13c4ddd94e8be145cb017f69e69a2e687dd80230141d"
+    },
+    {
+      "local_review_file": "detr_paper_text.txt",
+      "bytes": 68026,
+      "sha256": "84928c5dc659000e92a95f9d77543800974f7ef0ccded9320c929585b183be6a"
+    },
+    {
+      "local_review_file": "detr_pdf.pdf",
+      "bytes": 7634041,
+      "sha256": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "local_review_file": "fetch_results.json",
+      "bytes": 2364,
+      "sha256": "1ae36bec595038741102d28103cb595b38c7f29ad0340a4fa4f3258e2b9d42d0"
+    },
+    {
+      "local_review_file": "journal_abstracts.json",
+      "bytes": 44470,
+      "sha256": "509ffbb685078adb46213c6b574e697a83c7b2a7357c6f090c81652e7dd5818c"
+    },
+    {
+      "local_review_file": "mask2former_paper_text.txt",
+      "bytes": 54145,
+      "sha256": "a008cd1288095a0cca774a511c7225e7997634119aaf1bb4ded77a42318b49c8"
+    },
+    {
+      "local_review_file": "mask2former_pdf.pdf",
+      "bytes": 995669,
+      "sha256": "4374a5b09a2f75bb37ff1016d92ff37cf4d386e5b75d0451be9e16f7e53d8276"
+    },
+    {
+      "local_review_file": "official_metrics_commit.json",
+      "bytes": 5015,
+      "sha256": "d8fde4a59733e8c7a864b0fda37744cc5c91743368070d9b91e1114464f505ce"
+    },
+    {
+      "local_review_file": "official_metrics_contents.txt",
+      "bytes": 4386,
+      "sha256": "67664976de0dfb043c089630835fa1c685643de98d373b1e2e5542dbc7aa4bf0"
+    },
+    {
+      "local_review_file": "official_metrics_run.json",
+      "bytes": 9229,
+      "sha256": "7e9a0db244c05229e662c827b630a7e571076df34e167b0f9cf59b7d05b90dcf"
+    },
+    {
+      "local_review_file": "official_metrics_run.py",
+      "bytes": 6055,
+      "sha256": "506c50f6295a6d96f58ab574d9e23b682e4d896a0f12d36b1ee1576e93f5313e"
+    },
+    {
+      "local_review_file": "official_metrics_utils.json",
+      "bytes": 9727,
+      "sha256": "55e5f7c8dd073eac3c224f8ae1a90e017e25512f20b1682181a99fc78eee4ddf"
+    },
+    {
+      "local_review_file": "official_metrics_utils.py",
+      "bytes": 6406,
+      "sha256": "53890787f039e98e1d2b64a5421de8b89aee42a9f6608a388dc2aa7dbc6044a4"
+    },
+    {
+      "local_review_file": "pannuke_arxiv.txt",
+      "bytes": 3405,
+      "sha256": "72f139c3f372fc8d91c586a3da101574f346336b4a8da156d125bedd9380a4fe"
+    },
+    {
+      "local_review_file": "pannuke_metrics_repository.txt",
+      "bytes": 7155,
+      "sha256": "5dc05fdba58840cd04afb66c623aca5c7f5bd7cca5777c37521635403d832d59"
+    },
+    {
+      "local_review_file": "pannuke_paper_text.txt",
+      "bytes": 48215,
+      "sha256": "8dc3b443b4e2ea8a4e42c51263c3d158b4fa4427ad3b65684e02db61c59532ed"
+    },
+    {
+      "local_review_file": "pannuke_pdf.pdf",
+      "bytes": 8781064,
+      "sha256": "befcc0d354b69def833d1a540650d43b5191d06d50e312c7bad74fdc8df5f67f"
+    },
+    {
+      "local_review_file": "primary_fetch_results.json",
+      "bytes": 1480,
+      "sha256": "adeb8b10eaa1af689e4afeb57d8bf635bfe63341f65c108599a154d460abbbb3"
+    },
+    {
+      "local_review_file": "project_snapshot.txt",
+      "bytes": 4865,
+      "sha256": "30208a0846ba80a5c59c4da0f4dbf8a94278023c905b9203eeaa3b010b807f63"
+    },
+    {
+      "local_review_file": "uni_metadata.txt",
+      "bytes": 62551,
+      "sha256": "235e2debe6669959f5d73fd945ce8b9802253367d7d3a4124bea9164e9a21fb6"
+    }
+  ],
+  "journal_abstracts_provider": "Europe PMC, DOI query, resultType=core",
+  "official_metrics_commit": "c00014d766ca1be142b81bea19d9ef4315cde65a",
+  "scientific_snapshot": "b1a183544c6dcb241efd36b1fdecaa5337baa351",
+  "scope": "Source existence, bibliographic metadata and manuscript attribution. Raw fetched PDFs/metadata remain local review evidence; portable package contains this audit."
+}

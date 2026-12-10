@@ -6,7 +6,7 @@ base=Path(__file__).resolve().parent
 logdir=base/'qa'/'rebuild_logs';logdir.mkdir(parents=True,exist_ok=True)
 plans={
  'midterm_en':[['pdflatex','-interaction=nonstopmode','-halt-on-error','midterm_en.tex'],['bibtex','midterm_en'],['pdflatex','-interaction=nonstopmode','-halt-on-error','midterm_en.tex'],['pdflatex','-interaction=nonstopmode','-halt-on-error','midterm_en.tex']],
- 'midterm_zh':[['xelatex','-interaction=nonstopmode','-halt-on-error','midterm_zh.tex']]*2,
+ 'midterm_zh':[['xelatex','-interaction=nonstopmode','-halt-on-error','midterm_zh.tex'],['bibtex','midterm_zh'],['xelatex','-interaction=nonstopmode','-halt-on-error','midterm_zh.tex'],['xelatex','-interaction=nonstopmode','-halt-on-error','midterm_zh.tex']],
  'reader_zh':[['xelatex','-interaction=nonstopmode','-halt-on-error','reader_zh.tex']]*2,
 }
 stems=sys.argv[1:] or list(plans)

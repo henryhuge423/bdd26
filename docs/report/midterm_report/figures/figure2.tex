@@ -24,7 +24,7 @@
 \node[prop,text width=4.7cm,minimum height=.95cm] (lq) at (11.1,-5.85) {\textbf{Learned-query control}\\$K\times256$ vectors; same count};
 \draw[arr] (points.south)--([xshift=-.8cm]pq.north);
 \draw[arr] (sg.south)--(10.4,-5.0)--(5.2,-5.0)--([xshift=.8cm]pq.north);
-\node[prop,text width=13.2cm,minimum height=1.05cm] (dec) at (7.6,-7.35) {\textbf{Common mask decoder and class head}\\
+\node[box,text width=13.2cm,minimum height=1.05cm] (dec) at (7.6,-7.35) {\textbf{Common mask decoder and class head}\\
  Spatial memory + queries $\rightarrow K$ masks and class scores\\
  Retain eligible queries; assign overlapping pixels};
 \draw[arr] (pq.south)--(pq.south |- dec.north);

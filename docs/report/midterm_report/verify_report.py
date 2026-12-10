@@ -54,7 +54,7 @@ check('point success net objects',math.ceil(.05*145)==8)
 check('mask success net objects',math.ceil(.03*741)==23)
 for f in ['midterm_en.tex','midterm_zh.tex','reader_zh.tex']:
     text=(delivery/f).read_text()
-    check(f+' four members',all(n in text for n in ['Zhiyu Song','Yuchen Ai','Xinhao Jin','Zheng Jian']))
+    check(f+' four members',all(n in text for n in ['Zhiyu Song','Yuchen Ai','Xinhao Jin','Jax Jian']))
     check(f+' noTA names','Teaching Assistant' not in text)
 fig=json.loads((delivery/'figures/figure_numbers.json').read_text())
 for r in fig['D39']:

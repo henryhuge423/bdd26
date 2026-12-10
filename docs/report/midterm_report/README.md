@@ -1,34 +1,30 @@
-# 中期报告图文修订版
+# 中期报告：作者名、引用与一般教授审阅修订
 
-课程提交文件是 [midterm_en.pdf](midterm_en.pdf)，使用 ACM journal manuscript 模板，包含标题页、四位成员姓名和参考文献，总页数不超过 10 页。组内配套为 [中文对应报告](midterm_zh.pdf) 和 [中文导读](reader_zh.pdf)。Canvas 提交英文 PDF。
+课程提交 [midterm_en.pdf](midterm_en.pdf)：ACM journal manuscript 格式，10页，含封面和十一条参考文献。四位成员为 Zhiyu Song、Yuchen Ai、Xinhao Jin、Jax Jian，无TA姓名。组内配套为 [中文对应报告](midterm_zh.pdf)（10页）与 [中文导读](reader_zh.pdf)（3页）。Canvas提交英文PDF。
 
-本轮重新排版四幅 TikZ/PGFPlots 图，统一字体、面板宽度和标签间距，重新安排空间特征箭头与查询对照。真实病理图像裁切保持原像素。专门语言代理逐句修订英文、中文和图注，保留科学数字、实验条件与完成状态。
+本版统一 Jax Jian，逐条核查原有九条文献，补充 CenterNet 热图损失和 DETR 一对一分配来源，固定官方评价代码引用到具体提交。独立子代理以无项目背景、非深度学习专家的一般CS–BME教授视角提出20个读者问题，再复核修订稿。报告补齐生物医学测量目的、初期提案的转向、查询及中心到掩膜的连接逻辑、现有完整系统、指标含义和当前结果对目标的差距。专门语言代理复核三稿；主代理检查全部23页，并重查最终分页。
 
-## 构建
+图2已实现解码器改为实线，计划中的中心接口及同查询数对照仍为虚线。四幅原生TikZ/PGFPlots图保持清晰布局；18张科学来源PNG字节不变。科学截点仍为 `b1a183544c6dcb241efd36b1fdecaa5337baa351`。新增说明和区间均来自已保存结果，未新增模型实验、训练或科研评估。
 
-在本目录运行：
+## 构建与验证
 
 ```text
 python build_reports.py
 python verify_report.py
+python verify_editorial.py
 ```
 
-构建使用已安装的 pdfLaTeX/BibTeX 编译英文，XeLaTeX 编译中文。PyMuPDF 可选，用于输出页面预览。验证脚本仅依赖 Python 标准库，核对 59 项选取数值、来源和定义。
+英文用pdfLaTeX/BibTeX，中文对应版用XeLaTeX/BibTeX，导读用XeLaTeX。官方 `acmart.cls` 和ACM参考样式随源码提供。Overleaf将主文件设为 `midterm_en.tex`，选择pdfLaTeX。数值/来源验证59项；编辑与引用连接验证在有上版PNG副本时52项，独立源码包中34项。最终三份日志无overfull、缺字或未定义引用。
 
-Overleaf 上传完整源码目录，将主文件设为 `midterm_en.tex`，选择 pdfLaTeX。中文文件使用 XeLaTeX。官方 `acmart.cls` 2.22 和参考文献样式均随源码提供。
+## 本版审核
 
-## 来源与审核
+- [逐条引用审核](qa/CITATION_AUDIT.md)
+- [教授初审问题](qa/GENERAL_PROFESSOR_INITIAL_REVIEW.md)
+- [教授终审及最终身份](qa/GENERAL_PROFESSOR_FINAL_REVIEW.md)
+- [专门语言复审](qa/LANGUAGE_CITATION_REVIEW.md)
+- `qa/MAIN_VISUAL_CITATION_REVIEW.json`：主代理逐页视觉检查与最终PDF摘要
+- `qa/NUMERICAL_CHECKS.json`、`qa/EDITORIAL_CHECKS.json`：实际验证结果
 
-科学截点为 `b1a183544c6dcb241efd36b1fdecaa5337baa351`。`source_records/` 保留科学核对记录；`number_sources.json` 绑定原始文件摘要。历史三划分基线、掩膜开发和中心开发分别报告。完整中心到掩膜系统及同查询数对照仍待实现和评价。
+`midterm_sources_and_reports.zip` 包含三份PDF、完整LaTeX/原生绘图源码、科学来源和本版审核；`REPORT_MANIFEST.json`绑定文件摘要。早版审核留在原交付目录，归档仅纳入本版审核。下载的论文全文与外部原始元数据只作本地引用审核证据；包内记录其网址及摘要。
 
-本轮审核记录：
-
-- [专门语言审稿](qa/LANGUAGE_REVISION.md)
-- [独立图表复审](qa/FIGURE_REVISION_REVIEW.md)
-- [五项作业要求独立终审](qa/FINAL_REVISION_REVIEW.md)
-- 主智能体实际 PDF 逐页视觉检查：`qa/MAIN_VISUAL_REVISION.json`
-- 数值核对：`qa/NUMERICAL_CHECKS.json`
-
-审核记录绑定本轮最终 PDF。上一版的结论保留在原交付目录，不作为本轮验收依据。
-
-`midterm_sources_and_reports.zip` 包含 PDF、LaTeX、图像、科学来源和本轮审核记录。`REPORT_MANIFEST.json` 记录包内文件摘要；归档排除运维日志、私密指令和凭据。远端正式报告目录为 `docs/report/midterm_report/`；本地修订交付目录为 `outputs/midterm_report_20261210_revision/`。
+正式LM1目录仍为 `docs/report/midterm_report/`。本地交付为 `outputs/midterm_report_20261210_citation_review/`；此前两个报告版本保留。

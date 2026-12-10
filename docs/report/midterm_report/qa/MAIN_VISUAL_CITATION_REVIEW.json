@@ -1,0 +1,173 @@
+{
+  "reviewer": "root",
+  "scope": "All 23 actual PDF pages viewed in contact sheets; final English pages 9/10 and Chinese pages 9/10 separately inspected at full-page resolution after final paragraph and bibliography layout changes. Original source text independently read and citations checked.",
+  "documents": [
+    {
+      "document": "midterm_en",
+      "pages": 10,
+      "sha256": "9ccbb737c8155cb9c9373c69020b144da37392ca94952595f1b82302f4550d2d",
+      "tex_sha256": "f1cbf7f38e7931f915f5a174f877815fee8aa3cb5563665a896ad71fefb8e96e"
+    },
+    {
+      "document": "midterm_zh",
+      "pages": 10,
+      "sha256": "2bef233a737eaf6f418397fef708725cba26c77887a5b730c06fc2342c836d9b",
+      "tex_sha256": "04ede7435f7e152355e79eecc5985bb8c3b766e51612040ac89e2bcec73215bc"
+    },
+    {
+      "document": "reader_zh",
+      "pages": 3,
+      "sha256": "8fdbe23344d8b1f15f06ea94afba053cab59daf378196b811f622fc5cf9df0b5",
+      "tex_sha256": "9e60c924e82b0cafa53e84d9751e8e486ff9a7a27d72a823dc9652243c1ac35c"
+    }
+  ],
+  "pages": [
+    {
+      "document": "midterm_en",
+      "page": 1,
+      "raster_sha256": "176816263af335269b6b7a20810c8c903c0c202518a79fe48b2b4aa3d034544b",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 2,
+      "raster_sha256": "4f3aebb213f6c488ad6e89df50bf15e51a6fcaef93c0f7030e79d9e449002928",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 3,
+      "raster_sha256": "28a0db6c60b07fe01177cbee44d11cfc52492b4a746853c7a8165e0168308475",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 4,
+      "raster_sha256": "28024bcf011c218f240086fb66eb7601b61fe256e7bf22e6e451726badd2a45b",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 5,
+      "raster_sha256": "f598cbbddc230d7464258a50d77455365f2fc4d005cb57c77f09830fa2738f8d",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 6,
+      "raster_sha256": "167095f7dab25363ee751f1431fd34dca5f0b78e5503ed51d917dc952bcc904d",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 7,
+      "raster_sha256": "10de8c8ba5f6760a5cb3f04d6a705df71739090f4ee034b68ff70f642d267bd1",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 8,
+      "raster_sha256": "c22e56a06ae8561d89c1721444de793c4d037686a25b597f2b5c2ced348c4572",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 9,
+      "raster_sha256": "a88462449bc8525337a987dba353e7f53c7e5b6c23c30b774baa693e0a62e828",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_en",
+      "page": 10,
+      "raster_sha256": "9e736b8777bcaa8e0157b4685325fb49c4cd69bfae63a57c5387f51d70037e96",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 1,
+      "raster_sha256": "2da3e1921deff3e97aac85de7f18d9d7f51e785515d29ac83d645f4e5f8dec35",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 2,
+      "raster_sha256": "89ad61a384a3280b47e968da682c575628e3eac08f8f928f848b69ec1f53c3c2",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 3,
+      "raster_sha256": "9e678038470f74c1d5243e737ea84a49f3f2d4c1b804979fe62b50fa3814e336",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 4,
+      "raster_sha256": "15ac9fcd16e4fa66928c488005b3c2444f0def2cc5e50b5861f8a2df5694624a",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 5,
+      "raster_sha256": "ff59ea82a88866f0fdf11c3701f3d9c14a8c86f6db92d712d3448acb69843f99",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 6,
+      "raster_sha256": "722e54cadd4b61f9e44a27713e7285aca06ad185dc621e83d3d36d0977b14d03",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 7,
+      "raster_sha256": "1f9bdcefcf2648cd4b185b38d9b1b2c7209bb01d75cd39e629e8cfd347fe999f",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 8,
+      "raster_sha256": "4381060f41aa47e50e928fc9ca17031afb9972a973cdbfb93e6764a429e74991",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 9,
+      "raster_sha256": "03bd2e563b5a0db418a0aad82631570d00bb7569da2cd76530d4c79579a868fd",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "midterm_zh",
+      "page": 10,
+      "raster_sha256": "754bb46513587e59b7b0254e61f9990291a810ba288952cb53e50ee9c47509f2",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "reader_zh",
+      "page": 1,
+      "raster_sha256": "eafba0bc7a39e1f834fe12752718f608ee94b63023cf086ac7e0e9873d2b8b76",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "reader_zh",
+      "page": 2,
+      "raster_sha256": "3d390c12930be4ab3f5c52b753ad5fd620ebd4d1b138221e4fa2a0e64a8ff48c",
+      "root_visual_review": "PASS"
+    },
+    {
+      "document": "reader_zh",
+      "page": 3,
+      "raster_sha256": "d8f4f97b8db83fd6e7af775a93d01b54cc262ec4a3dad2ae728693443855ca15",
+      "root_visual_review": "PASS"
+    }
+  ],
+  "findings": [
+    "Jax Jian appears on all title pages and English author information.",
+    "Figure 2 common decoder solid, planned interfaces dashed; separate arrows clear.",
+    "Scientific image labels, scales, arrows and plots legible without new overlaps.",
+    "Current-versus-target table legible; Aim 1 paragraph kept together.",
+    "All eleven bibliography entries rendered; Chinese bibliography begins on page 10.",
+    "No overfull boxes, missing characters or undefined references in final logs."
+  ],
+  "result": "PASS"
+}

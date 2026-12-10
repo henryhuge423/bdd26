@@ -1,0 +1,243 @@
+{
+  "passed": 52,
+  "failed": 0,
+  "citations": {
+    "midterm_en": [
+      "cellvit",
+      "centernet",
+      "conch",
+      "detr",
+      "hovernet",
+      "mask2former",
+      "pannuke",
+      "pannukemetrics",
+      "pq",
+      "project",
+      "uni"
+    ],
+    "midterm_zh": [
+      "cellvit",
+      "centernet",
+      "conch",
+      "detr",
+      "hovernet",
+      "mask2former",
+      "pannuke",
+      "pannukemetrics",
+      "pq",
+      "project",
+      "uni"
+    ]
+  },
+  "checks": [
+    {
+      "check": "eleven unique bibliography keys",
+      "passed": true
+    },
+    {
+      "check": "midterm_en all entries cited and resolved",
+      "passed": true
+    },
+    {
+      "check": "midterm_en Jax Jian author",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh all entries cited and resolved",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh Jax Jian author",
+      "passed": true
+    },
+    {
+      "check": "guide author updated",
+      "passed": true
+    },
+    {
+      "check": "seed 19 original precision",
+      "passed": true
+    },
+    {
+      "check": "seed 19 final Dead point recall",
+      "passed": true
+    },
+    {
+      "check": "seed 19 precision loss",
+      "passed": true
+    },
+    {
+      "check": "seed 19 loss exceeds two points",
+      "passed": true
+    },
+    {
+      "check": "seed 1 original precision",
+      "passed": true
+    },
+    {
+      "check": "seed 1 final Dead point recall",
+      "passed": true
+    },
+    {
+      "check": "seed 1 precision loss",
+      "passed": true
+    },
+    {
+      "check": "seed 1 loss exceeds two points",
+      "passed": true
+    },
+    {
+      "check": "existing split-wise interval source .000962",
+      "passed": true
+    },
+    {
+      "check": "existing split-wise interval source .007959",
+      "passed": true
+    },
+    {
+      "check": "existing split-wise interval source .000534",
+      "passed": true
+    },
+    {
+      "check": "existing split-wise interval source .003594",
+      "passed": true
+    },
+    {
+      "check": "existing split-wise interval source .005719",
+      "passed": true
+    },
+    {
+      "check": "existing split-wise interval source .026246",
+      "passed": true
+    },
+    {
+      "check": "midterm_en new precision/recall value 66.90",
+      "passed": true
+    },
+    {
+      "check": "midterm_en new precision/recall value 67.59",
+      "passed": true
+    },
+    {
+      "check": "midterm_en new precision/recall value 14.97",
+      "passed": true
+    },
+    {
+      "check": "midterm_en new precision/recall value 16.97",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh new precision/recall value 66.90",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh new precision/recall value 67.59",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh new precision/recall value 14.97",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh new precision/recall value 16.97",
+      "passed": true
+    },
+    {
+      "check": "reader_zh new precision/recall value 66.90",
+      "passed": true
+    },
+    {
+      "check": "reader_zh new precision/recall value 67.59",
+      "passed": true
+    },
+    {
+      "check": "reader_zh new precision/recall value 14.97",
+      "passed": true
+    },
+    {
+      "check": "reader_zh new precision/recall value 16.97",
+      "passed": true
+    },
+    {
+      "check": "decoder figure implemented solid",
+      "passed": true
+    },
+    {
+      "check": "official metrics immutable snapshot",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/image2076_input.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/image2076_foreground.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/image2076_horizontal.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/image2076_vertical.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/image2076_type.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/image2076_instances.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/pair_reference.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/pair_detector.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/pair_baseline.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/dead_reference.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/dead_detector.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/dead_baseline.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/lung78_original.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/lung78_replacement.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/colon10_original.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/colon10_replacement.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/colon10_support.png",
+      "passed": true
+    },
+    {
+      "check": "unchanged source PNG figures/colon10_marginal.png",
+      "passed": true
+    }
+  ],
+  "scope": "Bibliography linkage, author names and existing-source comparisons; no model inference or scientific evaluation."
+}

@@ -1,6 +1,6 @@
 # Revised scientific figures: actual 152 mm manuscript width
 
-This layout revision supersedes all earlier visual PASS records. The earlier figures had real image-label collisions and cramped arrows; their sources are preserved under `qa_revision/rejected_sources/`. Approval of those old figures is not used for this revision.
+This package preserves the corrected 152 mm layout. In the current citation/professor revision, the implemented common decoder in Figure 2 has a solid outline; the point interface and matched-query comparison remain dashed. Previous figure sources and reviews are preserved in the earlier delivery directory.
 
 Use `\input{figures/figure1.tex}` through `figure4.tex` from the report directory. `fig1.tex` through `fig4.tex` are identical editable aliases. All four drawings are native TikZ/PGFPlots and use local `\linespread{1}`, explicit Helvetica (pdfLaTeX) or TeX Gyre Heros (XeLaTeX), 9 pt with 10.5 pt leading, and an actual 152 mm canvas. The local font reset prevents Chinese body line spacing or font sizes from changing the diagram geometry. Source PNGs are preserved byte-for-byte.
 
@@ -17,8 +17,6 @@ Marker semantics: circles indicate reference centers; green crosses mark matched
 
 Statistical facts retain their original evidence and denominators in `figure_numbers.json` and `provenance.json`. Original/addition/combined precisions are86.5723/56.6431/71.5996% and86.3850/55.0888/69.4146%; the marginal rule gains53/54 interior Dead matches and loses0/0 original matches. The80% constraint is training selection;75% is the development target. Query-stage sets need not be nested, so Figure3 uses counts rather than a nested funnel. Mask-stage counts are GT-assisted training diagnostics; center counts are development measurements.
 
-## Revision verification
+## Current verification
 
-`qa_revision/BUILD_QA.json` records successful standalone compilation, real PDF dimensions and font sizes, matching aliases and unchanged original PNG hashes. `qa_revision/IMAGE_TEXT_GEOMETRY.json` compares extracted text span boxes with actual image bounding boxes: Figure1's12 images and Figure4's4 images have zero overlap with new text. This specifically checks the image-label defects missed by the old review.
-
-The final integrated review is recorded in `../qa/FIGURE_REVISION_REVIEW.md`, with PDF hashes. The root visual review is `../qa/MAIN_VISUAL_REVISION.json`. The final label in Figure4 explicitly states new Dead matches. Source and model provenance are unchanged.
+The integrated final PDFs were visually inspected by root across all 23 pages. Current file identities and findings are in `../qa/MAIN_VISUAL_CITATION_REVIEW.json`. The professor independently reviewed the English manuscript, and the language reviewer checked all three sources. Earlier standalone geometry and rejected-layout records remain in the preserved previous delivery. All four aliases match their canonical figure sources, and all 18 source PNGs remain byte-identical.

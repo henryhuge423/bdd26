@@ -2,16 +2,19 @@
   {
     "document": "midterm_en",
     "pages": 10,
-    "sha256": "33c8a28207664f01cab121d3c5d3e2d04a87c3481977078abd85538d14e3f2ef"
+    "sha256": "9ccbb737c8155cb9c9373c69020b144da37392ca94952595f1b82302f4550d2d",
+    "tex_sha256": "f1cbf7f38e7931f915f5a174f877815fee8aa3cb5563665a896ad71fefb8e96e"
   },
   {
     "document": "midterm_zh",
-    "pages": 8,
-    "sha256": "d1a442aad5c28b9a623cefac691adcefcda0e8b1abb48d85016c970c53027cd2"
+    "pages": 10,
+    "sha256": "2bef233a737eaf6f418397fef708725cba26c77887a5b730c06fc2342c836d9b",
+    "tex_sha256": "04ede7435f7e152355e79eecc5985bb8c3b766e51612040ac89e2bcec73215bc"
   },
   {
     "document": "reader_zh",
     "pages": 3,
-    "sha256": "609180b2255208c149849a274b180891db5ddcae4a2e4dbf1743eaa8635f6f4e"
+    "sha256": "8fdbe23344d8b1f15f06ea94afba053cab59daf378196b811f622fc5cf9df0b5",
+    "tex_sha256": "9e60c924e82b0cafa53e84d9751e8e486ff9a7a27d72a823dc9652243c1ac35c"
   }
 ]
