@@ -24,8 +24,8 @@
     "sha256": "da75dd840c9b3b38be6514d775fd7f860bef53cc885f4256ab6c61d4f35be9f2"
   },
   "previous_number_checks.json": {
-    "bytes": 48963,
-    "sha256": "437ae341de410cf2d0f4f453080ee22b436f6d45749c7db63b9707eab4713038"
+    "bytes": 48054,
+    "sha256": "db9301a8f2ed4257f44454a91a724087a7b4926043b1feb900c35813ba91622e"
   },
   "QA.json": {
     "bytes": 62518,
@@ -68,8 +68,8 @@
     "sha256": "26f1545802c7efbe58d6a577f9b710e3cc0d10f86336b784602380fdf94489f2"
   },
   "verification.json": {
-    "bytes": 109,
-    "sha256": "e4e5f728108e5bda065a1e4746df5993a18386480f4f476a067d6a8a290eefd5"
+    "bytes": 104,
+    "sha256": "faad3d68f45a3c574562f4f85cb72f1422a4b8a0b5d5d110da91951010a9fccf"
   },
   "verify_numbers.py": {
     "bytes": 2894,
