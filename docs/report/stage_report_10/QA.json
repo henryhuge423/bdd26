@@ -1,704 +1,787 @@
 {
   "research_update_en": {
-    "page_count": 53,
+    "page_count": 52,
     "pages": [
       {
         "page": 1,
-        "text_length": 1358,
-        "top": "Stage report 10: nucleus detection, accurate centers and useful additions Progress verification and report revision",
-        "bottom": "d separate diagnosis of nuclear presence, center location and incremental matches. 1 "
+        "text_length": 1238,
+        "top": "Stage report 10: nucleus detection, accurate centers\nand useful additions\nProgress verification and report revision: Dec",
+        "bottom": "ompleted the all-layer seed-1 offset-readout evaluation and ex-\namined training trajectories during the shared warmup.\n1",
+        "outside_page": 0
       },
       {
         "page": 2,
-        "text_length": 1378,
-        "top": "Reading route and experiment names P and D followed by a number identify archived experiments. Each chapter also na",
-        "bottom": "he new rule; a lost match is an originally matched nucleus missed by the new rule. 2 "
+        "text_length": 1377,
+        "top": "Reading route and experiment names\nP and D followed by a number identify archived experiments. Each chapter also\nnames t",
+        "bottom": "s missed originally and matched\nby the new rule; a lost match is an originally matched nucleus missed by the\nnew rule.\n2",
+        "outside_page": 0
       },
       {
         "page": 3,
-        "text_length": 951,
-        "top": "How an image becomes a predicted point The encoder is UNI, a pretrained model that turns tissue images into feature",
-        "bottom": "g window. Decoding is the process of extracting and selecting points from the map. 3 "
+        "text_length": 950,
+        "top": "How an image becomes a predicted point\nThe encoder is UNI, a pretrained model that turns tissue images into feature\nvect",
+        "bottom": "t location within a small surrounding window.\nDecoding is the process of extracting and selecting points from the map.\n3",
+        "outside_page": 0
       },
       {
         "page": 4,
-        "text_length": 900,
-        "top": "Essential terms: what the numbers and modules mean Term Meaning in this report Parameter and up- date Parameters ar",
-        "bottom": "recision×recall / (precision+recall); both quan- tities must be high for a high F1 4 "
+        "text_length": 899,
+        "top": "Essential terms:\nwhat the numbers and modules\nmean\nTerm\nMeaning in this report\nParameter and up-\ndate\nParameters are num",
+        "bottom": "e individual peaks or matches\nF1\n2×precision×recall / (precision+recall); both quan-\ntities must be high for a high F1\n4",
+        "outside_page": 0
       },
       {
         "page": 5,
-        "text_length": 1530,
-        "top": "Data, annotated centers and comparison rules We retain the fixed internal division of PanNuke fold 1: 2,134 trainin",
-        "bottom": "segmentation follows the last-checkpoint, oﬀicial-evaluator, three-split protocol. 5 "
+        "text_length": 1529,
+        "top": "Data, annotated centers and comparison rules\nWe retain the fixed internal division of PanNuke fold 1: 2,134 training ima",
+        "bottom": "s center detection;\nformal instance segmentation follows the last-checkpoint, oﬀicial-evaluator,\nthree-split protocol.\n5",
+        "outside_page": 0
       },
       {
         "page": 6,
-        "text_length": 1244,
-        "top": "P15: moving training images changes alignment ex- posure What we did Starting from its own control, P15 randomly mo",
-        "bottom": "c comparison, evaluated against its own control under the same decoding procedure. 6 "
+        "text_length": 1243,
+        "top": "P15: moving training images changes alignment ex-\nposure\nWhat we did\nStarting from its own control, P15 randomly moves t",
+        "bottom": "lower scores comes from this specific comparison,\nevaluated against its own control under the same decoding procedure.\n6",
+        "outside_page": 0
       },
       {
         "page": 7,
-        "text_length": 1155,
-        "top": "P22: adapting every encoder layer for nucleus detec- tion What we did The control trains the final 12 encoder layer",
-        "bottom": "respectively. Later paired results use each model’s control at the same precision. 7 "
+        "text_length": 1154,
+        "top": "P22: adapting every encoder layer for nucleus detec-\ntion\nWhat we did\nThe control trains the final 12 encoder layers; th",
+        "bottom": "has 82 and 84 interior Dead matches respectively.\nLater paired results use each model’s control at the same precision.\n7",
+        "outside_page": 0
       },
       {
         "page": 8,
-        "text_length": 1457,
-        "top": "D32: recording each step that produces a prediction What we did We reuse 12 last checkpoints: controls and experime",
-        "bottom": "as followed by a rendering-only correction that completed the planned calculation. 8 "
+        "text_length": 1456,
+        "top": "D32: recording each step that produces a prediction\nWhat we did\nWe reuse 12 last checkpoints: controls and experimental ",
+        "bottom": "ved. An initial plotting fail-\nure was followed by a rendering-only correction that completed the planned\ncalculation.\n8",
+        "outside_page": 0
       },
       {
         "page": 9,
-        "text_length": 1061,
-        "top": "A D32 example: responding inside a nucleus without matching its center In breast image 178, the P22 control with se",
-        "bottom": "er coordinate: instance 4 is its mask ID, while object 3 is the later table index. 9 "
+        "text_length": 1060,
+        "top": "A D32 example: responding inside a nucleus without\nmatching its center\nIn breast image 178, the P22 control with seed 19",
+        "bottom": " We link it\nby image number and center coordinate: instance 4 is its mask ID, while object\n3 is the later table index.\n9",
+        "outside_page": 0
       },
       {
         "page": 10,
-        "text_length": 536,
-        "top": "D32 maps: before interpolation, after interpolation and actual matches P22 control, seed 19, breast image 178. The ",
-        "bottom": "yellow: misses; red: extras. The dis- placed point beside center (191,86) is red. 10 "
+        "text_length": 535,
+        "top": "D32 maps: before interpolation, after interpolation\nand actual matches\nP22 control, seed 19, breast image 178. The image",
+        "bottom": "Preserved D32 maps. Green: matches; yellow: misses; red: extras. The dis-\nplaced point beside center (191,86) is red.\n10",
+        "outside_page": 0
       },
       {
         "page": 11,
-        "text_length": 1088,
-        "top": "D33: swapping interpolation and score conversion What we did Using D32 arrays, we compare two orders. The original ",
-        "bottom": "es arrays only, completes in 237 seconds, and generates 180 compar- ison figures. 11 "
+        "text_length": 1087,
+        "top": "D33: swapping interpolation and score conversion\nWhat we did\nUsing D32 arrays, we compare two orders. The original bilin",
+        "bottom": "nterior Dead nuclei. The\njob processes arrays only, completes in 237 seconds, and generates 180 compar-\nison figures.\n11",
+        "outside_page": 0
       },
       {
         "page": 12,
-        "text_length": 1110,
-        "top": "D33 results: more detected nuclei and more compet- ing predictions Model / seed Dead: be- fore→after Match gain Ext",
-        "bottom": "ct centers. Later methods must consider position, duplication and score together. 12 "
+        "text_length": 1129,
+        "top": "D33 results: more detected nuclei and more compet-\ning predictions\nModel / seed\nDead:\nbe-\nfore→after\nMatch\ngain\nExtra ga",
+        "bottom": "ding more distinct centers. Later experiments examined\ncandidate position, duplicate predictions and score selection.\n12",
+        "outside_page": 0
       },
       {
         "page": 13,
-        "text_length": 561,
-        "top": "D33 maps: wider fine-grid peaks and more extra points All-layer detector, seed 19, breast image 178; 40 nuclei. The",
-        "bottom": "hite at one; green points match, yellow circles miss, and red crosses are extras. 13 "
+        "text_length": 560,
+        "top": "D33 maps:\nwider fine-grid peaks and more extra\npoints\nAll-layer detector, seed 19, breast image 178; 40 nuclei. The orig",
+        "bottom": "p colors run from black at zero to white at\none; green points match, yellow circles miss, and red crosses are extras.\n13",
+        "outside_page": 0
       },
       {
         "page": 14,
-        "text_length": 1084,
-        "top": "P34: learning a movement for each existing predic- tion What we did We freeze four P22 detectors and add an offset ",
-        "bottom": "t images. The 48-image subset is diagnostic; training uses the full training set. 14 "
+        "text_length": 1083,
+        "top": "P34: learning a movement for each existing predic-\ntion\nWhat we did\nWe freeze four P22 detectors and add an offset reado",
+        "bottom": "l shifted\ncopies, and all development images. The 48-image subset is diagnostic; training\nuses the full training set.\n14",
+        "outside_page": 0
       },
       {
         "page": 15,
-        "text_length": 862,
-        "top": "P34 results: movement gains and losses nearly bal- ance Control 19 Control 1 All-layer 19 All-layer 1 0 50 100 150 ",
-        "bottom": "or within 3 pixels (%) Training images Shifted training images Development images 15 "
+        "text_length": 861,
+        "top": "P34 results: movement gains and losses nearly bal-\nance\nControl 19\nControl 1\nAll-layer 19\nAll-layer 1\n0\n50\n100\n150\n200\n1",
+        "bottom": "rs / 1\n0\n20\n40\n60\n80\n100\nReadout error within 3 pixels (%)\nTraining images\nShifted training images\nDevelopment images\n15",
+        "outside_page": 0
       },
       {
         "page": 16,
-        "text_length": 1083,
-        "top": "P34 insight: position correction must transfer to new images Depending on detector and readout, center error is wit",
-        "bottom": "he latter includes the combined effects of point selection, movement and merging. 16 "
+        "text_length": 1003,
+        "top": "P34: position correction on development images\nDepending on detector and readout, center error is within three pixels fo",
+        "bottom": "tector’s actual prediction points. The latter includes the\ncombined effects of point selection, movement and merging.\n16",
+        "outside_page": 0
       },
       {
         "page": 17,
-        "text_length": 958,
-        "top": "P35: sixteen patch-grid alignments of the same image What we did We freeze four P22 detectors and shift each axis b",
-        "bottom": "16-pixel patches changes. This directly measures patch-grid alignment dependence. 17 "
+        "text_length": 957,
+        "top": "P35: sixteen patch-grid alignments of the same image\nWhat we did\nWe freeze four P22 detectors and shift each axis by −8,",
+        "bottom": "ixed; the content’s position inside 16-pixel\npatches changes. This directly measures patch-grid alignment dependence.\n17",
+        "outside_page": 0
       },
       {
         "page": 18,
-        "text_length": 830,
-        "top": "P35 results: high training recall depends on the orig- inal alignment Control 19 Control 1 All 19 All 1 0 20 40 60 ",
-        "bottom": "tch each nucleus; an operational decoder still selects from the candidate points. 18 "
+        "text_length": 829,
+        "top": "P35 results: high training recall depends on the orig-\ninal alignment\nControl 19\nControl 1\nAll 19\nAll 1\n0\n20\n40\n60\n80\n10",
+        "bottom": "o check whether any alignment can match\neach nucleus; an operational decoder still selects from the candidate points.\n18",
+        "outside_page": 0
       },
       {
         "page": 19,
-        "text_length": 815,
-        "top": "P35 results: averaging narrow peaks lowers detection Control 19 Control 1 All 19 All 1 0 20 40 60 80 All-nucleus re",
-        "bottom": "tracts points before combining positions and studies score thresholds separately. 19 "
+        "text_length": 814,
+        "top": "P35 results: averaging narrow peaks lowers detection\nControl 19\nControl 1\nAll 19\nAll 1\n0\n20\n40\n60\n80\nAll-nucleus recall ",
+        "bottom": "educes peak height. P36 therefore extracts points before\ncombining positions and studies score thresholds separately.\n19",
+        "outside_page": 0
       },
       {
         "page": 20,
-        "text_length": 1198,
-        "top": "P36: selecting score thresholds and combining posi- tions separately What we did We extend to eight frozen P22 and ",
-        "bottom": "serve the position, so support require- ments are normalized by valid alignments. 20 "
+        "text_length": 1197,
+        "top": "P36: selecting score thresholds and combining posi-\ntions separately\nWhat we did\nWe extend to eight frozen P22 and P15 d",
+        "bottom": "age edges, some alignments cannot observe the position, so support require-\nments are normalized by valid alignments.\n20",
+        "outside_page": 0
       },
       {
         "page": 21,
-        "text_length": 858,
-        "top": "P36 thresholds: many translation-trained points have low scores Seed 19 Seed 1 0 50 100 44 44 101 99 Interior Dead ",
-        "bottom": "over missed centers and which are background, displaced or duplicate predictions. 21 "
+        "text_length": 824,
+        "top": "P36 thresholds: many translation-trained points have\nlow scores\nSeed 19\nSeed 1\n0\n50\n100\n44\n44\n101\n99\nInterior Dead match",
+        "bottom": "about 86% to about 66%. The subsequent analysis separates recovered centers\nfrom displaced and duplicate predictions.\n21",
+        "outside_page": 0
       },
       {
         "page": 22,
-        "text_length": 1164,
-        "top": "Understanding low scores: exact-pixel supervision and center tolerance The training loss marks one annotated-center",
-        "bottom": "tify which aspects of training, representation and loss produce the score change. 22 "
+        "text_length": 1163,
+        "top": "Understanding low scores: exact-pixel supervision\nand center tolerance\nThe training loss marks one annotated-center pixe",
+        "bottom": "d models. Separate controls\ncan identify which aspects of training, representation and loss produce the\nscore change.\n22",
+        "outside_page": 0
       },
       {
         "page": 23,
-        "text_length": 985,
-        "top": "P36 position consensus: recovered nuclei and lost matches Seed 19 Seed 1 0 50 100 85 84 99 89 All-layer interior De",
-        "bottom": "off mo- tivates P38’s combination of low-score admission and candidate selection. 23 "
+        "text_length": 984,
+        "top": "P36 position consensus: recovered nuclei and lost\nmatches\nSeed 19\nSeed 1\n0\n50\n100\n85\n84\n99\n89\nAll-layer interior Dead ma",
+        "bottom": "igher precision. This measured tradeoff mo-\ntivates P38’s combination of low-score admission and candidate selection.\n23",
+        "outside_page": 0
       },
       {
         "page": 24,
-        "text_length": 937,
-        "top": "Breast image 178: tracing position and score per nu- cleus Recovered: epithelial object 23 Center (71,38). The high",
-        "bottom": " at others. Consensus is interpreted using both its coordinate and support count. 24 "
+        "text_length": 936,
+        "top": "Breast image 178: tracing position and score per nu-\ncleus\nRecovered: epithelial object 23\nCenter (71,38). The highest o",
+        "bottom": " from the availability of\ncandidates at others. Consensus is interpreted using both its coordinate and\nsupport count.\n24",
+        "outside_page": 0
       },
       {
         "page": 25,
-        "text_length": 1045,
-        "top": "Colon image 1482: low scores and persistent misses differ Dead object 7: a useful position with a low score Center ",
-        "bottom": "n appearance and nearby structures; area is one descriptive feature of diﬀiculty. 25 "
+        "text_length": 1002,
+        "top": "Colon image 1482: low scores and persistent misses\ndiffer\nDead object 7: a useful position with a low score\nCenter (141,",
+        "bottom": "misses it. The small nuclei differ in appearance and nearby\nstructures; area is one descriptive feature of diﬀiculty.\n25",
+        "outside_page": 0
       },
       {
         "page": 26,
-        "text_length": 920,
-        "top": "D37: explaining each nucleus with preserved points What we did We replay all P36 preserved points and reproduce ori",
-        "bottom": "mpletes in 56.47 seconds, and preserves fixed images and per-nucleus coordinates. 26 "
+        "text_length": 919,
+        "top": "D37: explaining each nucleus with preserved points\nWhat we did\nWe replay all P36 preserved points and reproduce original",
+        "bottom": " diagnostic\nreuses saved records, completes in 56.47 seconds, and preserves fixed images\nand per-nucleus coordinates.\n26",
+        "outside_page": 0
       },
       {
         "page": 27,
-        "text_length": 1036,
-        "top": "D37 results: the two detectors have different domi- nant misses All 19 All 1 Shift 19 Shift 1 0 1,000 2,000 3,000 4",
-        "bottom": "in-mask points and lower scores are separate information for further measurement. 27 "
+        "text_length": 1035,
+        "top": "D37 results: the two detectors have different domi-\nnant misses\nAll 19\nAll 1\nShift 19\nShift 1\n0\n1,000\n2,000\n3,000\n4,000\n",
+        "bottom": " at most three pixels. More distant in-mask points and lower scores\nare separate information for further measurement.\n27",
+        "outside_page": 0
       },
       {
         "page": 28,
-        "text_length": 1121,
-        "top": "P38: grouping low-score points and learning their quality Question and controls P36’s low-cutoff single view finds ",
-        "bottom": "pletes in 291 seconds, pre- serving eight models’results and eight fixed figures. 28 "
+        "text_length": 1120,
+        "top": "P38: grouping low-score points and learning their\nquality\nQuestion and controls\nP36’s low-cutoff single view finds more ",
+        "bottom": "-scoring model. CPU job 55918618 completes in 291 seconds, pre-\nserving eight models’results and eight fixed figures.\n28",
+        "outside_page": 0
       },
       {
         "page": 29,
-        "text_length": 1101,
-        "top": "P38: the six quality-score inputs Input Plain meaning Maximum-score log odds Strongest detector score, converted wi",
-        "bottom": " At application, the quality model reads only saved-point values and coordinates. 29 "
+        "text_length": 1100,
+        "top": "P38: the six quality-score inputs\nInput\nPlain meaning\nMaximum-score log odds\nStrongest detector score, converted with\nlo",
+        "bottom": "ds. They\ncome from different models.\nAt application, the quality model reads only\nsaved-point values and coordinates.\n29",
+        "outside_page": 0
       },
       {
         "page": 30,
-        "text_length": 1228,
-        "top": "P38: fitting, selecting and comparing the gains A fixed image-ID hash divides the 240 P36 training images into two ",
-        "bottom": "r support alone, and the contribution of detector training under the same filter. 30 "
+        "text_length": 1227,
+        "top": "P38: fitting, selecting and comparing the gains\nA fixed image-ID hash divides the 240 P36 training images into two subse",
+        "bottom": "s, the value\nof quality learning over support alone, and the contribution of detector training\nunder the same filter.\n30",
+        "outside_page": 0
       },
       {
         "page": 31,
-        "text_length": 740,
-        "top": "P38 results: fewer extras from translation-trained models Seed 19 Seed 1 0 1,000 2,000 3,000 4,000 5,000 3,714 3,78",
-        "bottom": "n uses equally calibrated controls to examine the detector-training contribution. 31 "
+        "text_length": 739,
+        "top": "P38 results:\nfewer extras from translation-trained\nmodels\nSeed 19\nSeed 1\n0\n1,000\n2,000\n3,000\n4,000\n5,000\n3,714\n3,789\n3,0",
+        "bottom": "lei in\nseed 19. A separate comparison uses equally calibrated controls to examine the\ndetector-training contribution.\n31",
+        "outside_page": 0
       },
       {
         "page": 32,
-        "text_length": 1019,
-        "top": "P38 results: paired detectors under the same quality procedure Seed 19 Seed 1 0 50 100 86 85 98 99 Interior Dead ma",
-        "bottom": "ferently across detectors, making support-only selection a useful simple control. 32 "
+        "text_length": 1018,
+        "top": "P38 results: paired detectors under the same quality\nprocedure\nSeed 19\nSeed 1\n0\n50\n100\n86\n85\n98\n99\nInterior Dead matches",
+        "bottom": "he six-feature procedure behaves differently across\ndetectors, making support-only selection a useful simple control.\n32",
+        "outside_page": 0
       },
       {
         "page": 33,
-        "text_length": 1009,
-        "top": "P38 colon image: one useful candidate retained, an- other deleted Retained: Dead object 7 Center (141,65). Its near",
-        "bottom": " lies 20.14 pixels away, so an appropriate near-center candidate is still needed. 33 "
+        "text_length": 1008,
+        "top": "P38 colon image: one useful candidate retained, an-\nother deleted\nRetained: Dead object 7\nCenter (141,65). Its nearest l",
+        "bottom": "ins missed; its nearest group center\nlies 20.14 pixels away, so an appropriate near-center candidate is still needed.\n33",
+        "outside_page": 0
       },
       {
         "page": 34,
-        "text_length": 956,
-        "top": "P38 fixed objects: why preserving original predic- tions matters Lung object 78: accurate with limited support Cent",
-        "bottom": "al value of supplementary candidates, alongside the quality of each group itself. 34 "
+        "text_length": 918,
+        "top": "P38 fixed objects: why preserving original predic-\ntions matters\nLung object 78: accurate with limited support\nCenter (2",
+        "bottom": " supplementation experiment re-\ntains original predictions and measures the additional matches from candidate\ngroups.\n34",
+        "outside_page": 0
       },
       {
         "page": 35,
-        "text_length": 1578,
-        "top": "Progressive unfreezing: two fixed training schedules Unfreezing permits pretrained encoder parameters to update. Fr",
-        "bottom": "s the epoch-130 model, a score cutoff of 0.5 and three-pixel one-to-one matching. 35 "
+        "text_length": 1577,
+        "top": "Progressive unfreezing: two fixed training schedules\nUnfreezing permits pretrained encoder parameters to update. Frozen ",
+        "bottom": "nd optimizer history. Evaluation uses the\nepoch-130 model, a score cutoff of 0.5 and three-pixel one-to-one matching.\n35",
+        "outside_page": 0
       },
       {
         "page": 36,
-        "text_length": 1473,
-        "top": "P40: completed paired results C denotes one-step all-layer unfreezing; G denotes progressive unfreezing. Seeds are ",
-        "bottom": " positive images limits how broadly these rare-class patterns can be generalized. 36 "
+        "text_length": 1472,
+        "top": "P40: completed paired results\nC denotes one-step all-layer unfreezing; G denotes progressive unfreezing.\nSeeds are 19 an",
+        "bottom": " Esophagus 2076. The small number of positive images limits how broadly\nthese rare-class patterns can be generalized.\n36",
+        "outside_page": 0
       },
       {
         "page": 37,
-        "text_length": 479,
-        "top": "Progressive unfreezing: lower recall and precision in both seeds Seed 19 Seed 1 0 20 40 60 80 61.98 61.37 58.07 58.",
-        "bottom": "ints and precision by 2.73/2.76. Both methods use their current epoch-130 models. 37 "
+        "text_length": 478,
+        "top": "Progressive unfreezing: lower recall and precision in\nboth seeds\nSeed 19\nSeed 1\n0\n20\n40\n60\n80\n61.98\n61.37\n58.07\n58.54\nDe",
+        "bottom": "all falls by 3.92/2.83 percentage points and precision by\n2.73/2.76. Both methods use their current epoch-130 models.\n37",
+        "outside_page": 0
       },
       {
         "page": 38,
-        "text_length": 969,
-        "top": "The schedule changes the amount and timing of adaptation Blocks C epochs/steps G epochs/steps G/C LR sum 0-11 105 /",
-        "bottom": " a controlled timing comparison would fix device load and measurement boundaries. 38 "
+        "text_length": 968,
+        "top": "The schedule changes the amount and timing of\nadaptation\nBlocks\nC epochs/steps\nG epochs/steps\nG/C LR sum\n0-11\n105 / 1407",
+        "bottom": "fferent shared-machine condi-\ntions; a controlled timing comparison would fix device load and measurement\nboundaries.\n38",
+        "outside_page": 0
       },
       {
         "page": 39,
-        "text_length": 873,
-        "top": "Colon 776: gains and losses within one fixed image Image 776 (Colon): one-step / progressive, seed 19 The panels re",
-        "bottom": "aved point coordinates. Score-map evidence would clarify how these changes arise. 39 "
+        "text_length": 872,
+        "top": "Colon 776: gains and losses within one fixed image\nImage 776 (Colon): one-step / progressive, seed 19\nThe panels retain ",
+        "bottom": "n changes. The analysis traces the\nsaved point coordinates. Score-map evidence would clarify how these changes\narise.\n39",
+        "outside_page": 0
       },
       {
         "page": 40,
-        "text_length": 314,
-        "top": "Colon 776: the independent seed-1 comparison Image 776 (Colon): one-step / progressive, seed 1 Seed 1 changes this ",
-        "bottom": "why a single attractive image is insuﬀicient for the overall schedule conclusion. 40 "
+        "text_length": 313,
+        "top": "Colon 776: the independent seed-1 comparison\nImage 776 (Colon): one-step / progressive, seed 1\nSeed 1 changes this image",
+        "bottom": "across seeds differ, which explains why a single attractive\nimage is insuﬀicient for the overall schedule conclusion.\n40",
+        "outside_page": 0
       },
       {
         "page": 41,
-        "text_length": 673,
-        "top": "Lung 1037: distinguish a displaced point from an ab- sent point Image 1037 (Lung): one-step / progressive, seed 19 ",
-        "bottom": "ts to particular nuclear appearances requires corresponding score-map ev- idence. 41 "
+        "text_length": 672,
+        "top": "Lung 1037: distinguish a displaced point from an ab-\nsent point\nImage 1037 (Lung): one-step / progressive, seed 19\nObjec",
+        "bottom": "ocalization. Linking these move-\nments to particular nuclear appearances requires corresponding score-map ev-\nidence.\n41",
+        "outside_page": 0
       },
       {
         "page": 42,
-        "text_length": 319,
-        "top": "Lung 1037: the independent seed-1 comparison Image 1037 (Lung): one-step / progressive, seed 1 Seed 1 has the same ",
-        "bottom": "ts by class and object identity therefore complement the aggregate Dead endpoint. 42 "
+        "text_length": 318,
+        "top": "Lung 1037: the independent seed-1 comparison\nImage 1037 (Lung): one-step / progressive, seed 1\nSeed 1 has the same total",
+        "bottom": "ses matches from other classes. Counts by class and\nobject identity therefore complement the aggregate Dead endpoint.\n42",
+        "outside_page": 0
       },
       {
         "page": 43,
-        "text_length": 1648,
-        "top": "Supplement diagnosis: learning and selecting addi- tional candidates The diagnostic reuses saved points from eight ",
-        "bottom": "ion radius is four pixels; a three-pixel sensitivity comparison is also retained. 43 "
+        "text_length": 1647,
+        "top": "Supplement diagnosis: learning and selecting addi-\ntional candidates\nThe diagnostic reuses saved points from eight compl",
+        "bottom": "least 75% or 80%. The primary exclusion radius is four pixels; a\nthree-pixel sensitivity comparison is also retained.\n43",
+        "outside_page": 0
       },
       {
         "page": 44,
-        "text_length": 1249,
-        "top": "D39: extra predictions occupy several different loca- tions D39 replays preserved P36 point records. Earlier P22 re",
-        "bottom": "ginal center definitions, one-to- one matching and all eight detector identities. 44 "
+        "text_length": 1248,
+        "top": "D39: extra predictions occupy several different loca-\ntions\nD39 replays preserved P36 point records. Earlier P22 results",
+        "bottom": "nference. The analysis preserves original center definitions, one-to-\none matching and all eight detector identities.\n44",
+        "outside_page": 0
       },
       {
         "page": 45,
-        "text_length": 792,
-        "top": "Unmatched points: most fall inside an unmatched annotated nucleus All-layer 19 All-layer 1 Translation 19 Translati",
-        "bottom": "region, as diagnostic evidence. Prediction rules use the saved points and scores. 45 "
+        "text_length": 791,
+        "top": "Unmatched points: most fall inside an unmatched\nannotated nucleus\nAll-layer 19\nAll-layer 1\nTranslation 19\nTranslation 1\n",
+        "bottom": ", the pixel-\nwise annotated nuclear region, as diagnostic evidence. Prediction rules use the\nsaved points and scores.\n45",
+        "outside_page": 0
       },
       {
         "page": 46,
-        "text_length": 998,
-        "top": "Ranking quality persists while reliability changes Model Train AUC Dev AUC Top train % Top dev % All-layer 19 0.883",
-        "bottom": "didates precede others, and how often candidates at a given score actually match. 46 "
+        "text_length": 997,
+        "top": "Ranking quality persists while reliability changes\nModel\nTrain AUC\nDev AUC\nTop train %\nTop dev %\nAll-layer 19\n0.883\n0.86",
+        "bottom": "answer separate questions: which\ncandidates precede others, and how often candidates at a given score actually\nmatch.\n46",
+        "outside_page": 0
       },
       {
         "page": 47,
-        "text_length": 1326,
-        "top": "Preserving detections succeeds; additions exceed the precision budget Model Added Gained Lost Dead+ Precision % Tra",
-        "bottom": "oordinates or adding a discriminating selection feature can address this deficit. 47 "
+        "text_length": 1325,
+        "top": "Preserving detections succeeds; additions exceed the\nprecision budget\nModel\nAdded\nGained\nLost\nDead+\nPrecision %\nTranslat",
+        "bottom": " also remains\nbelow 75%. Improving coordinates or adding a discriminating selection feature\ncan address this deficit.\n47",
+        "outside_page": 0
       },
       {
         "page": 48,
-        "text_length": 647,
-        "top": "The match fraction of additions determines com- bined precision Seed 19 Seed 1 0 20 40 60 80 100 86.57 86.38 56.64 ",
-        "bottom": "very original prediction retained. Rules are fixed before development evaluation. 48 "
+        "text_length": 646,
+        "top": "The match fraction of additions determines com-\nbined precision\nSeed 19\nSeed 1\n0\n20\n40\n60\n80\n100\n86.57\n86.38\n56.64\n55.09",
+        "bottom": "ined\nprecision decreases even with every original prediction retained. Rules are\nfixed before development evaluation.\n48",
+        "outside_page": 0
       },
       {
         "page": 49,
-        "text_length": 563,
-        "top": "Fixed-object checks explain what retention changes Colon 1482: original / P38 replacement Preserve + support / pres",
-        "bottom": "e outcomes show both retained valid detections and unrecovered candidate utility. 49 "
+        "text_length": 562,
+        "top": "Fixed-object checks explain what retention changes\nColon 1482: original / P38 replacement\nPreserve + support / preserve ",
+        "bottom": " 51 at (145,86) remains\nmissed. These outcomes show both retained valid detections and unrecovered\ncandidate utility.\n49",
+        "outside_page": 0
       },
       {
         "page": 50,
-        "text_length": 434,
-        "top": "Lung object 78: retention protects the original match Lung 1037 object78: original / replacement For the all-layer ",
-        "bottom": "nt deletes an accurately located original point and how reten- tion preserves it. 50 "
+        "text_length": 433,
+        "top": "Lung object 78: retention protects the original match\nLung 1037 object78: original / replacement\nFor the all-layer detec",
+        "bottom": "atch. The images trace\nhow replacement deletes an accurately located original point and how reten-\ntion preserves it.\n50",
+        "outside_page": 0
       },
       {
         "page": 51,
-        "text_length": 1091,
-        "top": "What to resolve before another training comparison Formal P40 losses differ during the common head-only epochs: max",
-        "bottom": "h effect still require localization. The formal recipe outcomes remain preserved. 51 "
+        "text_length": 965,
+        "top": "Training trajectories during the shared warmup\nFormal P40 losses differ during the common head-only epochs: maximum ab-\n",
+        "bottom": "s produced identical states for all ten updates. This shows\nthat the short trajectory varies with the numerical mode.\n51",
+        "outside_page": 0
       },
       {
         "page": 52,
-        "text_length": 1575,
-        "top": "Next steps: fixed numerics, separate presence and lo- cation Priority 1 is a bounded, separate-process trajectory d",
-        "bottom": "d four processes with ten head-only updates each and completed in 111.86 seconds. 52 "
-      },
-      {
-        "page": 53,
-        "text_length": 2116,
-        "top": "Metrics, comparison conditions and current conclu- sions The original combined criterion requires both seeds to ach",
-        "bottom": "ed, with earlier-result tables, chart values and layout checked in this revision. 53 "
+        "text_length": 1904,
+        "top": "Metrics, comparison conditions and current conclu-\nsions\nThe original combined criterion requires both seeds to achieve ",
+        "bottom": "nd 311 count identi-\nties are retained, with earlier-result tables, chart values and layout checked in\nthis revision.\n52",
+        "outside_page": 0
       }
-    ],
-    "layout_flags": []
+    ]
   },
   "research_update_zh": {
-    "page_count": 53,
+    "page_count": 52,
     "pages": [
       {
         "page": 1,
-        "text_length": 442,
-        "top": "阶段报告10：从找到细胞核到准确定位与有效补点 结果核查与报告修订：2026 年12 月9 日。本报告沿着“学习图像特征—产生中 心分数—筛选预测点—保留并补点”的过程，解释各项实验的目的、操作、结 果和研究意义。 最新完成的逐步",
-        "bottom": "测后补点 当前记录还确认：此前未完成的全层模型种子1 位置读出评估已补齐。下一步 以固定数值模式的共同预热检查，以及候选存在、中心位置和新增收益的分离 诊断为重点。 1 "
+        "text_length": 404,
+        "top": "阶段报告10：从找到细胞核到准确定位与有效补点\n结果核查与报告修订：2026 年12 月9 日。本报告沿着“学习图像特征—产生中\n心分数—筛选预测点—保留并补点”的过程，解释各项实验的目的、操作、结\n果和研究意义。\n最新完成的逐步解冻实验使",
+        "bottom": "网格对齐：随机平移、全层训练、位置修正与多次对齐\n分数与候选筛选：插值顺序、低阈值、位置汇总与质量评分\n最新实验：逐步解冻、未匹配点归属、保留原预测后补点\n本阶段还补齐了全层模型种子1 的位置读出评估，并检查了共同预热阶段的训\n练轨迹。\n1",
+        "outside_page": 0
       },
       {
         "page": 2,
-        "text_length": 493,
-        "top": "阅读路线与实验名称 P 或D 加数字是项目保存记录的实验编号；正文始终同时给出具体方法。P29 和P31 仅作为中间输出诊断的已完成模型来源，分别解释其前后层更新和组归 一化操作。 编号 具体方法 解释的问题 P15 / P22 ",
-        "bottom": " 图中标注中心以（行，列）表示：行从上向下，列从左向右，坐标从0 开始。“新 增匹配”指原先漏检而被新规则找到的标注核，“丢失匹配”指原先找到而被新 规则漏掉的核。 2 "
+        "text_length": 492,
+        "top": "阅读路线与实验名称\nP 或D 加数字是项目保存记录的实验编号；正文始终同时给出具体方法。P29\n和P31 仅作为中间输出诊断的已完成模型来源，分别解释其前后层更新和组归\n一化操作。\n编号\n具体方法\n解释的问题\nP15 / P22\n随机平移训",
+        "bottom": "缘的凋亡或坏死核。各实验使用自身成对对照，图注注明计算\n范围和数值模式。\n图中标注中心以（行，列）表示：行从上向下，列从左向右，坐标从0 开始。“新\n增匹配”指原先漏检而被新规则找到的标注核，“丢失匹配”指原先找到而被新\n规则漏掉的核。\n2",
+        "outside_page": 0
       },
       {
         "page": 3,
-        "text_length": 360,
-        "top": "模型如何从图像得到一个预测点 检测器的编码器是UNI：一个把组织图像转成特征向量的预训练模型。256×256 像素图像被切成16×16 像素小块。每个小块对应一个1,024 维向量；24 个编码 层逐步处理这些向量。检测头把特征转",
-        "bottom": "d 是把它转换为0 到1 分数的函 数；logit 为0 时分数为0.5。分数图上的局部峰，就是周围小窗口内最高的位 置。解码指从分数图提取、筛选预测点的整个过程。 3 "
+        "text_length": 359,
+        "top": "模型如何从图像得到一个预测点\n检测器的编码器是UNI：一个把组织图像转成特征向量的预训练模型。256×256\n像素图像被切成16×16 像素小块。每个小块对应一个1,024 维向量；24 个编码\n层逐步处理这些向量。检测头把特征转成表示核中",
+        "bottom": "→按阈值保留预测点\n原始预测值称为logit，可以为正或负。sigmoid 是把它转换为0 到1 分数的函\n数；logit 为0 时分数为0.5。分数图上的局部峰，就是周围小窗口内最高的位\n置。解码指从分数图提取、筛选预测点的整个过程。\n3",
+        "outside_page": 0
       },
       {
         "page": 4,
-        "text_length": 326,
-        "top": "必要术语：这些数值和模块各是什么 术语 在本报告里的含义 参数与更新 参数是控制模型计算的数值；更新是训练时改变这 些数值 预训练 模型先在其他图像上学习，再用于当前核检测任务 特征与通道 特征是描述图像模式的数值；1,024 维",
-        "bottom": "的参数 BF16 / FP32 16 位与32 位数值表示；舍入差异可能改变个别峰值 和匹配 F1 2× 精度× 召回率÷（精度+ 召回率）；两者都高时 F1 才高 4 "
+        "text_length": 325,
+        "top": "必要术语：这些数值和模块各是什么\n术语\n在本报告里的含义\n参数与更新\n参数是控制模型计算的数值；更新是训练时改变这\n些数值\n预训练\n模型先在其他图像上学习，再用于当前核检测任务\n特征与通道\n特征是描述图像模式的数值；1,024 维是1,02",
+        "bottom": "幅较小\n最后检查点\n训练结束保存的模型参数；这些检测器均使用第130\n轮的参数\nBF16 / FP32\n16 位与32 位数值表示；舍入差异可能改变个别峰值\n和匹配\nF1\n2× 精度× 召回率÷（精度+ 召回率）；两者都高时\nF1 才高\n4",
+        "outside_page": 0
       },
       {
         "page": 5,
-        "text_length": 568,
-        "top": "数据、标注中心与比较规则 沿用PanNuke 第1 折内部的固定划分：2,134 张训练图像和522 张开发评估图 像。训练集用于模型学习；开发评估集用于观察固定方法在新图像上的表现。开 发图像含12,250 个标注核，其中145",
-        "bottom": "点前向结果；D32 原中间图包含BF16 混 合精度结果。各章明确数据范围与数值精度。本阶段指标为中心检测；正式实 例分割评价另按最后检查点、官方实现和三划分报告。 5 "
+        "text_length": 567,
+        "top": "数据、标注中心与比较规则\n沿用PanNuke 第1 折内部的固定划分：2,134 张训练图像和522 张开发评估图\n像。训练集用于模型学习；开发评估集用于观察固定方法在新图像上的表现。开\n发图像含12,250 个标注核，其中145 个死亡核",
+        "bottom": "内但偏离中\n心，或重复另一预测。\nP34 后续中心比较使用同一次单精度浮点前向结果；D32 原中间图包含BF16 混\n合精度结果。各章明确数据范围与数值精度。本阶段指标为中心检测；正式实\n例分割评价另按最后检查点、官方实现和三划分报告。\n5",
+        "outside_page": 0
       },
       {
         "page": 6,
-        "text_length": 464,
-        "top": "P15：训练时让图像移动，改变对齐经历 做了什么 在自身对照模型的基础上，训练时将图像沿两个轴各随机移动−16 到16 个整 数像素。空出的区域填白色，标注中心同步移动，移出画面的中心删除。平移 发生在原有旋转、翻转与颜色增强之前",
-        "bottom": "个经历过多种网格对齐的检测器，使我们能把预测位置稳定性和 分数高低分开分析。后来观察到的“更稳定但分数更低”来自这一具体对照，后 文把它与相同解码下的自身对照比较。 6 "
+        "text_length": 463,
+        "top": "P15：训练时让图像移动，改变对齐经历\n做了什么\n在自身对照模型的基础上，训练时将图像沿两个轴各随机移动−16 到16 个整\n数像素。空出的区域填白色，标注中心同步移动，移出画面的中心删除。平移\n发生在原有旋转、翻转与颜色增强之前。模型仍更",
+        "bottom": ".5\n37.6\n百分比\n全部核召回率\n这项实验有什么用\nP15 提供了一个经历过多种网格对齐的检测器，使我们能把预测位置稳定性和\n分数高低分开分析。后来观察到的“更稳定但分数更低”来自这一具体对照，后\n文把它与相同解码下的自身对照比较。\n6",
+        "outside_page": 0
       },
       {
         "page": 7,
-        "text_length": 435,
-        "top": "P22：让全部编码层适配核检测 做了什么 对照仅训练最后12 个编码层；实验模型训练全部24 个层。编码器学习率固定 为10−5，检测头、图像划分、增强、损失和130 轮训练保持同一设置。两个模 型各使用种子19 和1。编码层是逐",
-        "bottom": "和分数筛选仍需要分别处理。 历史BF16 结果与当前单精度重放分开保留：例如全层种子1 的内部死亡核计 数为82 与84。后续成对结果均从同一精度下的自身对照计算。 7 "
+        "text_length": 433,
+        "top": "P22：让全部编码层适配核检测\n做了什么\n对照仅训练最后12 个编码层；实验模型训练全部24 个层。编码器学习率固定\n为10−5，检测头、图像划分、增强、损失和130 轮训练保持同一设置。两个模\n型各使用种子19 和1。编码层是逐步提取图像",
+        "bottom": "察，但核内峰偏离标注中心的现象仍在。全层适配提高了检出\n数量，位置和分数分析进一步呈现了剩余误差。\n历史BF16 结果与当前单精度重放分开保留：例如全层种子1 的内部死亡核计\n数为82 与84。后续成对结果均从同一精度下的自身对照计算。\n7",
+        "outside_page": 0
       },
       {
         "page": 8,
-        "text_length": 510,
-        "top": "D32：记录预测产生的每一步 做了什么 复用P22、P29、P31 的对照与实验模型、两个种子的12 个最后检查点。P29 更 新前6 层与后6 层；P31 在检测头加入组归一化，即按通道分组后调整特征的 数值尺度。记录插值前后的",
-        "bottom": "分数弱、插值后的中心附近分数下降、核 内强峰位置偏离。180 张诊断PNG 与数组、坐标已经保存。第一次绘图因缺少 绘图包停止，后续仅改PNG 绘制并完成原定计算。 8 "
+        "text_length": 509,
+        "top": "D32：记录预测产生的每一步\n做了什么\n复用P22、P29、P31 的对照与实验模型、两个种子的12 个最后检查点。P29 更\n新前6 层与后6 层；P31 在检测头加入组归一化，即按通道分组后调整特征的\n数值尺度。记录插值前后的预测值、分",
+        "bottom": "4\n183\n观察次数\n漏检观察数\nD32 用实际数组把三种问题分开：模型分数弱、插值后的中心附近分数下降、核\n内强峰位置偏离。180 张诊断PNG 与数组、坐标已经保存。第一次绘图因缺少\n绘图包停止，后续仅改PNG 绘制并完成原定计算。\n8",
+        "outside_page": 0
       },
       {
         "page": 9,
-        "text_length": 416,
-        "top": "D32 的具体例子：看见核，却没有匹配中心 乳腺组织图像178 中，P22 对照种子19 的死亡核标注中心为(191,86)，面积286 像素。该核内有预测点(190,89)，分数约0.963，距中心√10≈3.16 像素。固定 ",
-        "bottom": "点则缺少可移动的候选。 同一位置的核在后续对象表中使用另一套行编号。本文用图像编号与中心坐标 对应对象；“实例4”来自原始掩膜编号，“对象3”来自后续对象表的索引。 9 "
+        "text_length": 415,
+        "top": "D32 的具体例子：看见核，却没有匹配中心\n乳腺组织图像178 中，P22 对照种子19 的死亡核标注中心为(191,86)，面积286\n像素。该核内有预测点(190,89)，分数约0.963，距中心√10≈3.16 像素。固定\n规则要求距",
+        "bottom": "中心。这类对象适合检验位置修正；对核内整体分数很弱的对\n象，单纯移动已有点则缺少可移动的候选。\n同一位置的核在后续对象表中使用另一套行编号。本文用图像编号与中心坐标\n对应对象；“实例4”来自原始掩膜编号，“对象3”来自后续对象表的索引。\n9",
+        "outside_page": 0
       },
       {
         "page": 10,
-        "text_length": 229,
-        "top": "D32 图解：插值前后与实际匹配 P22 对照，种子19，乳腺组织图像178。原图包含40 个标注核，保留34 个点， 匹配20 个，额外点14 个。分数图越接近白色，中心分数越高；黑色接近0，两 张图共用0 到1 色标。 原图与",
-        "bottom": "结果：绿匹配/ 黄漏检/ 红额外 原分数和坐标来自D32 保存图。中心(191,86) 的死亡核在原图为黄色圈；匹配 图中附近出现红叉，对应前页解释的核内偏离点。 10 "
+        "text_length": 228,
+        "top": "D32 图解：插值前后与实际匹配\nP22 对照，种子19，乳腺组织图像178。原图包含40 个标注核，保留34 个点，\n匹配20 个，额外点14 个。分数图越接近白色，中心分数越高；黑色接近0，两\n张图共用0 到1 色标。\n原图与标注中心\n",
+        "bottom": "色标。\n原图与标注中心\n128 网格中心分数\n256 网格中心分数\n匹配结果：绿匹配/ 黄漏检/ 红额外\n原分数和坐标来自D32 保存图。中心(191,86) 的死亡核在原图为黄色圈；匹配\n图中附近出现红叉，对应前页解释的核内偏离点。\n10",
+        "outside_page": 0
       },
       {
         "page": 11,
-        "text_length": 418,
-        "top": "D33：交换插值与分数转换的顺序 做了什么 在D32 保存的数组上比较两个计算顺序。原方法先对logit 做双线性插值，再 用sigmoid 转为分数；对照先转分数，再对分数插值。双线性插值用相邻4 个 网格值加权得到新像素。两种",
-        "bottom": " 个模型在固定11 张含内部死亡核的开发图像上的结果：共488 个标注 核，包含全部145 个内部死亡核。作业只处理数组，237 秒完成，生成180 张对 照图。 11 "
+        "text_length": 417,
+        "top": "D33：交换插值与分数转换的顺序\n做了什么\n在D32 保存的数组上比较两个计算顺序。原方法先对logit 做双线性插值，再\n用sigmoid 转为分数；对照先转分数，再对分数插值。双线性插值用相邻4 个\n网格值加权得到新像素。两种方法使用相",
+        "bottom": "需0.8811。真实图中的峰宽与形状由实际数组决定。\n评估范围\n比较12 个模型在固定11 张含内部死亡核的开发图像上的结果：共488 个标注\n核，包含全部145 个内部死亡核。作业只处理数组，237 秒完成，生成180 张对\n照图。\n11",
+        "outside_page": 0
       },
       {
         "page": 12,
-        "text_length": 560,
-        "top": "D33 结果：多找到一些核，也多出重复预测 模型/ 种子 死亡核：原→新 新增匹配 新增额外点 全层对照/ 19 67 →80 +20 +91 全层对照/ 1 62 →70 +23 +64 全层适配/ 19 85 →89 +13 ",
-        "bottom": "弱峰跨过阈值，同时会让同一颗核附近出现多个预测。 D33 因此把“多产生候选”与“得到更多独立的有效中心”分开。后续方法需 要同时考虑候选的位置、重复关系和分数。 12 "
+        "text_length": 559,
+        "top": "D33 结果：多找到一些核，也多出重复预测\n模型/ 种子\n死亡核：原→新\n新增匹配\n新增额外点\n全层对照/ 19\n67 →80\n+20\n+91\n全层对照/ 1\n62 →70\n+23\n+64\n全层适配/ 19\n85 →89\n+13\n+161\n",
+        "bottom": "核内且偏离中心；185 次位于标注核外。\n研究意义\n分数计算顺序能让已有弱峰跨过阈值，同时会让同一颗核附近出现多个预测。\nD33 因此把“多产生候选”与“得到更多独立的有效中心”分开。后续实验分\n别比较了候选位置、重复预测和分数筛选。\n12",
+        "outside_page": 0
       },
       {
         "page": 13,
-        "text_length": 213,
-        "top": "D33 图解：细网格峰变宽，额外点增加 全层适配模型，种子19，乳腺组织图像178，40 个核。上行原顺序匹配20 个、 额外17 个；下行先转分数再插值，匹配21 个、额外22 个。以下比较同一分数 色标下的细网格与匹配图。 原",
-        "bottom": "果 先转换分数：细网格分数/ 匹配结果 细网格图中部分亮峰周围的高分区域扩大；匹配图新增红叉。颜色含义：黑到 白是0 到1 的分数；绿点匹配、黄圈漏检、红叉额外。 13 "
+        "text_length": 212,
+        "top": "D33 图解：细网格峰变宽，额外点增加\n全层适配模型，种子19，乳腺组织图像178，40 个核。上行原顺序匹配20 个、\n额外17 个；下行先转分数再插值，匹配21 个、额外22 个。以下比较同一分数\n色标下的细网格与匹配图。\n原顺序：细网",
+        "bottom": "以下比较同一分数\n色标下的细网格与匹配图。\n原顺序：细网格分数/ 匹配结果\n先转换分数：细网格分数/ 匹配结果\n细网格图中部分亮峰周围的高分区域扩大；匹配图新增红叉。颜色含义：黑到\n白是0 到1 的分数；绿点匹配、黄圈漏检、红叉额外。\n13",
+        "outside_page": 0
       },
       {
         "page": 14,
-        "text_length": 398,
-        "top": "P34：给已有预测点学习一个移动量 做了什么 冻结4 个P22 检测器，在它们的64 通道特征图上增加位置读出：两个3×3 卷积 和一个输出2 个位移分量的1×1 卷积，共73,986 个参数。核内每个像素都学习 指向标注中心的纵",
-        "bottom": "点，再做一对一匹配 在48 张按标注固定选择的训练图像、同样图像平移(5,3) 后的版本、全部开发 图像上评估。选定的48 图仅用于诊断，读出训练使用全部训练集。 14 "
+        "text_length": 397,
+        "top": "P34：给已有预测点学习一个移动量\n做了什么\n冻结4 个P22 检测器，在它们的64 通道特征图上增加位置读出：两个3×3 卷积\n和一个输出2 个位移分量的1×1 卷积，共73,986 个参数。核内每个像素都学习\n指向标注中心的纵向、横向位",
+        "bottom": "测位移(Δy,Δx)\n新位置：(y+Δy, x+Δx)\n合并2 像素内的点，再做一对一匹配\n在48 张按标注固定选择的训练图像、同样图像平移(5,3) 后的版本、全部开发\n图像上评估。选定的48 图仅用于诊断，读出训练使用全部训练集。\n14",
+        "outside_page": 0
       },
       {
         "page": 15,
-        "text_length": 372,
-        "top": "P34 结果：移动修正带来的新增与丢失接近 全层对照/ 19 全层对照/ 1 全层适配/ 19 全层适配/ 1 0 50 100 150 200 158 172 172 142 173 182 158 166 核数 新匹配 丢失匹",
-        "bottom": " 19 全层对照/ 1 全层适配/ 19 全层适配/ 1 0 20 40 60 80 100 读出位置误差≤3 像素的比例（%） 训练图像 平移训练图像 开发图像 15 "
+        "text_length": 371,
+        "top": "P34 结果：移动修正带来的新增与丢失接近\n全层对照/ 19\n全层对照/ 1\n全层适配/ 19\n全层适配/ 1\n0\n50\n100\n150\n200\n158\n172\n172\n142\n173\n182\n158\n166\n核数\n新匹配\n丢失匹配\n带平移",
+        "bottom": "减少24；总体匹配7933→7909，内部死亡核84→83。\n全层对照/ 19\n全层对照/ 1\n全层适配/ 19\n全层适配/ 1\n0\n20\n40\n60\n80\n100\n读出位置误差≤3 像素的比例（%）\n训练图像\n平移训练图像\n开发图像\n15",
+        "outside_page": 0
       },
       {
         "page": 16,
-        "text_length": 394,
-        "top": "P34 的发现：位置读出在新图像上仍有误差 读出在训练图像上把中心放到3 像素以内的比例约99.4% 到99.8%，在开发图 像上约70.6% 到80.6%，取决于检测器和读出。加入平移改善了读出在移动图 像上的误差，却没有转化为",
-        "bottom": "有匹配。 图中的“读出误差”在标注中心处查询位移模块；“最终匹配”在检测器实际给 出的预测点处查询模块。两者回答不同问题，后者包含点选择、移动和合并的 共同影响。 16 "
+        "text_length": 366,
+        "top": "P34 的发现：位置读出在新图像上仍有误差\n读出在训练图像上把中心放到3 像素以内的比例约99.4% 到99.8%，在开发图\n像上约70.6% 到80.6%，取决于检测器和读出。加入平移改善了读出在移动图\n像上的误差，却没有转化为同等幅度的",
+        "bottom": "更准确的位置读出。随后，实验比较了多次对齐、\n候选筛选以及保留已有预测后的补点。\n图中的“读出误差”在标注中心处查询位移模块；“最终匹配”在检测器实际给\n出的预测点处查询模块。两者回答不同问题，后者包含点选择、移动和合并的\n共同影响。\n16",
+        "outside_page": 0
       },
       {
         "page": 17,
-        "text_length": 351,
-        "top": "P35：同一张图像，换16 种网格对齐 做了什么 冻结4 个P22 检测器，每个轴分别移动−8、−4、0、4 像素，组合成16 种对齐。 每次预测后把坐标移回原图，比较原图单次预测、16 张分数图平均、16 张logit 图平均后",
-        "bottom": " 把所有预测位置还原到原图坐标 逐核计数：多少种对齐能找到这颗核？ 图像内容与权重保持相同，变的是内容落在16 像素图块内的位置。这个对照直 接测量网格对齐依赖。 17 "
+        "text_length": 350,
+        "top": "P35：同一张图像，换16 种网格对齐\n做了什么\n冻结4 个P22 检测器，每个轴分别移动−8、−4、0、4 像素，组合成16 种对齐。\n每次预测后把坐标移回原图，比较原图单次预测、16 张分数图平均、16 张logit\n图平均后再转分数。",
+        "bottom": "每轴偏移：−8、−4、0、4 像素\n16 种组合，每次仍用同一个冻结模型\n把所有预测位置还原到原图坐标\n逐核计数：多少种对齐能找到这颗核？\n图像内容与权重保持相同，变的是内容落在16 像素图块内的位置。这个对照直\n接测量网格对齐依赖。\n17",
+        "outside_page": 0
       },
       {
         "page": 18,
-        "text_length": 312,
-        "top": "P35 结果：训练图像的高检出依赖原对齐 对照19 对照1 全层19 全层1 0 20 40 60 80 100 中心区域核召回率（%） 训练原对齐 训练其他对齐 开发其他对齐 训练图像原对齐约97% 到99%，其他对齐约67% ",
-        "bottom": "齐下匹配。换对齐确实能找回单次预测漏掉的对象，多次预测提供了 互补的位置候选。 这些比例逐核利用标注检查“有没有一种对齐可匹配”；实际输出仍要从所有候 选中选择。 18 "
+        "text_length": 311,
+        "top": "P35 结果：训练图像的高检出依赖原对齐\n对照19\n对照1\n全层19\n全层1\n0\n20\n40\n60\n80\n100\n中心区域核召回率（%）\n训练原对齐\n训练其他对齐\n开发其他对齐\n训练图像原对齐约97% 到99%，其他对齐约67% 到73%；",
+        "bottom": "86% 到89% 至少在一种对齐下匹配；约51% 到61% 仅\n在部分对齐下匹配。换对齐确实能找回单次预测漏掉的对象，多次预测提供了\n互补的位置候选。\n这些比例逐核利用标注检查“有没有一种对齐可匹配”；实际输出仍要从所有候\n选中选择。\n18",
+        "outside_page": 0
       },
       {
         "page": 19,
-        "text_length": 312,
-        "top": "P35 结果：直接平均窄峰会降低检出 对照19 对照1 全层19 全层1 0 20 40 60 80 全部核召回率（%） 单图原解码 分数图平均 logit 图平均 分数图平均仅匹配约9% 到15% 的开发核，精度约95% 到96",
-        "bottom": "同一像素在一张图中是峰顶，在另一张图中可能 只是低分数的侧面。逐像素平均把这些值混在一起，峰值因此下降。后续P36 先提取点，再汇总点的位置，并单独选择分数阈值。 19 "
+        "text_length": 311,
+        "top": "P35 结果：直接平均窄峰会降低检出\n对照19\n对照1\n全层19\n全层1\n0\n20\n40\n60\n80\n全部核召回率（%）\n单图原解码\n分数图平均\nlogit 图平均\n分数图平均仅匹配约9% 到15% 的开发核，精度约95% 到96%；log",
+        "bottom": "2，平均后约0.488。\n从操作中得到的解释\n不同图的峰顶位于相邻像素。同一像素在一张图中是峰顶，在另一张图中可能\n只是低分数的侧面。逐像素平均把这些值混在一起，峰值因此下降。后续P36\n先提取点，再汇总点的位置，并单独选择分数阈值。\n19",
+        "outside_page": 0
       },
       {
         "page": 20,
-        "text_length": 427,
-        "top": "P36：分开选择阈值和汇总位置 做了什么 扩展到P22 与P15 的8 个冻结检测器。固定抽取240 张训练图像、全部522 张 开发图像；每张图像生成16 种对齐，分别采用白色填充和镜像填充。镜像填充 用边缘内容的反射补上空出部",
-        "bottom": "训练图像原对齐近乎完美的检出主导规则。 一个候选点的“支持数”是有多少种有效对齐在附近给出了点。靠近边缘时，一 些对齐无法观察该位置，支持要求按有效对齐比例计算。 20 "
+        "text_length": 426,
+        "top": "P36：分开选择阈值和汇总位置\n做了什么\n扩展到P22 与P15 的8 个冻结检测器。固定抽取240 张训练图像、全部522 张\n开发图像；每张图像生成16 种对齐，分别采用白色填充和镜像填充。镜像填充\n用边缘内容的反射补上空出部分。保存所",
+        "bottom": "对齐的规则。所有规则先写入磁盘，再读取开\n发结果。原对齐不参与选择，避免训练图像原对齐近乎完美的检出主导规则。\n一个候选点的“支持数”是有多少种有效对齐在附近给出了点。靠近边缘时，一\n些对齐无法观察该位置，支持要求按有效对齐比例计算。\n20",
+        "outside_page": 0
       },
       {
         "page": 21,
-        "text_length": 366,
-        "top": "P36 的阈值结果：平移模型的大量点分数偏低 种子19 种子1 0 50 100 44 44 101 99 内部死亡核匹配数（总数145） 原阈值0.5 训练选择0.2 两个平移模型都在训练图像上选择了0.2。开发核匹配数从4,7",
-        "bottom": "原阈值0.5 训练选择0.2 接纳低分数点扩大覆盖，同时精度从约86% 降到约66%。因此下一步要研究哪 些新增点是真正漏检核的中心，哪些是背景、偏离或重复预测。 21 "
+        "text_length": 353,
+        "top": "P36 的阈值结果：平移模型的大量点分数偏低\n种子19\n种子1\n0\n50\n100\n44\n44\n101\n99\n内部死亡核匹配数（总数145）\n原阈值0.5\n训练选择0.2\n两个平移模型都在训练图像上选择了0.2。开发核匹配数从4,771、4,",
+        "bottom": "子1\n0\n20\n40\n60\n80\n100\n86.6\n86.4\n66\n66.5\n预测点精度（%）\n原阈值0.5\n训练选择0.2\n接纳低分数点扩大覆盖，同时精度从约86% 降到约66%。后续分析进一步区分\n了新增匹配、位置偏移和重复预测。\n21",
+        "outside_page": 0
       },
       {
         "page": 22,
-        "text_length": 438,
-        "top": "如何理解低分数：精确像素监督与中心容差 当前训练损失把标注中心的一个像素设为正样本，中心周围仍是负样本，只是 惩罚较轻。评估则允许预测在中心3 像素以内。模型学习时需要决定具体哪一 个像素是中心；评估接受一个小范围内的位置。 用一",
-        "bottom": " 可能满足评估容差。实测依据是P36 接纳0.2 后大量核被匹配、平移模型的位 置变化更小。具体的分数变化来自训练、表征和损失的哪些部分，是后续独立 对照的问题。 22 "
+        "text_length": 423,
+        "top": "如何理解低分数：精确像素监督与中心容差\n当前训练损失把标注中心的一个像素设为正样本，中心周围仍是负样本，只是\n惩罚较轻。评估则允许预测在中心3 像素以内。模型学习时需要决定具体哪一\n个像素是中心；评估接受一个小范围内的位置。\n用一个简化理论",
+        "bottom": "\n0.195\n40.0%\n标准差是位置分散程度，表中为理论设定。一个峰分数低于0.5 时，它的位置仍\n可能满足评估容差。实测依据是P36 接纳0.2 后大量核被匹配、平移模型的位\n置变化更小。这些结果展示了低分数候选对匹配数量的影响。\n22",
+        "outside_page": 0
       },
       {
         "page": 23,
-        "text_length": 382,
-        "top": "P36 位置汇总：找回的核与移动丢失的核 种子19 种子1 0 50 100 85 84 99 89 全层模型内部死亡核匹配数 原解码 位置汇总 全层种子19 汇总新增1,163 个匹配、丢失871 个，净增292；种子1 新增1",
-        "bottom": "提点再汇总位置，保留了分数图直接平均时被削弱的峰。平移模型低阈值单 图的召回更高，高阈值位置汇总的精度更高；这个实测取舍推动P38 把低分数 接纳与候选筛选结合。 23 "
+        "text_length": 381,
+        "top": "P36 位置汇总：找回的核与移动丢失的核\n种子19\n种子1\n0\n50\n100\n85\n84\n99\n89\n全层模型内部死亡核匹配数\n原解码\n位置汇总\n全层种子19 汇总新增1,163 个匹配、丢失871 个，净增292；种子1 新增1,096、",
+        "bottom": "一种有效对齐支持的规则；全层模型则\n要求5 或6 种对齐。\n研究意义\n先提点再汇总位置，保留了分数图直接平均时被削弱的峰。平移模型低阈值单\n图的召回更高，高阈值位置汇总的精度更高；这个实测取舍推动P38 把低分数\n接纳与候选筛选结合。\n23",
+        "outside_page": 0
       },
       {
         "page": 24,
-        "text_length": 373,
-        "top": "乳腺图像178：位置与分数的逐核解释 找回：上皮核对象23 中心(71,38)，原对齐3 像素内的最高峰分数为0.202。0.5 和选定的0.3 都会删 除这个峰。4 种平移对齐能匹配这颗核，汇总位置为(69.33,38.33)，",
-        "bottom": "找回 3 0.926 2.97 像素 保持匹配 两个例子分别说明：一个对齐方式下的分数与其他方式下的可用候选需要分别 记录；位置汇总应同时报告实际坐标和支持次数。 24 "
+        "text_length": 372,
+        "top": "乳腺图像178：位置与分数的逐核解释\n找回：上皮核对象23\n中心(71,38)，原对齐3 像素内的最高峰分数为0.202。0.5 和选定的0.3 都会删\n除这个峰。4 种平移对齐能匹配这颗核，汇总位置为(69.33,38.33)，距标注1.",
+        "bottom": "。\n对象\n原峰分数\n汇总距中心\n结果\n23\n0.202\n1.70 像素\n找回\n3\n0.926\n2.97 像素\n保持匹配\n两个例子分别说明：一个对齐方式下的分数与其他方式下的可用候选需要分别\n记录；位置汇总应同时报告实际坐标和支持次数。\n24",
+        "outside_page": 0
       },
       {
         "page": 25,
-        "text_length": 371,
-        "top": "结肠图像1482：分数不足与持续漏检的差别 死亡核7：已有合适位置，分数略低 中心(141,65)，面积504 像素。原对齐3 像素内最高峰分数0.486，低于0.5，高 于训练选择的0.2。下调阈值找回该核；12 种平移对齐也能",
-        "bottom": "比对象51 更小。平移模型原分数为0.575，汇总 距中心1.11 像素，可以匹配；全层模型漏检。图中小核的外观与相邻结构并不 相同，面积只是描述困难的一项特征。 25 "
+        "text_length": 348,
+        "top": "结肠图像1482：分数不足与持续漏检的差别\n死亡核7：已有合适位置，分数略低\n中心(141,65)，面积504 像素。原对齐3 像素内最高峰分数0.486，低于0.5，高\n于训练选择的0.2。下调阈值找回该核；12 种平移对齐也能匹配，位置",
+        "bottom": "的候选中\n没有找到该核的中心。\n死亡核55：更小的核仍可以找到\n中心(153,35)，面积57 像素，比对象51 更小。平移模型原分数为0.575，汇总\n距中心1.11 像素，可以匹配；全层模型漏检。图中小核的外观也与相邻结构不\n同。\n25",
+        "outside_page": 0
       },
       {
         "page": 26,
-        "text_length": 320,
-        "top": "D37：用保存点解释每颗核的结局 做了什么 重放P36 保存的全部预测点，在8 个模型、240 张训练和522 张开发图像上重现 原解码、阈值解码和位置汇总。再按固定顺序把每个标注核分到以下唯一一类。 类别 具体含义 1 原来匹配",
-        "bottom": "顺序让类别互不重叠；降低阈值会改变相邻核的分配，也按这一顺序处理。标 注用于解释点的可用性。该诊断复用保存记录，56.47 秒完成，固定图像与逐核 坐标一起保存。 26 "
+        "text_length": 319,
+        "top": "D37：用保存点解释每颗核的结局\n做了什么\n重放P36 保存的全部预测点，在8 个模型、240 张训练和522 张开发图像上重现\n原解码、阈值解码和位置汇总。再按固定顺序把每个标注核分到以下唯一一类。\n类别\n具体含义\n1 原来匹配\n原对齐、",
+        "bottom": "分配给另一核\n5 无近中心保存点\n所有对齐在0.1 下均无3 像素内点\n顺序让类别互不重叠；降低阈值会改变相邻核的分配，也按这一顺序处理。标\n注用于解释点的可用性。该诊断复用保存记录，56.47 秒完成，固定图像与逐核\n坐标一起保存。\n26",
+        "outside_page": 0
       },
       {
         "page": 27,
-        "text_length": 398,
-        "top": "D37 结果：两类模型的主要漏检来源不同 全层19 全层1 平移19 平移1 0 1,000 2,000 3,000 4,000 5,000 原漏检核数 换对齐可匹配 仅低分数匹配 无近中心保存点 白色填充、全部12,250 个开",
-        "bottom": "持和位置离散程 度来筛选低分数候选。 第5 类按“分数至少0.1、距中心不超过3 像素”的实际记录条件定义。远处的 核内点和更低分数响应另属需要进一步测量的信息。 27 "
+        "text_length": 397,
+        "top": "D37 结果：两类模型的主要漏检来源不同\n全层19\n全层1\n平移19\n平移1\n0\n1,000\n2,000\n3,000\n4,000\n5,000\n原漏检核数\n换对齐可匹配\n仅低分数匹配\n无近中心保存点\n白色填充、全部12,250 个开发核。全层",
+        "bottom": "获得候选。两\n个种子重复了这一差异，因此P38 选择同时使用分数、位置支持和位置离散程\n度来筛选低分数候选。\n第5 类按“分数至少0.1、距中心不超过3 像素”的实际记录条件定义。远处的\n核内点和更低分数响应另属需要进一步测量的信息。\n27",
+        "outside_page": 0
       },
       {
         "page": 28,
-        "text_length": 390,
-        "top": "P38：把低分数点组成候选，再学习质量 问题与对照 P36 的低阈值单图找到了更多核，高阈值汇总给出更高精度。P38 接纳已有记录 中≥0.1 的点，比较“仅按支持数筛选”和“学习六项特征的质量评分”。两者 使用完全相同的候选组，",
-        "bottom": " 检测器权重与保存点保持冻结，P38 只训练很小的候选评分模型。SLURM CPU 作业55918618 已在291 秒内完成，8 个模型和8 张固定图保存完毕。 28 "
+        "text_length": 389,
+        "top": "P38：把低分数点组成候选，再学习质量\n问题与对照\nP36 的低阈值单图找到了更多核，高阈值汇总给出更高精度。P38 接纳已有记录\n中≥0.1 的点，比较“仅按支持数筛选”和“学习六项特征的质量评分”。两者\n使用完全相同的候选组，因此可以单",
+        "bottom": "候选组→支持数筛选/ 学习质量筛选\n筛选后重新一对一匹配，记录新增与丢失\n检测器权重与保存点保持冻结，P38 只训练很小的候选评分模型。SLURM CPU\n作业55918618 已在291 秒内完成，8 个模型和8 张固定图保存完毕。\n28",
+        "outside_page": 0
       },
       {
         "page": 29,
-        "text_length": 364,
-        "top": "P38：质量评分输入的六个量 输入 直白解释 最高分数的logit 组内最强原检测分数，经log(p/(1−p)) 转 换 平均分数的logit 组内平均原分数的同样转换 支持比例 给出候选的对齐数÷ 有效对齐数 位置离散程度 各",
-        "bottom": "过大权 重。 原检测分数回答“这里像不像中心”；质量分回答“这样的候选组在训练记录中 是否能匹配核”。两者来自不同模型。质量模型应用时仅读取保存点的数值与坐 标。 29 "
+        "text_length": 363,
+        "top": "P38：质量评分输入的六个量\n输入\n直白解释\n最高分数的logit\n组内最强原检测分数，经log(p/(1−p)) 转\n换\n平均分数的logit\n组内平均原分数的同样转换\n支持比例\n给出候选的对齐数÷ 有效对齐数\n位置离散程度\n各点到组平均",
+        "bottom": "按训练\n子集均值与标准差归一化特征；系数使用固定强度1 的平方惩罚，降低过大权\n重。\n原检测分数回答“这里像不像中心”；质量分回答“这样的候选组在训练记录中\n是否能匹配核”。两者来自不同模型。质量模型应用时仅读取保存点的数值与坐\n标。\n29",
+        "outside_page": 0
       },
       {
         "page": 30,
-        "text_length": 430,
-        "top": "P38：如何学习与选择，怎样比较收益 将P36 的240 张训练图像按固定图像编号哈希分成两组，各120 张。哈希把编 号转换为固定排序键，因此同一编号始终得到相同分组。第一组学习逻辑回归， 第二组选择筛选规则。支持数尝试1/15",
-        "bottom": "筛选、支持数筛选、原解码、P36 阈值和P36 汇 总。 这套比较分别回答：低分数候选是否有用、学习质量是否优于支持数、训练方 式是否在相同筛选下提高死亡核检出。 30 "
+        "text_length": 429,
+        "top": "P38：如何学习与选择，怎样比较收益\n将P36 的240 张训练图像按固定图像编号哈希分成两组，各120 张。哈希把编\n号转换为固定排序键，因此同一编号始终得到相同分组。第一组学习逻辑回归，\n第二组选择筛选规则。支持数尝试1/15 到15/",
+        "bottom": "模型与自身P15 对照，两者都使用同样的质\n量筛选；还比较每个模型的质量筛选、支持数筛选、原解码、P36 阈值和P36 汇\n总。\n这套比较分别回答：低分数候选是否有用、学习质量是否优于支持数、训练方\n式是否在相同筛选下提高死亡核检出。\n30",
+        "outside_page": 0
       },
       {
         "page": 31,
-        "text_length": 348,
-        "top": "P38 结果：平移模型的额外点有所减少 种子19 种子1 0 1,000 2,000 3,000 4,000 5,000 3,714 3,789 3,038 3,412 额外预测点数 只看支持数 学习质量 相对同一候选组的支持数筛",
-        "bottom": " 预测点精度（%） 只看支持数 学习质量 质量学习减少了一部分额外候选，种子19 同时损失真实核。报告另与使用同样 校准的对照比较，检验检测器训练本身带来的差异。 31 "
+        "text_length": 347,
+        "top": "P38 结果：平移模型的额外点有所减少\n种子19\n种子1\n0\n1,000\n2,000\n3,000\n4,000\n5,000\n3,714\n3,789\n3,038\n3,412\n额外预测点数\n只看支持数\n学习质量\n相对同一候选组的支持数筛选，种子1",
+        "bottom": "\n0\n20\n40\n60\n80\n100\n68.2\n67.9\n72\n70.2\n预测点精度（%）\n只看支持数\n学习质量\n质量学习减少了一部分额外候选，种子19 同时损失真实核。报告另与使用同样\n校准的对照比较，检验检测器训练本身带来的差异。\n31",
+        "outside_page": 0
       },
       {
         "page": 32,
-        "text_length": 397,
-        "top": "P38 结果：相同质量筛选下的成对比较 种子19 种子1 0 50 100 86 85 98 99 内部死亡核匹配数（总数145） P15 自身对照 平移训练 质量筛选下，平移模型相对自身对照多匹配12、14 个内部死亡核，召回提",
-        "bottom": "时新增984、175 个 额外点。精度从75.86%、73.48% 变为70.58%、72.61%。相同六项特征的筛选 收益依赖检测器，支持数是有价值的简单对照。 32 "
+        "text_length": 396,
+        "top": "P38 结果：相同质量筛选下的成对比较\n种子19\n种子1\n0\n50\n100\n86\n85\n98\n99\n内部死亡核匹配数（总数145）\nP15 自身对照\n平移训练\n质量筛选下，平移模型相对自身对照多匹配12、14 个内部死亡核，召回提高\n8.2",
+        "bottom": "层模型的结果\n相对支持数筛选，全层质量筛选新增489、117 个匹配，同时新增984、175 个\n额外点。精度从75.86%、73.48% 变为70.58%、72.61%。相同六项特征的筛选\n收益依赖检测器，支持数是有价值的简单对照。\n32",
+        "outside_page": 0
       },
       {
         "page": 33,
-        "text_length": 406,
-        "top": "P38 结肠图像：两个正确候选，一保留一删除 保留：死亡核7 中心(141,65)。低分数归组后，最近组得到15/15 个对齐支持，质量分为0.91579， 距标注中心1.89 像素。选定质量阈值为0.5，候选保留并匹配。 删除：",
-        "bottom": " 两个误差单位均为像素。质量分与原检测分数不同；质量阈值是在训练图像上 选出的。对象51 仍漏检，最近候选组中心距它20.14 像素，适当的近中心候选 仍待产生。 33 "
+        "text_length": 405,
+        "top": "P38 结肠图像：两个正确候选，一保留一删除\n保留：死亡核7\n中心(141,65)。低分数归组后，最近组得到15/15 个对齐支持，质量分为0.91579，\n距标注中心1.89 像素。选定质量阈值为0.5，候选保留并匹配。\n删除：死亡核10",
+        "bottom": "579\n1.89\n匹配\n10\n11/15\n0.30811\n1.69\n删除\n两个误差单位均为像素。质量分与原检测分数不同；质量阈值是在训练图像上\n选出的。对象51 仍漏检，最近候选组中心距它20.14 像素，适当的近中心候选\n仍待产生。\n33",
+        "outside_page": 0
       },
       {
         "page": 34,
-        "text_length": 344,
-        "top": "P38 固定对象：保留原预测的研究依据 肺核78：准确但支持较少 中心(222,125)，面积78 像素，原解码已匹配。新候选组距中心只有0.25 像素， 得到4 个对齐支持，质量分0.19840。支持数和质量两种新规则都删除该核",
-        "bottom": "选组替换全部原预测时，既能补回新核，也会删除原来正确的核。下一步应 把“保护可信原预测”与“评价补充候选的新增价值”分别建模，并同时比较 每个点组自身的匹配质量。 34 "
+        "text_length": 319,
+        "top": "P38 固定对象：保留原预测的研究依据\n肺核78：准确但支持较少\n中心(222,125)，面积78 像素，原解码已匹配。新候选组距中心只有0.25 像素，\n得到4 个对齐支持，质量分0.19840。支持数和质量两种新规则都删除该核。位\n置精",
+        "bottom": "齐支持，质量分0.39413，高于全层所选阈值0.35。要求9 个支持的规则删除它，\n质量规则保留并匹配。\n研究意义\n候选组替换全部原预测时，既能补回新核，也会删除原来正确的核。后续补点\n实验因此保留原预测，再比较补充候选的新增匹配。\n34",
+        "outside_page": 0
       },
       {
         "page": 35,
-        "text_length": 552,
-        "top": "逐步解冻：两条固定训练日程 解冻是允许预训练编码器的参数在训练中更新；冻结层继续参与计算，但参数 保持原值。预测头把图像特征转成中心分数图。两组前25 轮都只训练预测头； 一次解冻从第26 轮训练全部24 层，逐步方案按下表增加可",
-        "bottom": "这个比较测量整套解冻日程的效果：前层的更新次数、开始更新时的学习率和 优化器历史都随日程变化。最终比较使用第130 轮模型、0.5 分数阈值与三像素 一对一匹配。 35 "
+        "text_length": 551,
+        "top": "逐步解冻：两条固定训练日程\n解冻是允许预训练编码器的参数在训练中更新；冻结层继续参与计算，但参数\n保持原值。预测头把图像特征转成中心分数图。两组前25 轮都只训练预测头；\n一次解冻从第26 轮训练全部24 层，逐步方案按下表增加可训练层。\n",
+        "bottom": "重启。中心损失强化较难预测的精确中心，按有效批次中的标注核数\n归一化。\n这个比较测量整套解冻日程的效果：前层的更新次数、开始更新时的学习率和\n优化器历史都随日程变化。最终比较使用第130 轮模型、0.5 分数阈值与三像素\n一对一匹配。\n35",
+        "outside_page": 0
       },
       {
         "page": 36,
-        "text_length": 755,
-        "top": "逐步解冻：完整成对结果 以下比较一次解冻和逐步解冻。表格中的19 与1 表示两次独立训练使用的随机 种子。 方案 匹配 额外点 召回% 精度% 死亡核 训练召回% 一次／19 7593 2930 61.98 72.16 70/14",
-        "bottom": "其余图像净减少4 个，总体 增加6 个。种子19 在宫颈1756 增加4 个，在食管2076 减少4 个。阳性图像数 量有限，死亡核的组织模式需要在新数据上确认。 36 "
+        "text_length": 748,
+        "top": "逐步解冻：完整成对结果\n以下比较一次解冻和逐步解冻。表格中的19 与1 表示两次独立训练使用的随机\n种子。\n方案\n匹配\n额外点\n召回%\n精度%\n死亡核\n训练召回%\n一次／19\n7593\n2930\n61.98\n72.16\n70/145\n98.",
+        "bottom": "胃\n1\n0\n2587\n子宫\n1\n0\n种子1 在两张结肠图像共增加10 个死亡核匹配，在其余图像净减少4 个，总体\n增加6 个。种子19 在宫颈1756 增加4 个，在食管2076 减少4 个。这些死亡核\n分布在11 张开发评估图像中。\n36",
+        "outside_page": 0
       },
       {
         "page": 37,
-        "text_length": 267,
-        "top": "逐步解冻：检出率与精度在两个种子中同步下降 种子19 种子1 0 20 40 60 80 61.98 61.37 58.07 58.54 开发评估召回率（%） 一次解冻 逐步解冻 种子19 种子1 0 20 40 60 80 72",
-        "bottom": "径为3 像素，分数阈值为0.5。 召回率下降3.92 ／2.83 个百分点，精度下降2.73 ／2.76 个百分点。对照和实 验各自来自本次第130 轮最后模型。 37 "
+        "text_length": 266,
+        "top": "逐步解冻：检出率与精度在两个种子中同步下降\n种子19\n种子1\n0\n20\n40\n60\n80\n61.98\n61.37\n58.07\n58.54\n开发评估召回率（%）\n一次解冻\n逐步解冻\n种子19\n种子1\n0\n20\n40\n60\n80\n72.16\n7",
+        "bottom": "一次解冻\n逐步解冻\n全部522 张开发图像，12250 个标注核；匹配半径为3 像素，分数阈值为0.5。\n召回率下降3.92 ／2.83 个百分点，精度下降2.73 ／2.76 个百分点。对照和实\n验各自来自本次第130 轮最后模型。\n37",
+        "outside_page": 0
       },
       {
         "page": 38,
-        "text_length": 466,
-        "top": "解冻日程同时改变适配时长与学习率 层 一次解冻轮数／更新 逐步轮数／更新 学习率累积比 0-11 105 / 14070 50 / 6700 21.25% 12-19 105 / 14070 80 / 10720 56.25% 2",
-        "bottom": "的一次／逐步解冻为1.11 ／1.34 小时，种子1 为1.33 ／ 1.49 小时。共享负载、保存与评估时间各有差异，控制速度比较需要固定设备 负载与计时边界。 38 "
+        "text_length": 446,
+        "top": "解冻日程同时改变适配时长与学习率\n层\n一次解冻轮数／更新\n逐步轮数／更新\n学习率累积比\n0-11\n105 / 14070\n50 / 6700\n21.25%\n12-19\n105 / 14070\n80 / 10720\n56.25%\n20-23\n",
+        "bottom": "110 120 130 140\n0\n1\n2\n3\n训练轮次\n训练损失\n一次解冻\n逐步解冻\n纯训练时长：种子19 的一次／逐步解冻为1.11 ／1.34 小时，种子1 为1.33 ／\n1.49 小时。这些时间记录来自共享设备上的各次训练。\n38",
+        "outside_page": 0
       },
       {
         "page": 39,
-        "text_length": 408,
-        "top": "结肠776：同一固定图像中的新增与丢失 图像776（结肠）：一次／逐步解冻，种子19 保留原图中的标记：绿色为匹配，红色为漏检，橙色为未匹配预测点。以下坐 标均按原始256 像素图像的（行，列）表示。表内距离是标注中心到该方法最 ",
-        "bottom": "有近点消失；炎症核对象3 则越过三像素匹配边界。这张图像同 时包含预测响应和位置变化。这里用保存坐标逐核追踪变化；后续分数图证据 可进一步解释点产生或消失的过程。 39 "
+        "text_length": 385,
+        "top": "结肠776：同一固定图像中的新增与丢失\n图像776（结肠）：一次／逐步解冻，种子19\n保留原图中的标记：绿色为匹配，红色为漏检，橙色为未匹配预测点。以下坐\n标均按原始256 像素图像的（行，列）表示。表内距离是标注中心到该方法最\n近保留点的",
+        "bottom": "2.24\n3.61\n丢失匹配\n两个新增死亡核在一次解冻方案中附近没有预测点，逐步方案在中心附近给出\n点。对象10 原有近点消失；炎症核对象3 则越过三像素匹配边界。这张图像同\n时包含预测响应和位置变化。这里用保存坐标逐核追踪这些变化。\n39",
+        "outside_page": 0
       },
       {
         "page": 40,
-        "text_length": 100,
-        "top": "结肠776：种子1 的独立对照 图像776（结肠）：一次／逐步解冻，种子1 种子1 在这张图像的内部死亡核匹配由0 增加到4。两个种子的具体对象变化 不同，整体日程结论需要结合全部图像与种子。 40 ",
-        "bottom": " 图像776（结肠）：一次／逐步解冻，种子1 种子1 在这张图像的内部死亡核匹配由0 增加到4。两个种子的具体对象变化 不同，整体日程结论需要结合全部图像与种子。 40 "
+        "text_length": 96,
+        "top": "结肠776：种子1 的独立对照\n图像776（结肠）：一次／逐步解冻，种子1\n种子1 在这张图像的内部死亡核匹配由0 增加到4。两个种子的具体对象变化\n不同，整体结果见全部开发图像的汇总。\n40",
+        "bottom": "结肠776：种子1 的独立对照\n图像776（结肠）：一次／逐步解冻，种子1\n种子1 在这张图像的内部死亡核匹配由0 增加到4。两个种子的具体对象变化\n不同，整体结果见全部开发图像的汇总。\n40",
+        "outside_page": 0
       },
       {
         "page": 41,
-        "text_length": 281,
-        "top": "肺组织1037：位置偏移与附近没有预测点 图像1037（肺组织）：一次／逐步解冻，种子19 对象 中心 一次距离 逐步距离 79, 死亡核 (244,221) 12.08 2.83 63, 死亡核 (67,158) 1.00 19",
-        "bottom": "，最近保留点距离已接近20 像素。结缔组织 核对象35 仍有近点，但超过固定半径。这些实测距离提示，预测分数形成与中 心定位应分别诊断；具体形态原因仍需额外证据。 41 "
+        "text_length": 280,
+        "top": "肺组织1037：位置偏移与附近没有预测点\n图像1037（肺组织）：一次／逐步解冻，种子19\n对象\n中心\n一次距离\n逐步距离\n79, 死亡核\n(244,221)\n12.08\n2.83\n63, 死亡核\n(67,158)\n1.00\n19.80\n7",
+        "bottom": ",196)\n3.00\n4.00\n死亡核79 新增匹配；63 与71 丢失，最近保留点距离已接近20 像素。结缔组织\n核对象35 仍有近点，但超过固定半径。这些实测距离提示，预测分数形成与中\n心定位应分别诊断；具体形态原因仍需额外证据。\n41",
+        "outside_page": 0
       },
       {
         "page": 42,
-        "text_length": 109,
-        "top": "肺组织1037：种子1 的独立对照 图像1037（肺组织）：一次／逐步解冻，种子1 种子1 两个方案的内部死亡核匹配均为12 个，但整张图像的其他类别匹配仍有 丢失。按类别和具体对象追踪能够补充单一死亡核端点。 42 ",
-        "bottom": "（肺组织）：一次／逐步解冻，种子1 种子1 两个方案的内部死亡核匹配均为12 个，但整张图像的其他类别匹配仍有 丢失。按类别和具体对象追踪能够补充单一死亡核端点。 42 "
+        "text_length": 108,
+        "top": "肺组织1037：种子1 的独立对照\n图像1037（肺组织）：一次／逐步解冻，种子1\n种子1 两个方案的内部死亡核匹配均为12 个，但整张图像的其他类别匹配仍有\n丢失。按类别和具体对象追踪能够补充单一死亡核端点。\n42",
+        "bottom": "肺组织1037：种子1 的独立对照\n图像1037（肺组织）：一次／逐步解冻，种子1\n种子1 两个方案的内部死亡核匹配均为12 个，但整张图像的其他类别匹配仍有\n丢失。按类别和具体对象追踪能够补充单一死亡核端点。\n42",
+        "outside_page": 0
       },
       {
         "page": 43,
-        "text_length": 553,
-        "top": "补点诊断：怎样学习和选择新增候选 这项诊断复用八个已完成检测器的保存预测点：后12 层对照与全24 层模型， 以及随机平移训练实验的对照与平移模型，每类两个种子。120 张训练图像用 于学习评分，另120 张用于选阈值；规则保存后",
-        "bottom": "是候选自身能否匹配。 选择时在合并精度至少75% 或80% 的条件下最大化F1；F1 综合精度与召回率。 主要分析使用4 像素排重距离，并保留3 像素敏感性对照。 43 "
+        "text_length": 552,
+        "top": "补点诊断：怎样学习和选择新增候选\n这项诊断复用八个已完成检测器的保存预测点：后12 层对照与全24 层模型，\n以及随机平移训练实验的对照与平移模型，每类两个种子。120 张训练图像用\n于学习评分，另120 张用于选阈值；规则保存后，再读取5",
+        "bottom": "收益的学习目标是补充\n候选能否与原先漏检的核形成唯一匹配；质量评分的目标是候选自身能否匹配。\n选择时在合并精度至少75% 或80% 的条件下最大化F1；F1 综合精度与召回率。\n主要分析使用4 像素排重距离，并保留3 像素敏感性对照。\n43",
+        "outside_page": 0
       },
       {
         "page": 44,
-        "text_length": 427,
-        "top": "额外点诊断：未匹配预测点的位置分解 额外点诊断重放保存的多对齐实验点记录；此前全层实验表使用其原始保存评 估。这两套数值来源分别保留出处。 模型 额外点 未匹配核内 已匹配核内 标注外 全层／19 2966 1796 14 115",
-        "bottom": "量化的重复预测现象，应与标注外响应 分别处理。 掩膜归属仅使用真实标注进行诊断；推理时没有应用标注掩膜筛选。分析保持 原中心定义、唯一匹配规则和八个检测器的身份。 44 "
+        "text_length": 408,
+        "top": "额外点诊断：未匹配预测点的位置分解\n额外点诊断重放保存的多对齐实验点记录；此前全层实验表使用其原始保存评\n估。这两套数值来源分别保留出处。\n模型\n额外点\n未匹配核内\n已匹配核内\n标注外\n全层／19\n2966\n1796\n14\n1156\n全层／",
+        "bottom": "的重复点增加：594 ／472\n个，对照原预测为14 ／15 个。这是可量化的重复预测现象，应与标注外响应\n分别处理。\n掩膜归属仅使用真实标注进行诊断；推理时没有应用标注掩膜筛选。分析保持\n原中心定义、唯一匹配规则和八个检测器的身份。\n44",
+        "outside_page": 0
       },
       {
         "page": 45,
-        "text_length": 314,
-        "top": "未匹配点：多数落在尚未匹配的标注核内 全层19 全层1 平移19 平移1 0 500 1,000 1,500 2,000 1,796 1,714 501 495 1,156 1,142 239 230 预测点数 未匹配核内 标注区",
-        "bottom": "中，未匹配点落在尚未匹配核内的比例为59.7%–68.3%。核内 归属由人工标注掩膜计算；掩膜是逐像素给出的核区域，仅用于诊断。预测规 则本身使用保存点及其分数。 45 "
+        "text_length": 301,
+        "top": "未匹配点：多数落在尚未匹配的标注核内\n全层19\n全层1\n平移19\n平移1\n0\n500\n1,000\n1,500\n2,000\n1,796\n1,714\n501\n495\n1,156\n1,142\n239\n230\n预测点数\n未匹配核内\n标注区域外\n统计",
+        "bottom": "测点、但未满足中心匹配\n条件；橙柱表示标注区域外的预测。\n所有八个检测器中，未匹配点落在尚未匹配核内的比例为59.7%–68.3%。核内\n归属由人工标注掩膜计算；掩膜是逐像素给出的核区域，仅用于诊断。预测规\n则本身使用保存点及其分数。\n45",
+        "outside_page": 0
       },
       {
         "page": 46,
-        "text_length": 480,
-        "top": "排序能力保留，但分数可靠性发生变化 模型 训练AUC 评估AUC 高分组选择集召回% 高分组评估% 全层／19 0.883 0.863 97.67 92.13 全层／1 0.886 0.861 98.35 92.64 平移／19 ",
-        "bottom": "精确中心匹配：不少高分数组位于核内，其代表位 置却不满足中心条件。排序指标与分数箱内的实际匹配率回答不同问题：前者 说明谁排在前面，后者说明给定分数实际有多可靠。 46 "
+        "text_length": 479,
+        "top": "排序能力保留，但分数可靠性发生变化\n模型\n训练AUC\n评估AUC\n高分组选择集召回%\n高分组评估%\n全层／19\n0.883\n0.863\n97.67\n92.13\n全层／1\n0.886\n0.861\n98.35\n92.64\n平移／19\n0.931",
+        "bottom": "注核掩膜内的比例为96.25%–96.36%。\n这进一步分开了核的存在与精确中心匹配：不少高分数组位于核内，其代表位\n置却不满足中心条件。排序指标与分数箱内的实际匹配率回答不同问题：前者\n说明谁排在前面，后者说明给定分数实际有多可靠。\n46",
+        "outside_page": 0
       },
       {
         "page": 47,
-        "text_length": 585,
-        "top": "保留已有匹配后的检出率与精度 模型 新增点 新增匹配 丢失 死亡核+ 精度% 平移／19 5517 3125 0 53 71.60 平移／1 6308 3475 0 54 69.41 全层／19 0 0 0 0 72.90 全层／",
-        "bottom": "要提高新增点的有效匹配 比例。原精度已低于75% 的模型，在全部保留的情况下再加入精度低于75% 的 候选，无法跨过这条线。剩余差距需要位置改善或独立的拒绝依据。 47 "
+        "text_length": 527,
+        "top": "保留已有匹配后的检出率与精度\n模型\n新增点\n新增匹配\n丢失\n死亡核+\n精度%\n平移／19\n5517\n3125\n0\n53\n71.60\n平移／1\n6308\n3475\n0\n54\n69.41\n全层／19\n0\n0\n0\n0\n72.90\n全层／1\n0\n0",
+        "bottom": " 个匹配\n的余量；新增候选消耗1012.75，最终缺375 个。种子1 最终缺649.75 个。计算\n采用已冻结规则的实际预测点和匹配数。\n保留原预测使已有匹配的丢失降到零。新增点的有效匹配比例低于原预测精度，\n因此合并后的精度下降。\n47",
+        "outside_page": 0
       },
       {
         "page": 48,
-        "text_length": 267,
-        "top": "新增点的匹配比例决定合并后的精度 种子19 种子1 0 20 40 60 80 100 86.57 86.38 56.64 55.09 71.6 69.41 比例（%） 原预测精度 新增点匹配比例 合并精度 种子新增点新增匹配新增",
-        "bottom": "80% 与4 像素排重。新增 点匹配比例是新增匹配数除以新增点数。它低于原预测精度，所以全部保留原 预测后，整体精度仍下降。训练选择规则固定后才用于开发评估图像。 48 "
+        "text_length": 266,
+        "top": "新增点的匹配比例决定合并后的精度\n种子19\n种子1\n0\n20\n40\n60\n80\n100\n86.57\n86.38\n56.64\n55.09\n71.6\n69.41\n比例（%）\n原预测精度\n新增点匹配比例\n合并精度\n种子新增点新增匹配新增死亡核原匹",
+        "bottom": "08\n3475\n54\n0\n这两组使用七特征新增收益评分、训练选择精度要求80% 与4 像素排重。新增\n点匹配比例是新增匹配数除以新增点数。它低于原预测精度，所以全部保留原\n预测后，整体精度仍下降。训练选择规则固定后才用于开发评估图像。\n48",
+        "outside_page": 0
       },
       {
         "page": 49,
-        "text_length": 217,
-        "top": "固定对象对照解释保留策略的作用 结肠1482 局部：原预测／质量筛选替换 保留并按支持数补点／保留并按新增收益补点 结肠对象10 中心为（81，44），原最近点距离47.71 像素；替换后仍漏检，距 离15.87 像素；保留并按支",
-        "bottom": "七特征新增收益规 则仍漏检。对象7（141，65）被三个候选方法找回，对象51（145，86）始终漏 检。这些结果同时展示了可保留的已有检测与尚未恢复的候选价值。 49 "
+        "text_length": 216,
+        "top": "固定对象对照解释保留策略的作用\n结肠1482 局部：原预测／质量筛选替换\n保留并按支持数补点／保留并按新增收益补点\n结肠对象10 中心为（81，44），原最近点距离47.71 像素；替换后仍漏检，距\n离15.87 像素；保留并按支持数补点在",
+        "bottom": "检，距\n离15.87 像素；保留并按支持数补点在1.69 像素处找到它，七特征新增收益规\n则仍漏检。对象7（141，65）被三个候选方法找回，对象51（145，86）始终漏\n检。这些结果同时展示了可保留的已有检测与尚未恢复的候选价值。\n49",
+        "outside_page": 0
       },
       {
         "page": 50,
-        "text_length": 158,
-        "top": "肺组织对象78：保留规则保护原有匹配 肺组织1037 对象78：原预测／替换 全层检测器中，肺组织对象78 中心为（222，125），原预测点位于标注中心；替 换方案的最近保留点距离22.72 像素。两种保留并补点规则保住了该匹配",
-        "bottom": "标注中心；替 换方案的最近保留点距离22.72 像素。两种保留并补点规则保住了该匹配。这组 对照展示原有精确定位点如何被替换规则删除，以及保留规则如何维持该匹配。 50 "
+        "text_length": 157,
+        "top": "肺组织对象78：保留规则保护原有匹配\n肺组织1037 对象78：原预测／替换\n全层检测器中，肺组织对象78 中心为（222，125），原预测点位于标注中心；替\n换方案的最近保留点距离22.72 像素。两种保留并补点规则保住了该匹配。这组\n对",
+        "bottom": "换\n全层检测器中，肺组织对象78 中心为（222，125），原预测点位于标注中心；替\n换方案的最近保留点距离22.72 像素。两种保留并补点规则保住了该匹配。这组\n对照展示原有精确定位点如何被替换规则删除，以及保留规则如何维持该匹配。\n50",
+        "outside_page": 0
       },
       {
         "page": 51,
-        "text_length": 316,
-        "top": "下一次训练对照之前需要解决的问题 逐步解冻正式训练在共同预测头预热阶段已有损失差异，最大逐轮绝对差为 0.1731 ／0.2234。图像顺序和几何／颜色增强按种子、轮次与图像编号生成； 本轮探针确认重复增强输入与目标字节完全相同。",
-        "bottom": "新后的预测头状态差异，而 初始状态与增强批次相同；确定性算法下10 次更新全部一致。这直接证明短轨 迹存在数值变异，具体算子与整轮影响仍待定位。正式配方结果保留。 51 "
+        "text_length": 291,
+        "top": "共同预热阶段的训练轨迹检查\n逐步解冻正式训练在共同预测头预热阶段已有损失差异，最大逐轮绝对差为\n0.1731 ／0.2234。图像顺序和几何／颜色增强按种子、轮次与图像编号生成；\n本轮探针确认重复增强输入与目标字节完全相同。在初始化模型和最",
+        "bottom": "后模型在切换确定性算法后给出不同前向与梯度值，说明数值模式会影响计\n算。独立四进程轨迹探针复现了默认模式第8 次更新后的预测头状态差异，而\n初始状态与增强批次相同；确定性算法下10 次更新全部一致。这表明短轨迹会\n随数值模式产生差异。\n51",
+        "outside_page": 0
       },
       {
         "page": 52,
-        "text_length": 482,
-        "top": "下一步：固定数值模式，分开存在与位置 首要工作是有界的独立进程轨迹诊断：记录完整初始状态、增强批次字节、每 次更新后的模型状态、数值模式与共享GPU 资源条件，寻找首次分歧。本轮已 完成10 次预测头更新对照；更长检查须保持固定协",
-        "bottom": "时437 秒；两次数值探针使用LM1 GPU4，峰值分配约1.30 GiB，未写入新的模型文 件。独立轨迹检查为四进程各10 次预测头更新，实际111.86 秒。 52 "
-      },
-      {
-        "page": 53,
-        "text_length": 636,
-        "top": "指标、比较条件与当前研究结论 原始组合判定要求两个随机种子均满足：内部死亡核召回率至少60%，相对自 身对照提高至少5 个百分点，成对图像重采样区间下界大于0，精度至少75%， 总体召回率和精度各下降不超过2 个百分点。逐步解冻及",
-        "bottom": " 48 张样例图保存通过；补点诊断完成八个检测器和100 个保存文件。既有6934 项数值叶复算及311 项计数验证保留，本次另核对历史实验表、图中数值和版 面。 53 "
+        "text_length": 578,
+        "top": "指标、比较条件与当前研究结论\n原始组合判定要求两个随机种子均满足：内部死亡核召回率至少60%，相对自\n身对照提高至少5 个百分点，成对图像重采样区间下界大于0，精度至少75%，\n总体召回率和精度各下降不超过2 个百分点。逐步解冻及本次全部补",
+        "bottom": "、统计JSON、固定样例图和逐核坐标随报告交付。逐步解冻四组130 轮与\n48 张样例图保存通过；补点诊断完成八个检测器和100 个保存文件。既有6934\n项数值叶复算及311 项计数验证保留，本次另核对历史实验表、图中数值和版\n面。\n52",
+        "outside_page": 0
       }
-    ],
-    "layout_flags": []
+    ]
   },
   "reader_zh": {
-    "page_count": 7,
+    "page_count": 6,
     "pages": [
       {
         "page": 1,
-        "text_length": 415,
-        "top": "中文导读：三个问题，怎样一步步分开 先看模型能否在核内给出预测，再看预测点是否落在标注中心附近，最后看新 增点是否让整体结果变好。报告中的早期实验逐步把这三个问题分开，最新实 验检查训练日程和补点策略。 随机平移训练与全层适配：模",
-        "bottom": " ／1 表示两个随机种子，依次报告两次独立训练的结果。内部死亡核指人工 标注区域不接触图像边缘的凋亡或坏死核。所有最新指标来自固定的522 张开 发图像和最后模型。 1 "
+        "text_length": 414,
+        "top": "中文导读：三个问题，怎样一步步分开\n先看模型能否在核内给出预测，再看预测点是否落在标注中心附近，最后看新\n增点是否让整体结果变好。报告中的早期实验逐步把这三个问题分开，最新实\n验检查训练日程和补点策略。\n随机平移训练与全层适配：模型学到了怎",
+        "bottom": "接纳的预测点或点\n组；“支持数”是有多少种对齐方式找到了这个点组。\n19 ／1 表示两个随机种子，依次报告两次独立训练的结果。内部死亡核指人工\n标注区域不接触图像边缘的凋亡或坏死核。所有最新指标来自固定的522 张开\n发图像和最后模型。\n1",
+        "outside_page": 0
       },
       {
         "page": 2,
-        "text_length": 415,
-        "top": "用一个算例读懂召回率、精度和新增收益 100 颗标注核中找到70 颗，模型共给出90 个点，召回率就是70%，精度是 70÷90=77.8%。另20 个点没有获得唯一匹配，称为额外点。它们可能位于核内 但离中心太远，也可能重复另一",
-        "bottom": "冻结／解冻 参数保持固定／允许在训练中更新 学习率 控制训练每次更新步幅的数值 校准 用训练数据学习分数与实际匹配比例的关系 新增收益 新增点能否找到原预测漏掉的核 2 "
+        "text_length": 411,
+        "top": "用一个算例读懂召回率、精度和新增收益\n100 颗标注核中找到70 颗，模型共给出90 个点，召回率就是70%，精度是\n70÷90=77.8%。另20 个点没有获得唯一匹配，称为额外点。它们可能位于核内\n但离中心太远，也可能重复另一点或位于标",
+        "bottom": "例如0.5\n一对一匹配\n一个核和一个点各最多配对一次，距离至多3 像素\n冻结／解冻\n参数保持固定／允许在训练中更新\n学习率\n控制训练每次更新步幅的数值\n校准\n用训练数据学习分数与实际匹配比例的关系\n新增收益\n新增点能否找到原预测漏掉的核\n2",
+        "outside_page": 0
       },
       {
         "page": 3,
-        "text_length": 332,
-        "top": "模型找到核之后，还需要把点放对 阅读导引，2026 年12 月9 日。当前最有价值的进展是：把“核内有响应”“中 心落在三像素以内”和“新增点是否值得保留”分开。逐步解冻实验已经完成， 但总体匹配下降；保存结果的额外点诊断则指出，",
-        "bottom": "找到，有些原有近点消失，还有些点只是越 过匹配边界。两个种子的全部522 张图像合并分析后，逐步解冻总体少匹配480 ／347 个核，精度各下降约2.7 个百分点。 3 "
+        "text_length": 322,
+        "top": "模型找到核之后，还需要把点放对\n阅读导引，2026 年12 月9 日。本阶段分别考察了核内响应、三像素范围内的\n中心匹配，以及新增点带来的收益。逐步解冻实验已经完成，但总体匹配下降；\n保存结果的额外点诊断则指出，许多未匹配点其实位于核内。\n",
+        "bottom": "776（结肠）：一次／逐步解冻，种子19\n这个固定样例中，有些死亡核被新找到，有些原有近点消失，还有些点只是越\n过匹配边界。两个种子的全部522 张图像合并分析后，逐步解冻总体少匹配480\n／347 个核，精度各下降约2.7 个百分点。\n3",
+        "outside_page": 0
       },
       {
         "page": 4,
-        "text_length": 446,
-        "top": "逐步解冻为什么没有带来稳定提升 这轮前25 轮只训练预测头；对照从第26 轮解冻全部24 层，逐步方案依次解冻 最后4 层、后12 层和全部24 层。前12 层直到第81 轮才开始更新，此时全局 学习率已经下降。它们获得的学习率累",
-        "bottom": " +202 1 +6 −347 +260 这里的死亡核结果来自11 张图像的145 个内部死亡核；它是固定开发实验的结 论。全部模型、原失败记录和最后检查点均保留。 4 "
+        "text_length": 391,
+        "top": "逐步解冻为什么没有带来稳定提升\n这轮前25 轮只训练预测头；对照从第26 轮解冻全部24 层，逐步方案依次解冻\n最后4 层、后12 层和全部24 层。前12 层直到第81 轮才开始更新，此时全局\n学习率已经下降。它们获得的学习率累积只有对照",
+        "bottom": "8 次更新后的首次参数分歧；固定确定性\n算法后，前10 次更新完全相同。\n种子\n死亡核变化\n总体匹配变化\n额外点变化\n19\n−2\n−480\n+202\n1\n+6\n−347\n+260\n这里的死亡核结果来自11 张图像的145 个内部死亡核。\n4",
+        "outside_page": 0
       },
       {
         "page": 5,
-        "text_length": 350,
-        "top": "保住原来的点，为何精度仍会下降 “保留原预测，再补候选”已经保住所有已有匹配。平移模型新增死亡核匹配53 ／54 个，但新增点中只有约55%–57% 形成有效匹配，整体精度降至71.60% ／ 69.41%。只要新增点质量低于原预",
-        "bottom": "81，44）。支持数方案在1.69 像素处给出点；新增收益方案最 近点距离15.87 像素。应从这样的对象证据设计下一步，同时把这些变化与全 体图像的计数对应起来。 5 "
+        "text_length": 335,
+        "top": "保住原来的点，为何精度仍会下降\n“保留原预测，再补候选”已经保住所有已有匹配。平移模型新增死亡核匹配53\n／54 个，但新增点中只有约55%–57% 形成有效匹配，整体精度降至71.60% ／\n69.41%。只要新增点质量低于原预测，就可能",
+        "bottom": "中心位置与核的存在应分别处理。\n结肠对象10：支持数补点找回；新增收益评分仍漏检\n对象10 中心为（81，44）。支持数方案在1.69 像素处给出点；新增收益方案最\n近点距离15.87 像素。这一例展示了两种补点规则在同一颗核上的差异。\n5",
+        "outside_page": 0
       },
       {
         "page": 6,
-        "text_length": 266,
-        "top": "新增点的匹配比例决定合并后的精度 种子19 种子1 0 20 40 60 80 100 86.57 86.38 56.64 55.09 71.6 69.41 比例（%） 原预测精度 新增点匹配比例 合并精度 种子新增点新增匹配新增",
-        "bottom": "求80% 与4 像素排重。新增 点匹配比例是新增匹配数除以新增点数。它低于原预测精度，所以全部保留原 预测后，整体精度仍下降。训练选择规则固定后才用于开发评估图像。 6 "
-      },
-      {
-        "page": 7,
-        "text_length": 310,
-        "top": "后续研究按两步推进 第一步已推进：完整回收额外点诊断，重算逐步解冻的逐轮、逐组织与逐对象 结果，并检验精度预算。观察证据已经比单一总体指标更具体：总体适配不足、 核内偏移、重复预测以及新增候选有效匹配率不足。 第二步优先定位训练轨",
-        "bottom": "组均完成130 轮且保存通过。报告源文件、JSON 数值、原始固定图 和构建脚本同时交付。完整英文与中文报告逐项解释此前重要实验、最新结果、 对象变化和下一步判据。 7 "
+        "text_length": 265,
+        "top": "新增点的匹配比例决定合并后的精度\n种子19\n种子1\n0\n20\n40\n60\n80\n100\n86.57\n86.38\n56.64\n55.09\n71.6\n69.41\n比例（%）\n原预测精度\n新增点匹配比例\n合并精度\n种子新增点新增匹配新增死亡核原匹",
+        "bottom": "308\n3475\n54\n0\n这两组使用七特征新增收益评分、训练选择精度要求80% 与4 像素排重。新增\n点匹配比例是新增匹配数除以新增点数。它低于原预测精度，所以全部保留原\n预测后，整体精度仍下降。训练选择规则固定后才用于开发评估图像。\n6",
+        "outside_page": 0
       }
-    ],
-    "layout_flags": []
-  },
-  "review": {
-    "all_pages_rendered_and_inspected": true,
-    "scope": "English, Chinese and reader; contact sheets plus page-text/layout checks",
-    "source_assets_verified_on_LM1": 53,
-    "P34_complete_source_sha256": "a33e26f7e658344b96c8e0b7748a3e62996b332b75b95e900cd0bdc4bbf5ba7c"
+    ]
   }
 }

@@ -28,7 +28,7 @@ The progressive-unfreezing experiment completed four independent 130-epoch runs,
 \node[draw=blue!65!black,fill=blue!4,rounded corners,text width=.86\linewidth,align=center,inner sep=7pt,below=of n1] (n2) {Latest experiments: progressive unfreezing, extra-point attribution and retention plus additions};
 \draw[-{Stealth},thick,blue!65!black] (n1) -- (n2);
 \end{tikzpicture}\end{center}
-The previously incomplete all-layer seed-1 offset-readout evaluation is also complete. The next priorities are a repeatable shared warmup under fixed numerical settings and separate diagnosis of nuclear presence, center location and incremental matches.
+The stage also completed the all-layer seed-1 offset-readout evaluation and examined training trajectories during the shared warmup.
 
 
 \clearpage
@@ -235,7 +235,7 @@ Group norm / 1 & 70 → 77 & +18 & +44\\
 Each model gains 2 to 13 Dead matches and 26 to 161 extras; precision drops for every model on these 11 images. Of 813 additional-extra observations, 491 lie inside a mask within three pixels of its center but compete with an assigned point, 137 are in-mask and displaced, and 185 lie outside all annotated masks.
 
 \subsection*{Insight}
-The score computation order can push existing weak peaks above the cutoff and generate multiple points near one nucleus. D33 separates generating more candidates from finding more distinct centers. Later methods must consider position, duplication and score together.
+The score computation order can push existing weak peaks above the cutoff and generate multiple points near one nucleus. D33 separates generating more candidates from finding more distinct centers. Later experiments examined candidate position, duplicate predictions and score selection.
 
 
 \clearpage
@@ -281,13 +281,13 @@ The completed fourth run, all-layer seed 1, gains 142 and loses 166 matches (net
 
 
 \clearpage
-\section*{P34 insight: position correction must transfer to new images}\label{chapter15}
+\section*{P34: position correction on development images}\label{chapter15}
 Depending on detector and readout, center error is within three pixels for about 99.4\%–99.8\% of training nuclei and 70.6\%–80.6\% of development nuclei. Translation improves readout error on shifted images, yet final detection gains remain small.
 
 The gains and losses reveal the practical effect: moving points brings some displaced predictions inside the radius and moves some valid predictions outside it. For all-layer seed 19, the net gain of 14 combines 172 recoveries and 158 losses.
 
-\subsection*{How this informs the next step}
-P34 measures whether the existing features support a more accurate offset readout. The results direct attention to preserving valid points, combining alignments and selecting candidates. A further correction method needs to establish which existing matches it can protect.
+\subsection*{Results of position correction}
+P34 measures whether the existing features support a more accurate offset readout. Subsequent experiments compared multiple alignments, candidate selection and additions that retain the original predictions.
 
 Readout error queries the offset module at an annotated center; final matching queries it at the detector’s actual prediction points. The latter includes the combined effects of point selection, movement and merging.
 
@@ -360,7 +360,7 @@ Support is the number of valid alignments producing a nearby point. Near image e
 Both translation-trained models select cutoff 0.2 on training images. Development matches rise from 4,771 and 4,600 to 8,463 and 8,542; recall rises from 38.95\% and 37.55\% to 69.09\% and 69.73\%. The saved-point replay gains 3,692 and 3,942 matches without losing an original match. Interior Dead counts rise from 44 and 44 to 101 and 99.
 
 \begin{center}\input{figs/p36_threshold_precision_en}\end{center}
-Admitting low-score points expands coverage and reduces precision from about 86\% to about 66\%. The next question is which new candidates recover missed centers and which are background, displaced or duplicate predictions.
+Admitting low-score points expands coverage and reduces precision from about 86\% to about 66\%. The subsequent analysis separates recovered centers from displaced and duplicate predictions.
 
 
 \clearpage
@@ -427,7 +427,7 @@ The examples separate a low score at one alignment from the availability of cand
 Center (141,65), area 504 pixels. The original peak within three pixels scores 0.486, below 0.5 and above selected 0.2. Lowering the cutoff recovers it. Twelve shifts also match it; consensus error is 1.90 pixels.
 
 \subsection*{Dead object 51: no nearby point in the saved range}
-Center (145,86), area 67 pixels. Neither the all-layer nor translation-trained detector has a matching point within three pixels at any alignment down to the saved floor 0.1. There is no recorded original peak within six pixels either. This object needs an appropriate new position or information supporting a new candidate.
+Center (145,86), area 67 pixels. Neither the all-layer nor translation-trained detector has a matching point within three pixels at any alignment down to the saved floor 0.1. There is no recorded original peak within six pixels either. The saved candidates do not locate its center.
 
 \subsection*{Dead object 55: a smaller nucleus is detected}
 Center (153,35), area 57 pixels, smaller than object 51. The translation-trained original score is 0.575 and consensus error is 1.11 pixels, producing a match; the all-layer model misses it. The small nuclei differ in appearance and nearby structures; area is one descriptive feature of difficulty.
@@ -581,7 +581,7 @@ Center (222,125), area 78 pixels, already matched by original decoding. The new 
 All-layer seed 19, image 1482, center (73,19), area 89 pixels. The candidate has seven supporting alignments and quality 0.39413, above the selected cutoff 0.35. A nine-support rule deletes it; quality filtering retains and matches it.
 
 \subsection*{Insight}
-Replacing all original predictions with grouped candidates can recover new nuclei and remove valid originals. The next design separates preservation of credible original points from the marginal value of supplementary candidates, alongside the quality of each group itself.
+Replacing all original predictions with grouped candidates can recover new nuclei and remove valid originals. The later supplementation experiment retains original predictions and measures the additional matches from candidate groups.
 
 
 \clearpage
@@ -855,29 +855,20 @@ For the all-layer detector, Lung object 78 at (222,125) has an original point on
 
 \clearpage
 
-\section*{What to resolve before another training comparison}
+\section*{Training trajectories during the shared warmup}
 Formal P40 losses differ during the common head-only epochs: maximum absolute epoch-loss differences are 0.1731/0.2234. Image shuffling and geometric/photometric augmentation are indexed by seed, epoch and image; the new probe verified repeated augmented input and target bytes exactly. Both initialized and final-model probes repeated a fixed forward/gradient calculation exactly within each numerical mode, with no optimizer step and unchanged model tensors.
 
-The trained model gives different forward and gradient values after switching deterministic algorithms, showing that the numerical mode matters. A separate four-process trajectory probe reproduced head-state divergence at update 8 under default numerics, with equal initial states and augmented batches. Deterministic algorithms produced identical states for all ten updates. This directly establishes short-trajectory numerical variability; the responsible operator and full-epoch effect still require localization. The formal recipe outcomes remain preserved.
-
-\clearpage
-\section*{Next steps: fixed numerics, separate presence and location}
-Priority 1 is a bounded, separate-process trajectory diagnostic: record initial full state, exact augmented batch bytes, model state after each update, numerical flags and shared-GPU resource conditions, and identify the first divergence. The completed ten-update comparison now supplies this first checkpoint; any longer check must retain the same fixed protocol and budget. The completed P40 models and their original results remain preserved.
-
-Priority 2 is to separate presence and location on saved candidates. Freeze diagnostic grouping before reading development outcomes; quantify whether a candidate lies in an unmatched nucleus and whether its position crosses the three-pixel radius, then compare training-selected and development marginal accuracy. P34 offset fitting and P38/D39 quality selection remain informative negative controls. Any new trainable method needs a distinct frozen design, resource budget and training-only selection.
-
-Reproduction: the portable analyzer consumes preserved P40/D39 roots and writes two JSON analyses. All 520 P40 epoch records, eight D39 detector summaries, file hashes and object identities were checked. CPU recomputation and report-number checks accompany the release. Expanse job 56340795 completed 0:0 in 437 seconds; the two numerical probes used LM1 GPU4 with peak allocated memory about 1.30 GiB and no persistent model writes. The separate trajectory diagnostic used four processes with ten head-only updates each and completed in 111.86 seconds.
-
+The trained model gives different forward and gradient values after switching deterministic algorithms, showing that the numerical mode matters. A separate four-process trajectory probe reproduced head-state divergence at update 8 under default numerics, with equal initial states and augmented batches. Deterministic algorithms produced identical states for all ten updates. This shows that the short trajectory varies with the numerical mode.
 
 \clearpage
 \section*{Metrics, comparison conditions and current conclusions}
 The original combined criterion requires both seeds to achieve interior Dead recall of at least 60\%, a gain of at least five percentage points over their own control, a positive lower paired-image resampling bound, precision of at least 75\%, and overall recall and precision decreases no greater than two percentage points. Neither progressive unfreezing nor any supplementary rule satisfies all conditions.
 
-Paired resampling repeatedly draws images within tissue categories while keeping both methods paired on each image, then recomputes the difference. The 95\% interval describes variability across these sampled images. The rare-class endpoint comprises 145 interior Dead nuclei in eleven images. Repeated development use motivates a separately fixed evaluation on new data for confirmation.
+Paired resampling repeatedly draws images within tissue categories while keeping both methods paired on each image, then recomputes the difference. The 95\% interval describes variability across these sampled images. The rare-class endpoint comprises 145 interior Dead nuclei in eleven images. The development experiments in this stage use the same fixed images.
 
-Single precision uses 32-bit values, while mixed precision uses 16-bit values in some operations. Earlier saved all-layer mixed-precision results and subsequent single-precision replays retain separate provenance. Each paired comparison uses its own control in the same mode. The new shared-warmup discrepancy and deterministic short-trajectory check provide a concrete prerequisite for the next training comparison.
+Single precision uses 32-bit values, while mixed precision uses 16-bit values in some operations. Earlier saved all-layer mixed-precision results and subsequent single-precision replays retain separate provenance. Each paired comparison uses its own control in the same mode. The shared-warmup and short-trajectory checks show how numerical mode affected the recorded updates.
 
-Three traceable conclusions emerge: nuclear-region response and exact center matching need separate measurement; enlarging the candidate pool changes both detection and extras; retaining originals eliminates deletion losses, while addition match fraction determines combined precision. The next steps fix numerical settings and verify shared warmup, then prespecify separate presence, location and incremental-utility diagnostics.
+The experiments distinguish responses inside nuclei from accurate center matches. Enlarging the candidate pool changes both detection and extra points. Retaining original predictions prevents the loss of existing matches, while the match fraction of added points affects combined precision.
 
 Sources, statistical JSON, fixed examples and object coordinates accompany the report. All four 130-epoch progressive-unfreezing runs and 48 examples passed preservation; supplement diagnosis completed eight detectors and 100 preserved files. Existing checks of 6,934 numeric leaves and 311 count identities are retained, with earlier-result tables, chart values and layout checked in this revision.
 
