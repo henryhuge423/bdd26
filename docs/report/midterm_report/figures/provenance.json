@@ -1,0 +1,182 @@
+[
+  {
+    "output": "image2076_input.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      70,
+      310,
+      430,
+      670
+    ],
+    "output_sha256": "ccefb1d2158e67387069eee0fe7d5d307fc7ca3e0e485106a695016bbd16c911"
+  },
+  {
+    "output": "image2076_foreground.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      930,
+      235,
+      1220,
+      525
+    ],
+    "output_sha256": "caf12e06a652e2452956851d3d32f14d494784ab47383842377cc751882e7870"
+  },
+  {
+    "output": "image2076_horizontal.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      1280,
+      235,
+      1570,
+      525
+    ],
+    "output_sha256": "74b411beabc6e6ea497a90a426bcd4df4b8ad0537c8ac363bd022c1c6047ffee"
+  },
+  {
+    "output": "image2076_vertical.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      1630,
+      235,
+      1920,
+      525
+    ],
+    "output_sha256": "91c4e1c426cd07edd07b2799e5fdf362211aa46040d0dd130c68d2b28745808a"
+  },
+  {
+    "output": "image2076_type.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      930,
+      630,
+      1220,
+      920
+    ],
+    "output_sha256": "0ad8ed909591f10ca6e4e5c9e4bcab5bac9a86eba9b75aeb592f023622deec6d"
+  },
+  {
+    "output": "image2076_instances.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      2700,
+      383,
+      3110,
+      793
+    ],
+    "output_sha256": "20e4e8f6ed9469a48be46e79eb1842e7ce9880e1a9793d4592727d6792cb0d97"
+  },
+  {
+    "output": "pair_reference.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      690,
+      1887,
+      980,
+      2177
+    ],
+    "output_sha256": "425e5af6f5d05ed3dc899c1c1b0f9bcd8512f32247f304c3fbd08e81eea70454"
+  },
+  {
+    "output": "pair_detector.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      1420,
+      1887,
+      1710,
+      2177
+    ],
+    "output_sha256": "40ff79fe6ca5f765990515fd4a9417ce2f5e8bcc21fd8b0a485edcbdb592f728"
+  },
+  {
+    "output": "pair_baseline.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      2150,
+      1887,
+      2440,
+      2177
+    ],
+    "output_sha256": "20c13957832f6927ce6a9bc4f4415bfc19266021b72d58717933b971249bfa17"
+  },
+  {
+    "output": "dead_reference.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      690,
+      2218,
+      980,
+      2508
+    ],
+    "output_sha256": "470e2c898e95968c661d5b9a4f9ef24da37443c0184d6a016e083f49c9e96328"
+  },
+  {
+    "output": "dead_detector.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      1420,
+      2218,
+      1710,
+      2508
+    ],
+    "output_sha256": "db9f4e1b20a08db983d6494f6d2a693f4039bf38cdf35e85a223e6449fc8773a"
+  },
+  {
+    "output": "dead_baseline.png",
+    "source": "source/proposal_final_20261123/assets/walkthrough.png",
+    "source_sha256": "3adec8908e05fcd2674b8e764e1489a8511fed429ad4b25d1c7e5e943573dea3",
+    "crop_xyxy": [
+      2150,
+      2218,
+      2440,
+      2508
+    ],
+    "output_sha256": "05373ea0ebe39b45478124f1cc5335121e17094f24d92c2b96b53e2505e5c401"
+  },
+  {
+    "output": "lung78_original.png",
+    "source": "outputs/report10_20261209_revision/report/figures/lung78_original.png",
+    "source_sha256": "7001b2398f30b10b7e328117989421fa39d412a278a554c703b383480de18630",
+    "output_sha256": "7001b2398f30b10b7e328117989421fa39d412a278a554c703b383480de18630"
+  },
+  {
+    "output": "lung78_replacement.png",
+    "source": "outputs/report10_20261209_revision/report/figures/lung78_replacement.png",
+    "source_sha256": "25304423553d205c1408895e26e6bac2f639383456b12d7d8ccb1c2dc31d0e34",
+    "output_sha256": "25304423553d205c1408895e26e6bac2f639383456b12d7d8ccb1c2dc31d0e34"
+  },
+  {
+    "output": "colon10_original.png",
+    "source": "outputs/report10_20261209_revision/report/figures/colon10_original.png",
+    "source_sha256": "a8a8c5d47fce0f650b89065ed759194ccf469c341967f5aee2c2c6f40d8f6f7d",
+    "output_sha256": "a8a8c5d47fce0f650b89065ed759194ccf469c341967f5aee2c2c6f40d8f6f7d"
+  },
+  {
+    "output": "colon10_replacement.png",
+    "source": "outputs/report10_20261209_revision/report/figures/colon10_replacement.png",
+    "source_sha256": "42f974789998246f026c2a7de5dde6a9a3e817bcd4ae98b0ca1868642091b25f",
+    "output_sha256": "42f974789998246f026c2a7de5dde6a9a3e817bcd4ae98b0ca1868642091b25f"
+  },
+  {
+    "output": "colon10_support.png",
+    "source": "outputs/report10_20261209_revision/report/figures/colon10_support.png",
+    "source_sha256": "c1628e9c7fcbca4e183280cd75bbf2e48bb3b8617516b3c433f7035c8191d6e6",
+    "output_sha256": "c1628e9c7fcbca4e183280cd75bbf2e48bb3b8617516b3c433f7035c8191d6e6"
+  },
+  {
+    "output": "colon10_marginal.png",
+    "source": "outputs/report10_20261209_revision/report/figures/colon10_marginal.png",
+    "source_sha256": "42f974789998246f026c2a7de5dde6a9a3e817bcd4ae98b0ca1868642091b25f",
+    "output_sha256": "42f974789998246f026c2a7de5dde6a9a3e817bcd4ae98b0ca1868642091b25f"
+  }
+]

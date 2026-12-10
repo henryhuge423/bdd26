@@ -1,0 +1,159 @@
+{
+  "source_snapshot": "b1a183544c6dcb241efd36b1fdecaa5337baa351",
+  "sources": [
+    {
+      "path": "source_records/docs/report/stage_report_10/d39_analysis.json",
+      "sha256": "88d8744a0bd7fe8c217f5745cc165806f30d3c82e88cf982c87aed1c2e2a2d42"
+    },
+    {
+      "path": "source_records/docs/report/stage_report_10/p40_analysis.json",
+      "sha256": "da75dd840c9b3b38be6514d775fd7f860bef53cc885f4256ab6c61d4f35be9f2"
+    },
+    {
+      "path": "source_records/docs/report/stage_report_6/stage_report_6_en.tex",
+      "sha256": "16137921017a02463ee141a2a7b40dbb72989cedd28b066f1132534aedd967e7"
+    },
+    {
+      "path": "source_records/docs/report/stage_report_3/stage_report_3.tex",
+      "sha256": "0fffe0374038e581fdb228f500c56a732b9b5763994e4702bb73ef8bbd0ca963"
+    },
+    {
+      "path": "source_records/scripts/proposal_p3_utils.py",
+      "sha256": "383c5037ed810bb50e382f49897c769d14ad2f40adc1807de588294c815800dd"
+    }
+  ],
+  "selected_numbers": {
+    "D39": {
+      "19": {
+        "original": {
+          "matched": 4771,
+          "total": 12250,
+          "candidates": 5511,
+          "dead_hit": 44,
+          "dead_total": 145,
+          "recall": 0.38946938775510204,
+          "precision": 0.8657230992560334,
+          "dead_recall": 0.30344827586206896,
+          "extra": 740
+        },
+        "rule": {
+          "counts": {
+            "matched": 7896,
+            "total": 12250,
+            "candidates": 11028,
+            "dead_hit": 97,
+            "dead_total": 145
+          },
+          "rates": {
+            "recall": 0.6445714285714286,
+            "precision": 0.7159956474428727,
+            "dead_recall": 0.6689655172413793,
+            "dead_images": 11,
+            "dead_objects": 145,
+            "nondeg": 1.0
+          },
+          "added": 5517,
+          "gained": 3125,
+          "lost": 0,
+          "gained_dead": 53,
+          "lost_dead": 0,
+          "incremental_precision": 0.5664310313576219,
+          "precision_floor": 0.8,
+          "selection_precision": 0.8707453683757002,
+          "precision_budget_75": -1012.75,
+          "required_budget_75": -637.75,
+          "remaining_matches_to75": 375.0
+        }
+      },
+      "1": {
+        "original": {
+          "matched": 4600,
+          "total": 12250,
+          "candidates": 5325,
+          "dead_hit": 44,
+          "dead_total": 145,
+          "recall": 0.37551020408163266,
+          "precision": 0.863849765258216,
+          "dead_recall": 0.30344827586206896,
+          "extra": 725
+        },
+        "rule": {
+          "counts": {
+            "matched": 8075,
+            "total": 12250,
+            "candidates": 11633,
+            "dead_hit": 98,
+            "dead_total": 145
+          },
+          "rates": {
+            "recall": 0.6591836734693878,
+            "precision": 0.6941459640677383,
+            "dead_recall": 0.6758620689655173,
+            "dead_images": 11,
+            "dead_objects": 145,
+            "nondeg": 1.0
+          },
+          "added": 6308,
+          "gained": 3475,
+          "lost": 0,
+          "gained_dead": 54,
+          "lost_dead": 0,
+          "incremental_precision": 0.5508877615726062,
+          "precision_floor": 0.8,
+          "selection_precision": 0.8478527607361963,
+          "precision_budget_75": -1256.0,
+          "required_budget_75": -606.25,
+          "remaining_matches_to75": 649.75
+        }
+      }
+    },
+    "P40": {
+      "19": {
+        "matched": -480,
+        "candidates": -278,
+        "extra": 202,
+        "dead_hit": -2,
+        "recall": -0.03918367346938778,
+        "precision": -0.027272394611037476,
+        "dead_recall": -0.01379310344827589
+      },
+      "1": {
+        "matched": -347,
+        "candidates": -87,
+        "extra": 260,
+        "dead_hit": 6,
+        "recall": -0.028326530612244993,
+        "precision": -0.027600845059866264,
+        "dead_recall": 0.04137931034482761
+      }
+    },
+    "E7": {
+      "seed19": [
+        212,
+        104,
+        84
+      ],
+      "seed1": [
+        227,
+        119,
+        97
+      ],
+      "denominator": 331,
+      "images": 16
+    },
+    "reference": {
+      "EF-P2": {
+        "baseline": [
+          0.4976,
+          0.6653,
+          0.17255
+        ],
+        "method": [
+          0.49828,
+          0.66529,
+          0.17954
+        ]
+      }
+    }
+  }
+}

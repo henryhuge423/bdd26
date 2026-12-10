@@ -1,0 +1,39 @@
+{
+  "pdf_sha256": "0a8933aa6832a562585f1dbc87bcd836317f47b549ec62baa9c2cdc51c910436",
+  "pages": 10,
+  "pages1to8": [
+    {
+      "page": 1,
+      "same_raster": true
+    },
+    {
+      "page": 2,
+      "same_raster": true
+    },
+    {
+      "page": 3,
+      "same_raster": true
+    },
+    {
+      "page": 4,
+      "same_raster": true
+    },
+    {
+      "page": 5,
+      "same_raster": true
+    },
+    {
+      "page": 6,
+      "same_raster": true
+    },
+    {
+      "page": 7,
+      "same_raster": true
+    },
+    {
+      "page": 8,
+      "same_raster": true
+    }
+  ],
+  "change": "References moved to standalone page10; pages9-10 visually re-reviewed"
+}

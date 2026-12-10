@@ -1,0 +1,5224 @@
+{
+  "runs": {
+    "C_s19": {
+      "development": {
+        "matched": 7593,
+        "total": 12250,
+        "candidates": 10523,
+        "dead_hit": 70,
+        "dead_total": 145,
+        "recall": 0.6198367346938776,
+        "precision": 0.7215622921220184,
+        "dead_recall": 0.4827586206896552,
+        "extra": 2930
+      },
+      "training": {
+        "matched": 50108,
+        "total": 50968,
+        "candidates": 50212,
+        "dead_hit": 631,
+        "dead_total": 656,
+        "recall": 0.9831266677130749,
+        "precision": 0.9979287819644707,
+        "dead_recall": 0.961890243902439,
+        "extra": 104
+      },
+      "training_seconds": 4000.1720228160266,
+      "last_loss": 0.04682217521380001,
+      "exposure": {
+        "0": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        },
+        "12": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        },
+        "20": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        }
+      },
+      "tissues": {
+        "Breast": {
+          "matched": 2336,
+          "total": 3863,
+          "candidates": 3405,
+          "dead_hit": 0,
+          "dead_total": 1,
+          "recall": 0.6047113642246958,
+          "precision": 0.6860499265785609,
+          "dead_recall": 0.0,
+          "extra": 1069
+        },
+        "Colon": {
+          "matched": 1232,
+          "total": 2364,
+          "candidates": 1833,
+          "dead_hit": 14,
+          "dead_total": 56,
+          "recall": 0.5211505922165821,
+          "precision": 0.6721222040370977,
+          "dead_recall": 0.25,
+          "extra": 601
+        },
+        "Lung": {
+          "matched": 359,
+          "total": 566,
+          "candidates": 497,
+          "dead_hit": 40,
+          "dead_total": 60,
+          "recall": 0.6342756183745583,
+          "precision": 0.7223340040241448,
+          "dead_recall": 0.6666666666666666,
+          "extra": 138
+        },
+        "Kidney": {
+          "matched": 113,
+          "total": 202,
+          "candidates": 150,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.5594059405940595,
+          "precision": 0.7533333333333333,
+          "dead_recall": null,
+          "extra": 37
+        },
+        "Prostate": {
+          "matched": 238,
+          "total": 345,
+          "candidates": 302,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6898550724637681,
+          "precision": 0.7880794701986755,
+          "dead_recall": null,
+          "extra": 64
+        },
+        "Stomach": {
+          "matched": 257,
+          "total": 334,
+          "candidates": 313,
+          "dead_hit": 1,
+          "dead_total": 4,
+          "recall": 0.7694610778443114,
+          "precision": 0.8210862619808307,
+          "dead_recall": 0.25,
+          "extra": 56
+        },
+        "Ovarian": {
+          "matched": 149,
+          "total": 249,
+          "candidates": 217,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.5983935742971888,
+          "precision": 0.6866359447004609,
+          "dead_recall": null,
+          "extra": 68
+        },
+        "Esophagus": {
+          "matched": 423,
+          "total": 719,
+          "candidates": 597,
+          "dead_hit": 8,
+          "dead_total": 8,
+          "recall": 0.588317107093185,
+          "precision": 0.7085427135678392,
+          "dead_recall": 1.0,
+          "extra": 174
+        },
+        "Thyroid": {
+          "matched": 207,
+          "total": 275,
+          "candidates": 276,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.7527272727272727,
+          "precision": 0.75,
+          "dead_recall": null,
+          "extra": 69
+        },
+        "Cervix": {
+          "matched": 509,
+          "total": 733,
+          "candidates": 653,
+          "dead_hit": 6,
+          "dead_total": 15,
+          "recall": 0.694406548431105,
+          "precision": 0.77947932618683,
+          "dead_recall": 0.4,
+          "extra": 144
+        },
+        "Adrenal_gland": {
+          "matched": 303,
+          "total": 446,
+          "candidates": 377,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.679372197309417,
+          "precision": 0.8037135278514589,
+          "dead_recall": null,
+          "extra": 74
+        },
+        "Pancreatic": {
+          "matched": 151,
+          "total": 238,
+          "candidates": 209,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.634453781512605,
+          "precision": 0.722488038277512,
+          "dead_recall": null,
+          "extra": 58
+        },
+        "Bile-duct": {
+          "matched": 397,
+          "total": 579,
+          "candidates": 523,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6856649395509499,
+          "precision": 0.7590822179732314,
+          "dead_recall": null,
+          "extra": 126
+        },
+        "Testis": {
+          "matched": 235,
+          "total": 341,
+          "candidates": 298,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6891495601173021,
+          "precision": 0.7885906040268457,
+          "dead_recall": null,
+          "extra": 63
+        },
+        "Bladder": {
+          "matched": 52,
+          "total": 64,
+          "candidates": 63,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.8125,
+          "precision": 0.8253968253968254,
+          "dead_recall": null,
+          "extra": 11
+        },
+        "HeadNeck": {
+          "matched": 126,
+          "total": 192,
+          "candidates": 166,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.65625,
+          "precision": 0.7590361445783133,
+          "dead_recall": null,
+          "extra": 40
+        },
+        "Liver": {
+          "matched": 224,
+          "total": 284,
+          "candidates": 273,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.7887323943661971,
+          "precision": 0.8205128205128205,
+          "dead_recall": null,
+          "extra": 49
+        },
+        "Skin": {
+          "matched": 211,
+          "total": 346,
+          "candidates": 265,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6098265895953757,
+          "precision": 0.7962264150943397,
+          "dead_recall": null,
+          "extra": 54
+        },
+        "Uterus": {
+          "matched": 71,
+          "total": 110,
+          "candidates": 106,
+          "dead_hit": 1,
+          "dead_total": 1,
+          "recall": 0.6454545454545455,
+          "precision": 0.6698113207547169,
+          "dead_recall": 1.0,
+          "extra": 35
+        }
+      },
+      "status": {
+        "epoch": 130,
+        "epoch_zero_based": 129,
+        "active_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "head_lr": 2.9999999999999997e-05,
+        "encoder_lr": 1.0000000000000002e-06,
+        "train_loss": 0.04682217521380001,
+        "training_seconds": 28.534869491821155,
+        "images": 2134,
+        "optimizer_steps": 134,
+        "batch_lengths": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          6
+        ],
+        "peak_memory": 6649976832,
+        "last_gradnorm": 2.6201350688934326,
+        "precision": {
+          "encoder": "torch.bfloat16",
+          "head": "torch.bfloat16"
+        },
+        "active_qkv_gradient_norms": {
+          "0": 0.005982247646898031,
+          "1": 0.010233125649392605,
+          "2": 0.011522782035171986,
+          "3": 0.017759593203663826,
+          "4": 0.02152879908680916,
+          "5": 0.02570589818060398,
+          "6": 0.026635104790329933,
+          "7": 0.03845228627324104,
+          "8": 0.04447288438677788,
+          "9": 0.07084450870752335,
+          "10": 0.08376992493867874,
+          "11": 0.09578128904104233,
+          "12": 0.08066108822822571,
+          "13": 0.07732375711202621,
+          "14": 0.07551298290491104,
+          "15": 0.07793238013982773,
+          "16": 0.07352887094020844,
+          "17": 0.06913383305072784,
+          "18": 0.05331624299287796,
+          "19": 0.05178564786911011,
+          "20": 0.04589291289448738,
+          "21": 0.048892490565776825,
+          "22": 0.046063460409641266,
+          "23": 0.044311270117759705
+        },
+        "head_adam_step": 17420,
+        "block_adam_steps": {
+          "0": 14070,
+          "1": 14070,
+          "2": 14070,
+          "3": 14070,
+          "4": 14070,
+          "5": 14070,
+          "6": 14070,
+          "7": 14070,
+          "8": 14070,
+          "9": 14070,
+          "10": 14070,
+          "11": 14070,
+          "12": 14070,
+          "13": 14070,
+          "14": 14070,
+          "15": 14070,
+          "16": 14070,
+          "17": 14070,
+          "18": 14070,
+          "19": 14070,
+          "20": 14070,
+          "21": 14070,
+          "22": 14070,
+          "23": 14070
+        },
+        "checkpoint_bytes": 3668184406,
+        "checkpoint_seconds": 15.883894834900275,
+        "elapsed_seconds": 5849.4907152289525
+      },
+      "complete": {
+        "epochs": 130,
+        "exit_code": 0,
+        "last_final_model_equal": true,
+        "final_reload_equal": true,
+        "elapsed_seconds": 5870.506744937971
+      }
+    },
+    "G_s19": {
+      "development": {
+        "matched": 7113,
+        "total": 12250,
+        "candidates": 10245,
+        "dead_hit": 68,
+        "dead_total": 145,
+        "recall": 0.5806530612244898,
+        "precision": 0.6942898975109809,
+        "dead_recall": 0.4689655172413793,
+        "extra": 3132
+      },
+      "training": {
+        "matched": 47911,
+        "total": 50968,
+        "candidates": 48311,
+        "dead_hit": 599,
+        "dead_total": 656,
+        "recall": 0.9400211897661278,
+        "precision": 0.9917203121442322,
+        "dead_recall": 0.913109756097561,
+        "extra": 400
+      },
+      "training_seconds": 4817.91971139051,
+      "last_loss": 0.13676610618704038,
+      "exposure": {
+        "0": {
+          "epochs": 50,
+          "updates": 6700,
+          "lr_sum": 0.013421343003289775,
+          "activation_lr": 3.8414018171873725e-06
+        },
+        "12": {
+          "epochs": 80,
+          "updates": 10720,
+          "lr_sum": 0.03553134300328979,
+          "activation_lr": 7.056241474667552e-06
+        },
+        "20": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        }
+      },
+      "tissues": {
+        "Breast": {
+          "matched": 2199,
+          "total": 3863,
+          "candidates": 3330,
+          "dead_hit": 0,
+          "dead_total": 1,
+          "recall": 0.5692466994563811,
+          "precision": 0.6603603603603604,
+          "dead_recall": 0.0,
+          "extra": 1131
+        },
+        "Colon": {
+          "matched": 1125,
+          "total": 2364,
+          "candidates": 1782,
+          "dead_hit": 13,
+          "dead_total": 56,
+          "recall": 0.47588832487309646,
+          "precision": 0.6313131313131313,
+          "dead_recall": 0.23214285714285715,
+          "extra": 657
+        },
+        "Lung": {
+          "matched": 330,
+          "total": 566,
+          "candidates": 467,
+          "dead_hit": 39,
+          "dead_total": 60,
+          "recall": 0.5830388692579506,
+          "precision": 0.7066381156316917,
+          "dead_recall": 0.65,
+          "extra": 137
+        },
+        "Kidney": {
+          "matched": 98,
+          "total": 202,
+          "candidates": 125,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.48514851485148514,
+          "precision": 0.784,
+          "dead_recall": null,
+          "extra": 27
+        },
+        "Prostate": {
+          "matched": 219,
+          "total": 345,
+          "candidates": 297,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6347826086956522,
+          "precision": 0.7373737373737373,
+          "dead_recall": null,
+          "extra": 78
+        },
+        "Stomach": {
+          "matched": 251,
+          "total": 334,
+          "candidates": 310,
+          "dead_hit": 1,
+          "dead_total": 4,
+          "recall": 0.7514970059880239,
+          "precision": 0.8096774193548387,
+          "dead_recall": 0.25,
+          "extra": 59
+        },
+        "Ovarian": {
+          "matched": 136,
+          "total": 249,
+          "candidates": 206,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.5461847389558233,
+          "precision": 0.6601941747572816,
+          "dead_recall": null,
+          "extra": 70
+        },
+        "Esophagus": {
+          "matched": 383,
+          "total": 719,
+          "candidates": 567,
+          "dead_hit": 4,
+          "dead_total": 8,
+          "recall": 0.5326842837273992,
+          "precision": 0.6754850088183422,
+          "dead_recall": 0.5,
+          "extra": 184
+        },
+        "Thyroid": {
+          "matched": 194,
+          "total": 275,
+          "candidates": 270,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.7054545454545454,
+          "precision": 0.7185185185185186,
+          "dead_recall": null,
+          "extra": 76
+        },
+        "Cervix": {
+          "matched": 484,
+          "total": 733,
+          "candidates": 633,
+          "dead_hit": 10,
+          "dead_total": 15,
+          "recall": 0.660300136425648,
+          "precision": 0.764612954186414,
+          "dead_recall": 0.6666666666666666,
+          "extra": 149
+        },
+        "Adrenal_gland": {
+          "matched": 288,
+          "total": 446,
+          "candidates": 369,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6457399103139013,
+          "precision": 0.7804878048780488,
+          "dead_recall": null,
+          "extra": 81
+        },
+        "Pancreatic": {
+          "matched": 143,
+          "total": 238,
+          "candidates": 206,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6008403361344538,
+          "precision": 0.6941747572815534,
+          "dead_recall": null,
+          "extra": 63
+        },
+        "Bile-duct": {
+          "matched": 386,
+          "total": 579,
+          "candidates": 521,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6666666666666666,
+          "precision": 0.7408829174664108,
+          "dead_recall": null,
+          "extra": 135
+        },
+        "Testis": {
+          "matched": 223,
+          "total": 341,
+          "candidates": 292,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6539589442815249,
+          "precision": 0.7636986301369864,
+          "dead_recall": null,
+          "extra": 69
+        },
+        "Bladder": {
+          "matched": 44,
+          "total": 64,
+          "candidates": 48,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6875,
+          "precision": 0.9166666666666666,
+          "dead_recall": null,
+          "extra": 4
+        },
+        "HeadNeck": {
+          "matched": 118,
+          "total": 192,
+          "candidates": 169,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6145833333333334,
+          "precision": 0.6982248520710059,
+          "dead_recall": null,
+          "extra": 51
+        },
+        "Liver": {
+          "matched": 218,
+          "total": 284,
+          "candidates": 265,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.7676056338028169,
+          "precision": 0.8226415094339623,
+          "dead_recall": null,
+          "extra": 47
+        },
+        "Skin": {
+          "matched": 208,
+          "total": 346,
+          "candidates": 285,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6011560693641619,
+          "precision": 0.7298245614035088,
+          "dead_recall": null,
+          "extra": 77
+        },
+        "Uterus": {
+          "matched": 66,
+          "total": 110,
+          "candidates": 103,
+          "dead_hit": 1,
+          "dead_total": 1,
+          "recall": 0.6,
+          "precision": 0.6407766990291263,
+          "dead_recall": 1.0,
+          "extra": 37
+        }
+      },
+      "status": {
+        "epoch": 130,
+        "epoch_zero_based": 129,
+        "active_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "head_lr": 2.9999999999999997e-05,
+        "encoder_lr": 1.0000000000000002e-06,
+        "train_loss": 0.13676610618704038,
+        "training_seconds": 53.16633176105097,
+        "images": 2134,
+        "optimizer_steps": 134,
+        "batch_lengths": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          6
+        ],
+        "peak_memory": 6650312704,
+        "last_gradnorm": 3.605071544647217,
+        "precision": {
+          "encoder": "torch.bfloat16",
+          "head": "torch.bfloat16"
+        },
+        "active_qkv_gradient_norms": {
+          "0": 0.010652819648385048,
+          "1": 0.011474641971290112,
+          "2": 0.013528835959732533,
+          "3": 0.018373427912592888,
+          "4": 0.02269509620964527,
+          "5": 0.02999689243733883,
+          "6": 0.03208772465586662,
+          "7": 0.04214109480381012,
+          "8": 0.04605839028954506,
+          "9": 0.06968321651220322,
+          "10": 0.08194074779748917,
+          "11": 0.09722837805747986,
+          "12": 0.08492358028888702,
+          "13": 0.08539200574159622,
+          "14": 0.08546192944049835,
+          "15": 0.08680897951126099,
+          "16": 0.08191859722137451,
+          "17": 0.08370307087898254,
+          "18": 0.06503883749246597,
+          "19": 0.06612849980592728,
+          "20": 0.08188102394342422,
+          "21": 0.09352599084377289,
+          "22": 0.09611346572637558,
+          "23": 0.09663567692041397
+        },
+        "head_adam_step": 17420,
+        "block_adam_steps": {
+          "0": 6700,
+          "1": 6700,
+          "2": 6700,
+          "3": 6700,
+          "4": 6700,
+          "5": 6700,
+          "6": 6700,
+          "7": 6700,
+          "8": 6700,
+          "9": 6700,
+          "10": 6700,
+          "11": 6700,
+          "12": 10720,
+          "13": 10720,
+          "14": 10720,
+          "15": 10720,
+          "16": 10720,
+          "17": 10720,
+          "18": 10720,
+          "19": 10720,
+          "20": 14070,
+          "21": 14070,
+          "22": 14070,
+          "23": 14070
+        },
+        "checkpoint_bytes": 3668184406,
+        "checkpoint_seconds": 14.711150477873161,
+        "elapsed_seconds": 6431.267068721121
+      },
+      "complete": {
+        "epochs": 130,
+        "exit_code": 0,
+        "last_final_model_equal": true,
+        "final_reload_equal": true,
+        "elapsed_seconds": 6465.045419936068
+      }
+    },
+    "C_s1": {
+      "development": {
+        "matched": 7518,
+        "total": 12250,
+        "candidates": 10375,
+        "dead_hit": 64,
+        "dead_total": 145,
+        "recall": 0.6137142857142858,
+        "precision": 0.7246265060240964,
+        "dead_recall": 0.4413793103448276,
+        "extra": 2857
+      },
+      "training": {
+        "matched": 50200,
+        "total": 50968,
+        "candidates": 50284,
+        "dead_hit": 628,
+        "dead_total": 656,
+        "recall": 0.9849317218646995,
+        "precision": 0.9983294885052899,
+        "dead_recall": 0.9573170731707317,
+        "extra": 84
+      },
+      "training_seconds": 4796.081494074548,
+      "last_loss": 0.04660793695024511,
+      "exposure": {
+        "0": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        },
+        "12": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        },
+        "20": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        }
+      },
+      "tissues": {
+        "Breast": {
+          "matched": 2324,
+          "total": 3863,
+          "candidates": 3336,
+          "dead_hit": 0,
+          "dead_total": 1,
+          "recall": 0.6016049702303908,
+          "precision": 0.6966426858513189,
+          "dead_recall": 0.0,
+          "extra": 1012
+        },
+        "Colon": {
+          "matched": 1230,
+          "total": 2364,
+          "candidates": 1834,
+          "dead_hit": 11,
+          "dead_total": 56,
+          "recall": 0.5203045685279187,
+          "precision": 0.6706652126499455,
+          "dead_recall": 0.19642857142857142,
+          "extra": 604
+        },
+        "Lung": {
+          "matched": 344,
+          "total": 566,
+          "candidates": 458,
+          "dead_hit": 38,
+          "dead_total": 60,
+          "recall": 0.607773851590106,
+          "precision": 0.7510917030567685,
+          "dead_recall": 0.6333333333333333,
+          "extra": 114
+        },
+        "Kidney": {
+          "matched": 101,
+          "total": 202,
+          "candidates": 132,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.5,
+          "precision": 0.7651515151515151,
+          "dead_recall": null,
+          "extra": 31
+        },
+        "Prostate": {
+          "matched": 240,
+          "total": 345,
+          "candidates": 301,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6956521739130435,
+          "precision": 0.7973421926910299,
+          "dead_recall": null,
+          "extra": 61
+        },
+        "Stomach": {
+          "matched": 250,
+          "total": 334,
+          "candidates": 310,
+          "dead_hit": 1,
+          "dead_total": 4,
+          "recall": 0.7485029940119761,
+          "precision": 0.8064516129032258,
+          "dead_recall": 0.25,
+          "extra": 60
+        },
+        "Ovarian": {
+          "matched": 143,
+          "total": 249,
+          "candidates": 208,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.5742971887550201,
+          "precision": 0.6875,
+          "dead_recall": null,
+          "extra": 65
+        },
+        "Esophagus": {
+          "matched": 410,
+          "total": 719,
+          "candidates": 590,
+          "dead_hit": 6,
+          "dead_total": 8,
+          "recall": 0.5702364394993046,
+          "precision": 0.6949152542372882,
+          "dead_recall": 0.75,
+          "extra": 180
+        },
+        "Thyroid": {
+          "matched": 191,
+          "total": 275,
+          "candidates": 258,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6945454545454546,
+          "precision": 0.7403100775193798,
+          "dead_recall": null,
+          "extra": 67
+        },
+        "Cervix": {
+          "matched": 509,
+          "total": 733,
+          "candidates": 640,
+          "dead_hit": 7,
+          "dead_total": 15,
+          "recall": 0.694406548431105,
+          "precision": 0.7953125,
+          "dead_recall": 0.4666666666666667,
+          "extra": 131
+        },
+        "Adrenal_gland": {
+          "matched": 306,
+          "total": 446,
+          "candidates": 393,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6860986547085202,
+          "precision": 0.7786259541984732,
+          "dead_recall": null,
+          "extra": 87
+        },
+        "Pancreatic": {
+          "matched": 150,
+          "total": 238,
+          "candidates": 209,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6302521008403361,
+          "precision": 0.7177033492822966,
+          "dead_recall": null,
+          "extra": 59
+        },
+        "Bile-duct": {
+          "matched": 397,
+          "total": 579,
+          "candidates": 524,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6856649395509499,
+          "precision": 0.7576335877862596,
+          "dead_recall": null,
+          "extra": 127
+        },
+        "Testis": {
+          "matched": 224,
+          "total": 341,
+          "candidates": 290,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.656891495601173,
+          "precision": 0.7724137931034483,
+          "dead_recall": null,
+          "extra": 66
+        },
+        "Bladder": {
+          "matched": 53,
+          "total": 64,
+          "candidates": 60,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.828125,
+          "precision": 0.8833333333333333,
+          "dead_recall": null,
+          "extra": 7
+        },
+        "HeadNeck": {
+          "matched": 130,
+          "total": 192,
+          "candidates": 170,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6770833333333334,
+          "precision": 0.7647058823529411,
+          "dead_recall": null,
+          "extra": 40
+        },
+        "Liver": {
+          "matched": 219,
+          "total": 284,
+          "candidates": 268,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.7711267605633803,
+          "precision": 0.8171641791044776,
+          "dead_recall": null,
+          "extra": 49
+        },
+        "Skin": {
+          "matched": 228,
+          "total": 346,
+          "candidates": 288,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6589595375722543,
+          "precision": 0.7916666666666666,
+          "dead_recall": null,
+          "extra": 60
+        },
+        "Uterus": {
+          "matched": 69,
+          "total": 110,
+          "candidates": 106,
+          "dead_hit": 1,
+          "dead_total": 1,
+          "recall": 0.6272727272727273,
+          "precision": 0.6509433962264151,
+          "dead_recall": 1.0,
+          "extra": 37
+        }
+      },
+      "status": {
+        "epoch": 130,
+        "epoch_zero_based": 129,
+        "active_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "head_lr": 2.9999999999999997e-05,
+        "encoder_lr": 1.0000000000000002e-06,
+        "train_loss": 0.04660793695024511,
+        "training_seconds": 33.926175583852455,
+        "images": 2134,
+        "optimizer_steps": 134,
+        "batch_lengths": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          6
+        ],
+        "peak_memory": 6649976832,
+        "last_gradnorm": 2.204782724380493,
+        "precision": {
+          "encoder": "torch.bfloat16",
+          "head": "torch.bfloat16"
+        },
+        "active_qkv_gradient_norms": {
+          "0": 0.0011979993432760239,
+          "1": 0.007742139045149088,
+          "2": 0.012017606757581234,
+          "3": 0.02085997350513935,
+          "4": 0.026275353506207466,
+          "5": 0.029346808791160583,
+          "6": 0.029939714819192886,
+          "7": 0.04085376486182213,
+          "8": 0.05134196951985359,
+          "9": 0.07399477809667587,
+          "10": 0.08046029508113861,
+          "11": 0.09551891684532166,
+          "12": 0.08012718707323074,
+          "13": 0.0776795744895935,
+          "14": 0.07740404456853867,
+          "15": 0.07745620608329773,
+          "16": 0.07498062402009964,
+          "17": 0.07352832704782486,
+          "18": 0.060527507215738297,
+          "19": 0.05799536406993866,
+          "20": 0.05162547528743744,
+          "21": 0.05029212310910225,
+          "22": 0.04918017238378525,
+          "23": 0.046845898032188416
+        },
+        "head_adam_step": 17420,
+        "block_adam_steps": {
+          "0": 14070,
+          "1": 14070,
+          "2": 14070,
+          "3": 14070,
+          "4": 14070,
+          "5": 14070,
+          "6": 14070,
+          "7": 14070,
+          "8": 14070,
+          "9": 14070,
+          "10": 14070,
+          "11": 14070,
+          "12": 14070,
+          "13": 14070,
+          "14": 14070,
+          "15": 14070,
+          "16": 14070,
+          "17": 14070,
+          "18": 14070,
+          "19": 14070,
+          "20": 14070,
+          "21": 14070,
+          "22": 14070,
+          "23": 14070
+        },
+        "checkpoint_bytes": 3668184406,
+        "checkpoint_seconds": 13.82179473200813,
+        "elapsed_seconds": 6738.155793303158
+      },
+      "complete": {
+        "epochs": 130,
+        "exit_code": 0,
+        "last_final_model_equal": true,
+        "final_reload_equal": true,
+        "elapsed_seconds": 6759.853212844115
+      }
+    },
+    "G_s1": {
+      "development": {
+        "matched": 7171,
+        "total": 12250,
+        "candidates": 10288,
+        "dead_hit": 70,
+        "dead_total": 145,
+        "recall": 0.5853877551020408,
+        "precision": 0.6970256609642301,
+        "dead_recall": 0.4827586206896552,
+        "extra": 3117
+      },
+      "training": {
+        "matched": 48126,
+        "total": 50968,
+        "candidates": 48559,
+        "dead_hit": 592,
+        "dead_total": 656,
+        "recall": 0.9442395228378591,
+        "precision": 0.9910830124178834,
+        "dead_recall": 0.9024390243902439,
+        "extra": 433
+      },
+      "training_seconds": 5346.90202411823,
+      "last_loss": 0.13105372914340915,
+      "exposure": {
+        "0": {
+          "epochs": 50,
+          "updates": 6700,
+          "lr_sum": 0.013421343003289775,
+          "activation_lr": 3.8414018171873725e-06
+        },
+        "12": {
+          "epochs": 80,
+          "updates": 10720,
+          "lr_sum": 0.03553134300328979,
+          "activation_lr": 7.056241474667552e-06
+        },
+        "20": {
+          "epochs": 105,
+          "updates": 14070,
+          "lr_sum": 0.06317075086419979,
+          "activation_lr": 9.1914148125078e-06
+        }
+      },
+      "tissues": {
+        "Breast": {
+          "matched": 2214,
+          "total": 3863,
+          "candidates": 3305,
+          "dead_hit": 0,
+          "dead_total": 1,
+          "recall": 0.5731296919492622,
+          "precision": 0.6698940998487141,
+          "dead_recall": 0.0,
+          "extra": 1091
+        },
+        "Colon": {
+          "matched": 1151,
+          "total": 2364,
+          "candidates": 1793,
+          "dead_hit": 21,
+          "dead_total": 56,
+          "recall": 0.48688663282571915,
+          "precision": 0.6419408812046848,
+          "dead_recall": 0.375,
+          "extra": 642
+        },
+        "Lung": {
+          "matched": 338,
+          "total": 566,
+          "candidates": 478,
+          "dead_hit": 37,
+          "dead_total": 60,
+          "recall": 0.5971731448763251,
+          "precision": 0.7071129707112971,
+          "dead_recall": 0.6166666666666667,
+          "extra": 140
+        },
+        "Kidney": {
+          "matched": 103,
+          "total": 202,
+          "candidates": 140,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.5099009900990099,
+          "precision": 0.7357142857142858,
+          "dead_recall": null,
+          "extra": 37
+        },
+        "Prostate": {
+          "matched": 214,
+          "total": 345,
+          "candidates": 286,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6202898550724638,
+          "precision": 0.7482517482517482,
+          "dead_recall": null,
+          "extra": 72
+        },
+        "Stomach": {
+          "matched": 235,
+          "total": 334,
+          "candidates": 304,
+          "dead_hit": 1,
+          "dead_total": 4,
+          "recall": 0.7035928143712575,
+          "precision": 0.7730263157894737,
+          "dead_recall": 0.25,
+          "extra": 69
+        },
+        "Ovarian": {
+          "matched": 143,
+          "total": 249,
+          "candidates": 210,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.5742971887550201,
+          "precision": 0.680952380952381,
+          "dead_recall": null,
+          "extra": 67
+        },
+        "Esophagus": {
+          "matched": 395,
+          "total": 719,
+          "candidates": 567,
+          "dead_hit": 4,
+          "dead_total": 8,
+          "recall": 0.5493741307371349,
+          "precision": 0.6966490299823633,
+          "dead_recall": 0.5,
+          "extra": 172
+        },
+        "Thyroid": {
+          "matched": 185,
+          "total": 275,
+          "candidates": 273,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6727272727272727,
+          "precision": 0.6776556776556777,
+          "dead_recall": null,
+          "extra": 88
+        },
+        "Cervix": {
+          "matched": 472,
+          "total": 733,
+          "candidates": 626,
+          "dead_hit": 6,
+          "dead_total": 15,
+          "recall": 0.6439290586630286,
+          "precision": 0.7539936102236422,
+          "dead_recall": 0.4,
+          "extra": 154
+        },
+        "Adrenal_gland": {
+          "matched": 298,
+          "total": 446,
+          "candidates": 386,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6681614349775785,
+          "precision": 0.772020725388601,
+          "dead_recall": null,
+          "extra": 88
+        },
+        "Pancreatic": {
+          "matched": 144,
+          "total": 238,
+          "candidates": 201,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6050420168067226,
+          "precision": 0.7164179104477612,
+          "dead_recall": null,
+          "extra": 57
+        },
+        "Bile-duct": {
+          "matched": 376,
+          "total": 579,
+          "candidates": 521,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6493955094991365,
+          "precision": 0.7216890595009597,
+          "dead_recall": null,
+          "extra": 145
+        },
+        "Testis": {
+          "matched": 222,
+          "total": 341,
+          "candidates": 292,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.6510263929618768,
+          "precision": 0.7602739726027398,
+          "dead_recall": null,
+          "extra": 70
+        },
+        "Bladder": {
+          "matched": 48,
+          "total": 64,
+          "candidates": 55,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.75,
+          "precision": 0.8727272727272727,
+          "dead_recall": null,
+          "extra": 7
+        },
+        "HeadNeck": {
+          "matched": 126,
+          "total": 192,
+          "candidates": 172,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.65625,
+          "precision": 0.7325581395348837,
+          "dead_recall": null,
+          "extra": 46
+        },
+        "Liver": {
+          "matched": 224,
+          "total": 284,
+          "candidates": 279,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.7887323943661971,
+          "precision": 0.8028673835125448,
+          "dead_recall": null,
+          "extra": 55
+        },
+        "Skin": {
+          "matched": 213,
+          "total": 346,
+          "candidates": 294,
+          "dead_hit": 0,
+          "dead_total": 0,
+          "recall": 0.615606936416185,
+          "precision": 0.7244897959183674,
+          "dead_recall": null,
+          "extra": 81
+        },
+        "Uterus": {
+          "matched": 70,
+          "total": 110,
+          "candidates": 106,
+          "dead_hit": 1,
+          "dead_total": 1,
+          "recall": 0.6363636363636364,
+          "precision": 0.660377358490566,
+          "dead_recall": 1.0,
+          "extra": 36
+        }
+      },
+      "status": {
+        "epoch": 130,
+        "epoch_zero_based": 129,
+        "active_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "head_lr": 2.9999999999999997e-05,
+        "encoder_lr": 1.0000000000000002e-06,
+        "train_loss": 0.13105372914340915,
+        "training_seconds": 61.82429524487816,
+        "images": 2134,
+        "optimizer_steps": 134,
+        "batch_lengths": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          6
+        ],
+        "peak_memory": 6650312704,
+        "last_gradnorm": 3.4973270893096924,
+        "precision": {
+          "encoder": "torch.bfloat16",
+          "head": "torch.bfloat16"
+        },
+        "active_qkv_gradient_norms": {
+          "0": 0.005235529039055109,
+          "1": 0.04289623722434044,
+          "2": 0.016262726858258247,
+          "3": 0.0184676181524992,
+          "4": 0.023812688887119293,
+          "5": 0.02934100478887558,
+          "6": 0.029642080888152122,
+          "7": 0.035903915762901306,
+          "8": 0.039992883801460266,
+          "9": 0.058743901550769806,
+          "10": 0.06813686341047287,
+          "11": 0.08102783560752869,
+          "12": 0.06995722651481628,
+          "13": 0.070244200527668,
+          "14": 0.07192759960889816,
+          "15": 0.07046354562044144,
+          "16": 0.07070986926555634,
+          "17": 0.07383463531732559,
+          "18": 0.06208951026201248,
+          "19": 0.0627993792295456,
+          "20": 0.07075455039739609,
+          "21": 0.07654158771038055,
+          "22": 0.08344397693872452,
+          "23": 0.08098718523979187
+        },
+        "head_adam_step": 17420,
+        "block_adam_steps": {
+          "0": 6700,
+          "1": 6700,
+          "2": 6700,
+          "3": 6700,
+          "4": 6700,
+          "5": 6700,
+          "6": 6700,
+          "7": 6700,
+          "8": 6700,
+          "9": 6700,
+          "10": 6700,
+          "11": 6700,
+          "12": 10720,
+          "13": 10720,
+          "14": 10720,
+          "15": 10720,
+          "16": 10720,
+          "17": 10720,
+          "18": 10720,
+          "19": 10720,
+          "20": 14070,
+          "21": 14070,
+          "22": 14070,
+          "23": 14070
+        },
+        "checkpoint_bytes": 3668184406,
+        "checkpoint_seconds": 13.514235663227737,
+        "elapsed_seconds": 6799.922044672072
+      },
+      "complete": {
+        "epochs": 130,
+        "exit_code": 0,
+        "last_final_model_equal": true,
+        "final_reload_equal": true,
+        "elapsed_seconds": 6836.700965469005
+      }
+    }
+  },
+  "pairs": {
+    "19": {
+      "delta": {
+        "matched": -480,
+        "candidates": -278,
+        "extra": 202,
+        "dead_hit": -2,
+        "recall": -0.03918367346938778,
+        "precision": -0.027272394611037476,
+        "dead_recall": -0.01379310344827589
+      },
+      "dead_images": [
+        {
+          "image": 178,
+          "tissue": "Breast",
+          "dead_total": 1,
+          "C": 0,
+          "G": 0,
+          "delta": 0
+        },
+        {
+          "image": 776,
+          "tissue": "Colon",
+          "dead_total": 7,
+          "C": 1,
+          "G": 2,
+          "delta": 1
+        },
+        {
+          "image": 1025,
+          "tissue": "Lung",
+          "dead_total": 25,
+          "C": 18,
+          "G": 17,
+          "delta": -1
+        },
+        {
+          "image": 1037,
+          "tissue": "Lung",
+          "dead_total": 20,
+          "C": 12,
+          "G": 11,
+          "delta": -1
+        },
+        {
+          "image": 1038,
+          "tissue": "Lung",
+          "dead_total": 15,
+          "C": 10,
+          "G": 11,
+          "delta": 1
+        },
+        {
+          "image": 1482,
+          "tissue": "Colon",
+          "dead_total": 49,
+          "C": 13,
+          "G": 11,
+          "delta": -2
+        },
+        {
+          "image": 1756,
+          "tissue": "Cervix",
+          "dead_total": 15,
+          "C": 6,
+          "G": 10,
+          "delta": 4
+        },
+        {
+          "image": 2076,
+          "tissue": "Esophagus",
+          "dead_total": 8,
+          "C": 8,
+          "G": 4,
+          "delta": -4
+        },
+        {
+          "image": 2482,
+          "tissue": "Stomach",
+          "dead_total": 3,
+          "C": 0,
+          "G": 0,
+          "delta": 0
+        },
+        {
+          "image": 2485,
+          "tissue": "Stomach",
+          "dead_total": 1,
+          "C": 1,
+          "G": 1,
+          "delta": 0
+        },
+        {
+          "image": 2587,
+          "tissue": "Uterus",
+          "dead_total": 1,
+          "C": 1,
+          "G": 1,
+          "delta": 0
+        }
+      ],
+      "fixed_examples": [
+        {
+          "image": 178,
+          "tissue": "Breast",
+          "C": {
+            "matched": 20,
+            "total": 40,
+            "candidates": 32,
+            "dead_hit": 0,
+            "dead_total": 1,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 18,
+            "total": 40,
+            "candidates": 30,
+            "dead_hit": 0,
+            "dead_total": 1,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [
+            {
+              "object_index": 0,
+              "cls": 2,
+              "center_yx": [
+                200,
+                214
+              ],
+              "interior": true,
+              "area": 258,
+              "nearest_C": 92.41753080449618,
+              "nearest_G": 1.0
+            },
+            {
+              "object_index": 10,
+              "cls": 5,
+              "center_yx": [
+                23,
+                133
+              ],
+              "interior": true,
+              "area": 485,
+              "nearest_C": 4.47213595499958,
+              "nearest_G": 2.8284271247461903
+            },
+            {
+              "object_index": 18,
+              "cls": 5,
+              "center_yx": [
+                51,
+                5
+              ],
+              "interior": false,
+              "area": 159,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 3.0
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 14,
+              "cls": 5,
+              "center_yx": [
+                35,
+                73
+              ],
+              "interior": true,
+              "area": 545,
+              "nearest_C": 3.0,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 23,
+              "cls": 5,
+              "center_yx": [
+                71,
+                38
+              ],
+              "interior": true,
+              "area": 391,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 37.12142238654117
+            },
+            {
+              "object_index": 25,
+              "cls": 5,
+              "center_yx": [
+                67,
+                179
+              ],
+              "interior": true,
+              "area": 503,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 3.605551275463989
+            },
+            {
+              "object_index": 34,
+              "cls": 5,
+              "center_yx": [
+                124,
+                32
+              ],
+              "interior": true,
+              "area": 440,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 38,
+              "cls": 5,
+              "center_yx": [
+                184,
+                0
+              ],
+              "interior": false,
+              "area": 6,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 21.0
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 1,
+              "cls": 3,
+              "center_yx": [
+                150,
+                250
+              ],
+              "interior": false,
+              "area": 286,
+              "nearest_C": 72.67048919609665,
+              "nearest_G": 62.42595614005443
+            },
+            {
+              "object_index": 3,
+              "cls": 4,
+              "center_yx": [
+                191,
+                86
+              ],
+              "interior": true,
+              "area": 286,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 5.0
+            },
+            {
+              "object_index": 4,
+              "cls": 5,
+              "center_yx": [
+                1,
+                253
+              ],
+              "interior": false,
+              "area": 18,
+              "nearest_C": 21.095023109728988,
+              "nearest_G": 21.095023109728988
+            },
+            {
+              "object_index": 8,
+              "cls": 5,
+              "center_yx": [
+                13,
+                82
+              ],
+              "interior": true,
+              "area": 491,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 4.47213595499958
+            },
+            {
+              "object_index": 11,
+              "cls": 5,
+              "center_yx": [
+                16,
+                56
+              ],
+              "interior": true,
+              "area": 275,
+              "nearest_C": 23.53720459187964,
+              "nearest_G": 22.561028345356956
+            },
+            {
+              "object_index": 13,
+              "cls": 5,
+              "center_yx": [
+                20,
+                109
+              ],
+              "interior": true,
+              "area": 444,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 15,
+              "cls": 5,
+              "center_yx": [
+                49,
+                240
+              ],
+              "interior": true,
+              "area": 448,
+              "nearest_C": 4.47213595499958,
+              "nearest_G": 23.706539182259394
+            },
+            {
+              "object_index": 17,
+              "cls": 5,
+              "center_yx": [
+                51,
+                255
+              ],
+              "interior": false,
+              "area": 8,
+              "nearest_C": 11.704699910719626,
+              "nearest_G": 37.107950630558946
+            },
+            {
+              "object_index": 19,
+              "cls": 5,
+              "center_yx": [
+                54,
+                32
+              ],
+              "interior": true,
+              "area": 373,
+              "nearest_C": 17.46424919657298,
+              "nearest_G": 27.0
+            },
+            {
+              "object_index": 21,
+              "cls": 5,
+              "center_yx": [
+                64,
+                16
+              ],
+              "interior": true,
+              "area": 312,
+              "nearest_C": 14.142135623730951,
+              "nearest_G": 14.866068747318506
+            },
+            {
+              "object_index": 22,
+              "cls": 5,
+              "center_yx": [
+                66,
+                143
+              ],
+              "interior": true,
+              "area": 499,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 3.605551275463989
+            },
+            {
+              "object_index": 24,
+              "cls": 5,
+              "center_yx": [
+                67,
+                201
+              ],
+              "interior": true,
+              "area": 248,
+              "nearest_C": 20.12461179749811,
+              "nearest_G": 19.313207915827967
+            },
+            {
+              "object_index": 30,
+              "cls": 5,
+              "center_yx": [
+                91,
+                203
+              ],
+              "interior": true,
+              "area": 261,
+              "nearest_C": 6.082762530298219,
+              "nearest_G": 32.2490309931942
+            },
+            {
+              "object_index": 31,
+              "cls": 5,
+              "center_yx": [
+                99,
+                136
+              ],
+              "interior": true,
+              "area": 291,
+              "nearest_C": 8.54400374531753,
+              "nearest_G": 7.615773105863909
+            },
+            {
+              "object_index": 32,
+              "cls": 5,
+              "center_yx": [
+                102,
+                148
+              ],
+              "interior": true,
+              "area": 404,
+              "nearest_C": 4.0,
+              "nearest_G": 5.0
+            },
+            {
+              "object_index": 36,
+              "cls": 5,
+              "center_yx": [
+                144,
+                37
+              ],
+              "interior": true,
+              "area": 354,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 23.345235059857504
+            },
+            {
+              "object_index": 39,
+              "cls": 5,
+              "center_yx": [
+                243,
+                4
+              ],
+              "interior": false,
+              "area": 152,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 3.1622776601683795
+            }
+          ]
+        },
+        {
+          "image": 776,
+          "tissue": "Colon",
+          "C": {
+            "matched": 6,
+            "total": 14,
+            "candidates": 16,
+            "dead_hit": 1,
+            "dead_total": 7,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 7,
+            "total": 14,
+            "candidates": 17,
+            "dead_hit": 2,
+            "dead_total": 7,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [
+            {
+              "object_index": 4,
+              "cls": 2,
+              "center_yx": [
+                120,
+                156
+              ],
+              "interior": true,
+              "area": 202,
+              "nearest_C": 24.839484696748443,
+              "nearest_G": 1.4142135623730951
+            },
+            {
+              "object_index": 9,
+              "cls": 4,
+              "center_yx": [
+                205,
+                201
+              ],
+              "interior": true,
+              "area": 191,
+              "nearest_C": 37.013511046643494,
+              "nearest_G": 2.0
+            },
+            {
+              "object_index": 11,
+              "cls": 4,
+              "center_yx": [
+                230,
+                19
+              ],
+              "interior": true,
+              "area": 165,
+              "nearest_C": 64.40496875241847,
+              "nearest_G": 1.4142135623730951
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 3,
+              "cls": 2,
+              "center_yx": [
+                99,
+                144
+              ],
+              "interior": true,
+              "area": 166,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 3.605551275463989
+            },
+            {
+              "object_index": 10,
+              "cls": 4,
+              "center_yx": [
+                231,
+                172
+              ],
+              "interior": true,
+              "area": 326,
+              "nearest_C": 3.0,
+              "nearest_G": 40.45985664828782
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 6,
+              "cls": 3,
+              "center_yx": [
+                85,
+                61
+              ],
+              "interior": true,
+              "area": 451,
+              "nearest_C": 28.319604517012593,
+              "nearest_G": 27.65863337187866
+            },
+            {
+              "object_index": 7,
+              "cls": 4,
+              "center_yx": [
+                148,
+                26
+              ],
+              "interior": true,
+              "area": 137,
+              "nearest_C": 30.528675044947494,
+              "nearest_G": 31.064449134018133
+            },
+            {
+              "object_index": 8,
+              "cls": 4,
+              "center_yx": [
+                179,
+                54
+              ],
+              "interior": true,
+              "area": 356,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 12,
+              "cls": 4,
+              "center_yx": [
+                238,
+                110
+              ],
+              "interior": true,
+              "area": 104,
+              "nearest_C": 62.80127387243033,
+              "nearest_G": 80.05623023850174
+            },
+            {
+              "object_index": 13,
+              "cls": 4,
+              "center_yx": [
+                244,
+                95
+              ],
+              "interior": true,
+              "area": 86,
+              "nearest_C": 76.15773105863909,
+              "nearest_G": 76.15773105863909
+            }
+          ]
+        },
+        {
+          "image": 1025,
+          "tissue": "Lung",
+          "C": {
+            "matched": 28,
+            "total": 38,
+            "candidates": 39,
+            "dead_hit": 18,
+            "dead_total": 25,
+            "small_hit": 4,
+            "small_total": 5
+          },
+          "G": {
+            "matched": 27,
+            "total": 38,
+            "candidates": 36,
+            "dead_hit": 17,
+            "dead_total": 25,
+            "small_hit": 3,
+            "small_total": 5
+          },
+          "gained": [
+            {
+              "object_index": 6,
+              "cls": 1,
+              "center_yx": [
+                216,
+                104
+              ],
+              "interior": true,
+              "area": 132,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 2.8284271247461903
+            },
+            {
+              "object_index": 10,
+              "cls": 4,
+              "center_yx": [
+                8,
+                11
+              ],
+              "interior": true,
+              "area": 93,
+              "nearest_C": 41.23105625617661,
+              "nearest_G": 1.0
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 9,
+              "cls": 1,
+              "center_yx": [
+                255,
+                61
+              ],
+              "interior": false,
+              "area": 12,
+              "nearest_C": 2.0,
+              "nearest_G": 15.264337522473747
+            },
+            {
+              "object_index": 14,
+              "cls": 4,
+              "center_yx": [
+                43,
+                212
+              ],
+              "interior": true,
+              "area": 31,
+              "nearest_C": 1.0,
+              "nearest_G": 46.06517122512408
+            },
+            {
+              "object_index": 25,
+              "cls": 4,
+              "center_yx": [
+                129,
+                55
+              ],
+              "interior": true,
+              "area": 117,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 21.400934559032695
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 13,
+              "cls": 4,
+              "center_yx": [
+                46,
+                26
+              ],
+              "interior": true,
+              "area": 176,
+              "nearest_C": 11.704699910719626,
+              "nearest_G": 12.36931687685298
+            },
+            {
+              "object_index": 15,
+              "cls": 4,
+              "center_yx": [
+                54,
+                13
+              ],
+              "interior": true,
+              "area": 184,
+              "nearest_C": 4.47213595499958,
+              "nearest_G": 5.0990195135927845
+            },
+            {
+              "object_index": 19,
+              "cls": 4,
+              "center_yx": [
+                93,
+                61
+              ],
+              "interior": true,
+              "area": 208,
+              "nearest_C": 4.47213595499958,
+              "nearest_G": 6.4031242374328485
+            },
+            {
+              "object_index": 29,
+              "cls": 4,
+              "center_yx": [
+                200,
+                255
+              ],
+              "interior": false,
+              "area": 4,
+              "nearest_C": 20.591260281974,
+              "nearest_G": 20.248456731316587
+            },
+            {
+              "object_index": 33,
+              "cls": 4,
+              "center_yx": [
+                227,
+                117
+              ],
+              "interior": true,
+              "area": 52,
+              "nearest_C": 14.142135623730951,
+              "nearest_G": 14.212670403551895
+            },
+            {
+              "object_index": 34,
+              "cls": 4,
+              "center_yx": [
+                243,
+                209
+              ],
+              "interior": true,
+              "area": 198,
+              "nearest_C": 14.866068747318506,
+              "nearest_G": 15.620499351813308
+            },
+            {
+              "object_index": 35,
+              "cls": 4,
+              "center_yx": [
+                246,
+                77
+              ],
+              "interior": true,
+              "area": 68,
+              "nearest_C": 16.64331697709324,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 36,
+              "cls": 4,
+              "center_yx": [
+                245,
+                0
+              ],
+              "interior": false,
+              "area": 4,
+              "nearest_C": 20.09975124224178,
+              "nearest_G": 20.09975124224178
+            }
+          ]
+        },
+        {
+          "image": 1037,
+          "tissue": "Lung",
+          "C": {
+            "matched": 61,
+            "total": 84,
+            "candidates": 68,
+            "dead_hit": 12,
+            "dead_total": 20,
+            "small_hit": 0,
+            "small_total": 2
+          },
+          "G": {
+            "matched": 56,
+            "total": 84,
+            "candidates": 62,
+            "dead_hit": 11,
+            "dead_total": 20,
+            "small_hit": 0,
+            "small_total": 2
+          },
+          "gained": [
+            {
+              "object_index": 72,
+              "cls": 4,
+              "center_yx": [
+                179,
+                5
+              ],
+              "interior": false,
+              "area": 103,
+              "nearest_C": 20.248456731316587,
+              "nearest_G": 1.0
+            },
+            {
+              "object_index": 79,
+              "cls": 4,
+              "center_yx": [
+                244,
+                221
+              ],
+              "interior": true,
+              "area": 142,
+              "nearest_C": 12.083045973594572,
+              "nearest_G": 2.8284271247461903
+            },
+            {
+              "object_index": 83,
+              "cls": 4,
+              "center_yx": [
+                254,
+                156
+              ],
+              "interior": false,
+              "area": 47,
+              "nearest_C": 34.058772731852805,
+              "nearest_G": 2.23606797749979
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 25,
+              "cls": 1,
+              "center_yx": [
+                187,
+                252
+              ],
+              "interior": false,
+              "area": 109,
+              "nearest_C": 1.0,
+              "nearest_G": 13.341664064126334
+            },
+            {
+              "object_index": 26,
+              "cls": 1,
+              "center_yx": [
+                194,
+                116
+              ],
+              "interior": true,
+              "area": 329,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 17.26267650163207
+            },
+            {
+              "object_index": 31,
+              "cls": 1,
+              "center_yx": [
+                238,
+                209
+              ],
+              "interior": true,
+              "area": 115,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 10.770329614269007
+            },
+            {
+              "object_index": 35,
+              "cls": 3,
+              "center_yx": [
+                24,
+                196
+              ],
+              "interior": true,
+              "area": 220,
+              "nearest_C": 3.0,
+              "nearest_G": 4.0
+            },
+            {
+              "object_index": 38,
+              "cls": 3,
+              "center_yx": [
+                53,
+                25
+              ],
+              "interior": true,
+              "area": 202,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 17.804493814764857
+            },
+            {
+              "object_index": 48,
+              "cls": 3,
+              "center_yx": [
+                177,
+                182
+              ],
+              "interior": true,
+              "area": 147,
+              "nearest_C": 0.0,
+              "nearest_G": 26.076809620810597
+            },
+            {
+              "object_index": 63,
+              "cls": 4,
+              "center_yx": [
+                67,
+                158
+              ],
+              "interior": true,
+              "area": 67,
+              "nearest_C": 1.0,
+              "nearest_G": 19.79898987322333
+            },
+            {
+              "object_index": 71,
+              "cls": 4,
+              "center_yx": [
+                170,
+                23
+              ],
+              "interior": true,
+              "area": 157,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 21.02379604162864
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 5,
+              "cls": 1,
+              "center_yx": [
+                57,
+                94
+              ],
+              "interior": true,
+              "area": 91,
+              "nearest_C": 15.524174696260024,
+              "nearest_G": 15.524174696260024
+            },
+            {
+              "object_index": 17,
+              "cls": 1,
+              "center_yx": [
+                123,
+                237
+              ],
+              "interior": true,
+              "area": 39,
+              "nearest_C": 6.082762530298219,
+              "nearest_G": 7.0710678118654755
+            },
+            {
+              "object_index": 30,
+              "cls": 1,
+              "center_yx": [
+                203,
+                254
+              ],
+              "interior": false,
+              "area": 30,
+              "nearest_C": 16.0312195418814,
+              "nearest_G": 19.849433241279208
+            },
+            {
+              "object_index": 33,
+              "cls": 3,
+              "center_yx": [
+                8,
+                254
+              ],
+              "interior": false,
+              "area": 47,
+              "nearest_C": 53.009433122794285,
+              "nearest_G": 54.00925846556311
+            },
+            {
+              "object_index": 36,
+              "cls": 3,
+              "center_yx": [
+                21,
+                233
+              ],
+              "interior": true,
+              "area": 146,
+              "nearest_C": 40.11234224026316,
+              "nearest_G": 41.10960958218893
+            },
+            {
+              "object_index": 40,
+              "cls": 3,
+              "center_yx": [
+                80,
+                59
+              ],
+              "interior": true,
+              "area": 161,
+              "nearest_C": 11.40175425099138,
+              "nearest_G": 3.605551275463989
+            },
+            {
+              "object_index": 41,
+              "cls": 3,
+              "center_yx": [
+                78,
+                25
+              ],
+              "interior": true,
+              "area": 77,
+              "nearest_C": 4.0,
+              "nearest_G": 4.47213595499958
+            },
+            {
+              "object_index": 42,
+              "cls": 3,
+              "center_yx": [
+                88,
+                49
+              ],
+              "interior": true,
+              "area": 188,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 9.219544457292887
+            },
+            {
+              "object_index": 57,
+              "cls": 4,
+              "center_yx": [
+                43,
+                37
+              ],
+              "interior": true,
+              "area": 214,
+              "nearest_C": 13.601470508735444,
+              "nearest_G": 26.92582403567252
+            },
+            {
+              "object_index": 59,
+              "cls": 4,
+              "center_yx": [
+                45,
+                247
+              ],
+              "interior": true,
+              "area": 87,
+              "nearest_C": 17.08800749063506,
+              "nearest_G": 18.027756377319946
+            },
+            {
+              "object_index": 60,
+              "cls": 4,
+              "center_yx": [
+                64,
+                186
+              ],
+              "interior": true,
+              "area": 315,
+              "nearest_C": 4.123105625617661,
+              "nearest_G": 20.615528128088304
+            },
+            {
+              "object_index": 61,
+              "cls": 4,
+              "center_yx": [
+                61,
+                0
+              ],
+              "interior": false,
+              "area": 2,
+              "nearest_C": 12.649110640673518,
+              "nearest_G": 11.40175425099138
+            },
+            {
+              "object_index": 65,
+              "cls": 4,
+              "center_yx": [
+                85,
+                169
+              ],
+              "interior": true,
+              "area": 189,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 14.317821063276353
+            },
+            {
+              "object_index": 67,
+              "cls": 4,
+              "center_yx": [
+                98,
+                180
+              ],
+              "interior": true,
+              "area": 65,
+              "nearest_C": 13.45362404707371,
+              "nearest_G": 20.0
+            },
+            {
+              "object_index": 70,
+              "cls": 4,
+              "center_yx": [
+                149,
+                249
+              ],
+              "interior": false,
+              "area": 191,
+              "nearest_C": 25.709920264364882,
+              "nearest_G": 25.495097567963924
+            },
+            {
+              "object_index": 75,
+              "cls": 4,
+              "center_yx": [
+                202,
+                29
+              ],
+              "interior": true,
+              "area": 44,
+              "nearest_C": 21.2602916254693,
+              "nearest_G": 14.422205101855956
+            },
+            {
+              "object_index": 76,
+              "cls": 4,
+              "center_yx": [
+                211,
+                14
+              ],
+              "interior": true,
+              "area": 123,
+              "nearest_C": 38.28837943815329,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 77,
+              "cls": 4,
+              "center_yx": [
+                216,
+                2
+              ],
+              "interior": false,
+              "area": 66,
+              "nearest_C": 49.193495504995376,
+              "nearest_G": 16.15549442140351
+            },
+            {
+              "object_index": 80,
+              "cls": 4,
+              "center_yx": [
+                252,
+                242
+              ],
+              "interior": false,
+              "area": 106,
+              "nearest_C": 21.213203435596427,
+              "nearest_G": 21.213203435596427
+            },
+            {
+              "object_index": 81,
+              "cls": 4,
+              "center_yx": [
+                253,
+                109
+              ],
+              "interior": false,
+              "area": 38,
+              "nearest_C": 35.35533905932738,
+              "nearest_G": 34.0
+            }
+          ]
+        },
+        {
+          "image": 584,
+          "tissue": "Breast",
+          "C": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [],
+          "lost": [],
+          "missed_both": []
+        },
+        {
+          "image": 812,
+          "tissue": "Colon",
+          "C": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [],
+          "lost": [],
+          "missed_both": []
+        },
+        {
+          "image": 1,
+          "tissue": "Breast",
+          "C": {
+            "matched": 5,
+            "total": 10,
+            "candidates": 11,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 3,
+            "total": 10,
+            "candidates": 8,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [
+            {
+              "object_index": 9,
+              "cls": 3,
+              "center_yx": [
+                48,
+                250
+              ],
+              "interior": false,
+              "area": 327,
+              "nearest_C": 41.48493702538308,
+              "nearest_G": 2.23606797749979
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 1,
+              "cls": 1,
+              "center_yx": [
+                20,
+                2
+              ],
+              "interior": false,
+              "area": 106,
+              "nearest_C": 1.0,
+              "nearest_G": 67.1863081289633
+            },
+            {
+              "object_index": 3,
+              "cls": 1,
+              "center_yx": [
+                140,
+                79
+              ],
+              "interior": true,
+              "area": 1062,
+              "nearest_C": 0.0,
+              "nearest_G": 32.2490309931942
+            },
+            {
+              "object_index": 4,
+              "cls": 1,
+              "center_yx": [
+                167,
+                66
+              ],
+              "interior": true,
+              "area": 832,
+              "nearest_C": 3.0,
+              "nearest_G": 3.1622776601683795
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 0,
+              "cls": 1,
+              "center_yx": [
+                23,
+                72
+              ],
+              "interior": true,
+              "area": 925,
+              "nearest_C": 6.324555320336759,
+              "nearest_G": 8.54400374531753
+            },
+            {
+              "object_index": 5,
+              "cls": 1,
+              "center_yx": [
+                188,
+                77
+              ],
+              "interior": true,
+              "area": 813,
+              "nearest_C": 7.810249675906654,
+              "nearest_G": 24.413111231467404
+            },
+            {
+              "object_index": 6,
+              "cls": 1,
+              "center_yx": [
+                209,
+                60
+              ],
+              "interior": true,
+              "area": 868,
+              "nearest_C": 19.209372712298546,
+              "nearest_G": 34.20526275297414
+            },
+            {
+              "object_index": 7,
+              "cls": 1,
+              "center_yx": [
+                20,
+                145
+              ],
+              "interior": true,
+              "area": 2818,
+              "nearest_C": 71.56814934033156,
+              "nearest_G": 3.605551275463989
+            }
+          ]
+        },
+        {
+          "image": 7,
+          "tissue": "Breast",
+          "C": {
+            "matched": 3,
+            "total": 10,
+            "candidates": 10,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 1,
+            "total": 10,
+            "candidates": 8,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [],
+          "lost": [
+            {
+              "object_index": 3,
+              "cls": 1,
+              "center_yx": [
+                127,
+                226
+              ],
+              "interior": true,
+              "area": 1252,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 4.47213595499958
+            },
+            {
+              "object_index": 8,
+              "cls": 3,
+              "center_yx": [
+                56,
+                218
+              ],
+              "interior": true,
+              "area": 781,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 3.605551275463989
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 0,
+              "cls": 1,
+              "center_yx": [
+                81,
+                78
+              ],
+              "interior": true,
+              "area": 1819,
+              "nearest_C": 6.082762530298219,
+              "nearest_G": 7.0
+            },
+            {
+              "object_index": 1,
+              "cls": 1,
+              "center_yx": [
+                113,
+                128
+              ],
+              "interior": true,
+              "area": 1002,
+              "nearest_C": 14.866068747318506,
+              "nearest_G": 16.401219466856727
+            },
+            {
+              "object_index": 2,
+              "cls": 1,
+              "center_yx": [
+                121,
+                90
+              ],
+              "interior": true,
+              "area": 1210,
+              "nearest_C": 44.77722635447622,
+              "nearest_G": 44.28317965096906
+            },
+            {
+              "object_index": 4,
+              "cls": 1,
+              "center_yx": [
+                130,
+                143
+              ],
+              "interior": true,
+              "area": 964,
+              "nearest_C": 8.06225774829855,
+              "nearest_G": 7.280109889280518
+            },
+            {
+              "object_index": 5,
+              "cls": 1,
+              "center_yx": [
+                146,
+                19
+              ],
+              "interior": false,
+              "area": 2024,
+              "nearest_C": 4.123105625617661,
+              "nearest_G": 5.385164807134504
+            },
+            {
+              "object_index": 6,
+              "cls": 1,
+              "center_yx": [
+                188,
+                223
+              ],
+              "interior": false,
+              "area": 4986,
+              "nearest_C": 20.248456731316587,
+              "nearest_G": 59.00847396772772
+            },
+            {
+              "object_index": 9,
+              "cls": 3,
+              "center_yx": [
+                104,
+                2
+              ],
+              "interior": false,
+              "area": 62,
+              "nearest_C": 7.0,
+              "nearest_G": 45.60701700396552
+            }
+          ]
+        }
+      ],
+      "tissue_delta": {
+        "Breast": {
+          "matched": -137,
+          "extra": 62,
+          "dead_hit": 0,
+          "recall": -0.03546466476831478,
+          "precision": -0.02568956621820051
+        },
+        "Colon": {
+          "matched": -107,
+          "extra": 56,
+          "dead_hit": -1,
+          "recall": -0.04526226734348565,
+          "precision": -0.04080907272396639
+        },
+        "Lung": {
+          "matched": -29,
+          "extra": -1,
+          "dead_hit": -1,
+          "recall": -0.051236749116607694,
+          "precision": -0.015695888392453172
+        },
+        "Kidney": {
+          "matched": -15,
+          "extra": -10,
+          "dead_hit": 0,
+          "recall": -0.07425742574257432,
+          "precision": 0.03066666666666673
+        },
+        "Prostate": {
+          "matched": -19,
+          "extra": 14,
+          "dead_hit": 0,
+          "recall": -0.05507246376811592,
+          "precision": -0.05070573282493818
+        },
+        "Stomach": {
+          "matched": -6,
+          "extra": 3,
+          "dead_hit": 0,
+          "recall": -0.017964071856287456,
+          "precision": -0.011408842625991955
+        },
+        "Ovarian": {
+          "matched": -13,
+          "extra": 2,
+          "dead_hit": 0,
+          "recall": -0.052208835341365445,
+          "precision": -0.02644176994317926
+        },
+        "Esophagus": {
+          "matched": -40,
+          "extra": 10,
+          "dead_hit": -4,
+          "recall": -0.05563282336578579,
+          "precision": -0.033057704749496986
+        },
+        "Thyroid": {
+          "matched": -13,
+          "extra": 7,
+          "dead_hit": 0,
+          "recall": -0.047272727272727244,
+          "precision": -0.031481481481481444
+        },
+        "Cervix": {
+          "matched": -25,
+          "extra": 5,
+          "dead_hit": 4,
+          "recall": -0.034106412005457054,
+          "precision": -0.014866372000416073
+        },
+        "Adrenal_gland": {
+          "matched": -15,
+          "extra": 7,
+          "dead_hit": 0,
+          "recall": -0.03363228699551568,
+          "precision": -0.02322572297341008
+        },
+        "Pancreatic": {
+          "matched": -8,
+          "extra": 5,
+          "dead_hit": 0,
+          "recall": -0.03361344537815125,
+          "precision": -0.028313280995958534
+        },
+        "Bile-duct": {
+          "matched": -11,
+          "extra": 9,
+          "dead_hit": 0,
+          "recall": -0.01899827288428324,
+          "precision": -0.018199300506820615
+        },
+        "Testis": {
+          "matched": -12,
+          "extra": 6,
+          "dead_hit": 0,
+          "recall": -0.035190615835777206,
+          "precision": -0.02489197388985931
+        },
+        "Bladder": {
+          "matched": -8,
+          "extra": -7,
+          "dead_hit": 0,
+          "recall": -0.125,
+          "precision": 0.09126984126984128
+        },
+        "HeadNeck": {
+          "matched": -8,
+          "extra": 11,
+          "dead_hit": 0,
+          "recall": -0.04166666666666663,
+          "precision": -0.060811292507307324
+        },
+        "Liver": {
+          "matched": -6,
+          "extra": -2,
+          "dead_hit": 0,
+          "recall": -0.021126760563380254,
+          "precision": 0.002128688921141819
+        },
+        "Skin": {
+          "matched": -3,
+          "extra": 23,
+          "dead_hit": 0,
+          "recall": -0.00867052023121384,
+          "precision": -0.06640185369083085
+        },
+        "Uterus": {
+          "matched": -5,
+          "extra": 2,
+          "dead_hit": 0,
+          "recall": -0.045454545454545525,
+          "precision": -0.02903462172559068
+        }
+      },
+      "training_time_ratio": 1.2044281305679472,
+      "early_block_lr_exposure_ratio": 0.21246134990768228,
+      "warmup_loss_max_abs_difference": 0.1731139888747788,
+      "warmup_loss_differences": [
+        -0.0007383239079326032,
+        0.05730429378311097,
+        -0.12415146534422794,
+        -0.03579184250956713,
+        0.021491635147387944,
+        -0.11405736973270053,
+        -0.016920283003845515,
+        0.04082693929077874,
+        0.1731139888747788,
+        -0.03314777510458877,
+        0.053813616807145914,
+        0.03906337306559804,
+        0.02796916327078769,
+        -0.010346651440372945,
+        -0.021586289781214685,
+        -0.04265222637700261,
+        -0.04420262809769504,
+        -0.010938494001020427,
+        -0.03046208025142194,
+        0.017778916568988556,
+        -0.02015114903114834,
+        -0.010244900837275361,
+        -0.017799135726975113,
+        -0.01242143393344941,
+        -0.013260768330197736
+      ]
+    },
+    "1": {
+      "delta": {
+        "matched": -347,
+        "candidates": -87,
+        "extra": 260,
+        "dead_hit": 6,
+        "recall": -0.028326530612244993,
+        "precision": -0.027600845059866264,
+        "dead_recall": 0.04137931034482761
+      },
+      "dead_images": [
+        {
+          "image": 178,
+          "tissue": "Breast",
+          "dead_total": 1,
+          "C": 0,
+          "G": 0,
+          "delta": 0
+        },
+        {
+          "image": 776,
+          "tissue": "Colon",
+          "dead_total": 7,
+          "C": 0,
+          "G": 4,
+          "delta": 4
+        },
+        {
+          "image": 1025,
+          "tissue": "Lung",
+          "dead_total": 25,
+          "C": 18,
+          "G": 17,
+          "delta": -1
+        },
+        {
+          "image": 1037,
+          "tissue": "Lung",
+          "dead_total": 20,
+          "C": 12,
+          "G": 12,
+          "delta": 0
+        },
+        {
+          "image": 1038,
+          "tissue": "Lung",
+          "dead_total": 15,
+          "C": 8,
+          "G": 8,
+          "delta": 0
+        },
+        {
+          "image": 1482,
+          "tissue": "Colon",
+          "dead_total": 49,
+          "C": 11,
+          "G": 17,
+          "delta": 6
+        },
+        {
+          "image": 1756,
+          "tissue": "Cervix",
+          "dead_total": 15,
+          "C": 7,
+          "G": 6,
+          "delta": -1
+        },
+        {
+          "image": 2076,
+          "tissue": "Esophagus",
+          "dead_total": 8,
+          "C": 6,
+          "G": 4,
+          "delta": -2
+        },
+        {
+          "image": 2482,
+          "tissue": "Stomach",
+          "dead_total": 3,
+          "C": 0,
+          "G": 0,
+          "delta": 0
+        },
+        {
+          "image": 2485,
+          "tissue": "Stomach",
+          "dead_total": 1,
+          "C": 1,
+          "G": 1,
+          "delta": 0
+        },
+        {
+          "image": 2587,
+          "tissue": "Uterus",
+          "dead_total": 1,
+          "C": 1,
+          "G": 1,
+          "delta": 0
+        }
+      ],
+      "fixed_examples": [
+        {
+          "image": 178,
+          "tissue": "Breast",
+          "C": {
+            "matched": 19,
+            "total": 40,
+            "candidates": 30,
+            "dead_hit": 0,
+            "dead_total": 1,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 22,
+            "total": 40,
+            "candidates": 33,
+            "dead_hit": 0,
+            "dead_total": 1,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [
+            {
+              "object_index": 0,
+              "cls": 2,
+              "center_yx": [
+                200,
+                214
+              ],
+              "interior": true,
+              "area": 258,
+              "nearest_C": 24.166091947189145,
+              "nearest_G": 2.23606797749979
+            },
+            {
+              "object_index": 2,
+              "cls": 3,
+              "center_yx": [
+                179,
+                123
+              ],
+              "interior": true,
+              "area": 630,
+              "nearest_C": 35.4400902933387,
+              "nearest_G": 0.0
+            },
+            {
+              "object_index": 4,
+              "cls": 5,
+              "center_yx": [
+                1,
+                253
+              ],
+              "interior": false,
+              "area": 18,
+              "nearest_C": 20.09975124224178,
+              "nearest_G": 2.0
+            },
+            {
+              "object_index": 6,
+              "cls": 5,
+              "center_yx": [
+                6,
+                20
+              ],
+              "interior": false,
+              "area": 438,
+              "nearest_C": 49.72926703662542,
+              "nearest_G": 1.0
+            },
+            {
+              "object_index": 13,
+              "cls": 5,
+              "center_yx": [
+                20,
+                109
+              ],
+              "interior": true,
+              "area": 444,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 2.0
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 34,
+              "cls": 5,
+              "center_yx": [
+                124,
+                32
+              ],
+              "interior": true,
+              "area": 440,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 4.123105625617661
+            },
+            {
+              "object_index": 36,
+              "cls": 5,
+              "center_yx": [
+                144,
+                37
+              ],
+              "interior": true,
+              "area": 354,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 24.331050121192877
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 1,
+              "cls": 3,
+              "center_yx": [
+                150,
+                250
+              ],
+              "interior": false,
+              "area": 286,
+              "nearest_C": 72.67048919609665,
+              "nearest_G": 63.8200595424354
+            },
+            {
+              "object_index": 3,
+              "cls": 4,
+              "center_yx": [
+                191,
+                86
+              ],
+              "interior": true,
+              "area": 286,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 5.0
+            },
+            {
+              "object_index": 8,
+              "cls": 5,
+              "center_yx": [
+                13,
+                82
+              ],
+              "interior": true,
+              "area": 491,
+              "nearest_C": 4.47213595499958,
+              "nearest_G": 5.385164807134504
+            },
+            {
+              "object_index": 10,
+              "cls": 5,
+              "center_yx": [
+                23,
+                133
+              ],
+              "interior": true,
+              "area": 485,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 5.0990195135927845
+            },
+            {
+              "object_index": 11,
+              "cls": 5,
+              "center_yx": [
+                16,
+                56
+              ],
+              "interior": true,
+              "area": 275,
+              "nearest_C": 22.561028345356956,
+              "nearest_G": 21.587033144922902
+            },
+            {
+              "object_index": 15,
+              "cls": 5,
+              "center_yx": [
+                49,
+                240
+              ],
+              "interior": true,
+              "area": 448,
+              "nearest_C": 22.847319317591726,
+              "nearest_G": 23.259406699226016
+            },
+            {
+              "object_index": 17,
+              "cls": 5,
+              "center_yx": [
+                51,
+                255
+              ],
+              "interior": false,
+              "area": 8,
+              "nearest_C": 36.6742416417845,
+              "nearest_G": 36.87817782917155
+            },
+            {
+              "object_index": 18,
+              "cls": 5,
+              "center_yx": [
+                51,
+                5
+              ],
+              "interior": false,
+              "area": 159,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 19,
+              "cls": 5,
+              "center_yx": [
+                54,
+                32
+              ],
+              "interior": true,
+              "area": 373,
+              "nearest_C": 16.76305461424021,
+              "nearest_G": 6.324555320336759
+            },
+            {
+              "object_index": 21,
+              "cls": 5,
+              "center_yx": [
+                64,
+                16
+              ],
+              "interior": true,
+              "area": 312,
+              "nearest_C": 13.45362404707371,
+              "nearest_G": 14.142135623730951
+            },
+            {
+              "object_index": 22,
+              "cls": 5,
+              "center_yx": [
+                66,
+                143
+              ],
+              "interior": true,
+              "area": 499,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 3.605551275463989
+            },
+            {
+              "object_index": 24,
+              "cls": 5,
+              "center_yx": [
+                67,
+                201
+              ],
+              "interior": true,
+              "area": 248,
+              "nearest_C": 20.12461179749811,
+              "nearest_G": 19.697715603592208
+            },
+            {
+              "object_index": 30,
+              "cls": 5,
+              "center_yx": [
+                91,
+                203
+              ],
+              "interior": true,
+              "area": 261,
+              "nearest_C": 6.082762530298219,
+              "nearest_G": 4.0
+            },
+            {
+              "object_index": 31,
+              "cls": 5,
+              "center_yx": [
+                99,
+                136
+              ],
+              "interior": true,
+              "area": 291,
+              "nearest_C": 7.615773105863909,
+              "nearest_G": 7.615773105863909
+            },
+            {
+              "object_index": 32,
+              "cls": 5,
+              "center_yx": [
+                102,
+                148
+              ],
+              "interior": true,
+              "area": 404,
+              "nearest_C": 5.0,
+              "nearest_G": 5.0
+            },
+            {
+              "object_index": 39,
+              "cls": 5,
+              "center_yx": [
+                243,
+                4
+              ],
+              "interior": false,
+              "area": 152,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 3.1622776601683795
+            }
+          ]
+        },
+        {
+          "image": 776,
+          "tissue": "Colon",
+          "C": {
+            "matched": 4,
+            "total": 14,
+            "candidates": 17,
+            "dead_hit": 0,
+            "dead_total": 7,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 8,
+            "total": 14,
+            "candidates": 15,
+            "dead_hit": 4,
+            "dead_total": 7,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [
+            {
+              "object_index": 0,
+              "cls": 2,
+              "center_yx": [
+                5,
+                231
+              ],
+              "interior": false,
+              "area": 125,
+              "nearest_C": 27.202941017470888,
+              "nearest_G": 2.0
+            },
+            {
+              "object_index": 7,
+              "cls": 4,
+              "center_yx": [
+                148,
+                26
+              ],
+              "interior": true,
+              "area": 137,
+              "nearest_C": 8.94427190999916,
+              "nearest_G": 0.0
+            },
+            {
+              "object_index": 8,
+              "cls": 4,
+              "center_yx": [
+                179,
+                54
+              ],
+              "interior": true,
+              "area": 356,
+              "nearest_C": 3.605551275463989,
+              "nearest_G": 2.23606797749979
+            },
+            {
+              "object_index": 9,
+              "cls": 4,
+              "center_yx": [
+                205,
+                201
+              ],
+              "interior": true,
+              "area": 191,
+              "nearest_C": 4.123105625617661,
+              "nearest_G": 3.0
+            },
+            {
+              "object_index": 11,
+              "cls": 4,
+              "center_yx": [
+                230,
+                19
+              ],
+              "interior": true,
+              "area": 165,
+              "nearest_C": 29.154759474226502,
+              "nearest_G": 1.0
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 1,
+              "cls": 2,
+              "center_yx": [
+                22,
+                211
+              ],
+              "interior": true,
+              "area": 555,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 24.758836806279895
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 3,
+              "cls": 2,
+              "center_yx": [
+                99,
+                144
+              ],
+              "interior": true,
+              "area": 166,
+              "nearest_C": 23.345235059857504,
+              "nearest_G": 24.186773244895647
+            },
+            {
+              "object_index": 6,
+              "cls": 3,
+              "center_yx": [
+                85,
+                61
+              ],
+              "interior": true,
+              "area": 451,
+              "nearest_C": 26.90724809414742,
+              "nearest_G": 54.589376255824725
+            },
+            {
+              "object_index": 10,
+              "cls": 4,
+              "center_yx": [
+                231,
+                172
+              ],
+              "interior": true,
+              "area": 326,
+              "nearest_C": 41.677331968349414,
+              "nearest_G": 40.8166632639171
+            },
+            {
+              "object_index": 12,
+              "cls": 4,
+              "center_yx": [
+                238,
+                110
+              ],
+              "interior": true,
+              "area": 104,
+              "nearest_C": 80.8084154033477,
+              "nearest_G": 80.72174428244226
+            },
+            {
+              "object_index": 13,
+              "cls": 4,
+              "center_yx": [
+                244,
+                95
+              ],
+              "interior": true,
+              "area": 86,
+              "nearest_C": 77.02596964660685,
+              "nearest_G": 76.66159403508382
+            }
+          ]
+        },
+        {
+          "image": 1025,
+          "tissue": "Lung",
+          "C": {
+            "matched": 28,
+            "total": 38,
+            "candidates": 33,
+            "dead_hit": 18,
+            "dead_total": 25,
+            "small_hit": 3,
+            "small_total": 5
+          },
+          "G": {
+            "matched": 26,
+            "total": 38,
+            "candidates": 36,
+            "dead_hit": 17,
+            "dead_total": 25,
+            "small_hit": 3,
+            "small_total": 5
+          },
+          "gained": [],
+          "lost": [
+            {
+              "object_index": 6,
+              "cls": 1,
+              "center_yx": [
+                216,
+                104
+              ],
+              "interior": true,
+              "area": 132,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 35,
+              "cls": 4,
+              "center_yx": [
+                246,
+                77
+              ],
+              "interior": true,
+              "area": 68,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 41.30375285612676
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 9,
+              "cls": 1,
+              "center_yx": [
+                255,
+                61
+              ],
+              "interior": false,
+              "area": 12,
+              "nearest_C": 20.591260281974,
+              "nearest_G": 41.97618372363071
+            },
+            {
+              "object_index": 10,
+              "cls": 4,
+              "center_yx": [
+                8,
+                11
+              ],
+              "interior": true,
+              "area": 93,
+              "nearest_C": 42.15447781671598,
+              "nearest_G": 12.165525060596439
+            },
+            {
+              "object_index": 13,
+              "cls": 4,
+              "center_yx": [
+                46,
+                26
+              ],
+              "interior": true,
+              "area": 176,
+              "nearest_C": 32.55764119219941,
+              "nearest_G": 12.36931687685298
+            },
+            {
+              "object_index": 14,
+              "cls": 4,
+              "center_yx": [
+                43,
+                212
+              ],
+              "interior": true,
+              "area": 31,
+              "nearest_C": 45.18849411078001,
+              "nearest_G": 16.1245154965971
+            },
+            {
+              "object_index": 15,
+              "cls": 4,
+              "center_yx": [
+                54,
+                13
+              ],
+              "interior": true,
+              "area": 184,
+              "nearest_C": 21.587033144922902,
+              "nearest_G": 5.0990195135927845
+            },
+            {
+              "object_index": 19,
+              "cls": 4,
+              "center_yx": [
+                93,
+                61
+              ],
+              "interior": true,
+              "area": 208,
+              "nearest_C": 5.385164807134504,
+              "nearest_G": 4.123105625617661
+            },
+            {
+              "object_index": 29,
+              "cls": 4,
+              "center_yx": [
+                200,
+                255
+              ],
+              "interior": false,
+              "area": 4,
+              "nearest_C": 20.591260281974,
+              "nearest_G": 21.095023109728988
+            },
+            {
+              "object_index": 33,
+              "cls": 4,
+              "center_yx": [
+                227,
+                117
+              ],
+              "interior": true,
+              "area": 52,
+              "nearest_C": 14.866068747318506,
+              "nearest_G": 14.142135623730951
+            },
+            {
+              "object_index": 34,
+              "cls": 4,
+              "center_yx": [
+                243,
+                209
+              ],
+              "interior": true,
+              "area": 198,
+              "nearest_C": 14.142135623730951,
+              "nearest_G": 14.142135623730951
+            },
+            {
+              "object_index": 36,
+              "cls": 4,
+              "center_yx": [
+                245,
+                0
+              ],
+              "interior": false,
+              "area": 4,
+              "nearest_C": 20.09975124224178,
+              "nearest_G": 20.024984394500787
+            }
+          ]
+        },
+        {
+          "image": 1037,
+          "tissue": "Lung",
+          "C": {
+            "matched": 60,
+            "total": 84,
+            "candidates": 68,
+            "dead_hit": 12,
+            "dead_total": 20,
+            "small_hit": 0,
+            "small_total": 2
+          },
+          "G": {
+            "matched": 57,
+            "total": 84,
+            "candidates": 67,
+            "dead_hit": 12,
+            "dead_total": 20,
+            "small_hit": 0,
+            "small_total": 2
+          },
+          "gained": [
+            {
+              "object_index": 0,
+              "cls": 1,
+              "center_yx": [
+                0,
+                93
+              ],
+              "interior": false,
+              "area": 25,
+              "nearest_C": 22.02271554554524,
+              "nearest_G": 3.0
+            },
+            {
+              "object_index": 25,
+              "cls": 1,
+              "center_yx": [
+                187,
+                252
+              ],
+              "interior": false,
+              "area": 109,
+              "nearest_C": 14.317821063276353,
+              "nearest_G": 1.0
+            },
+            {
+              "object_index": 79,
+              "cls": 4,
+              "center_yx": [
+                244,
+                221
+              ],
+              "interior": true,
+              "area": 142,
+              "nearest_C": 12.529964086141668,
+              "nearest_G": 1.4142135623730951
+            },
+            {
+              "object_index": 83,
+              "cls": 4,
+              "center_yx": [
+                254,
+                156
+              ],
+              "interior": false,
+              "area": 47,
+              "nearest_C": 34.058772731852805,
+              "nearest_G": 1.4142135623730951
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 3,
+              "cls": 1,
+              "center_yx": [
+                52,
+                110
+              ],
+              "interior": true,
+              "area": 191,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 17.4928556845359
+            },
+            {
+              "object_index": 9,
+              "cls": 1,
+              "center_yx": [
+                73,
+                134
+              ],
+              "interior": true,
+              "area": 278,
+              "nearest_C": 2.23606797749979,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 37,
+              "cls": 3,
+              "center_yx": [
+                35,
+                62
+              ],
+              "interior": true,
+              "area": 248,
+              "nearest_C": 0.0,
+              "nearest_G": 19.72308292331602
+            },
+            {
+              "object_index": 38,
+              "cls": 3,
+              "center_yx": [
+                53,
+                25
+              ],
+              "interior": true,
+              "area": 202,
+              "nearest_C": 2.0,
+              "nearest_G": 17.804493814764857
+            },
+            {
+              "object_index": 52,
+              "cls": 3,
+              "center_yx": [
+                212,
+                105
+              ],
+              "interior": true,
+              "area": 284,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 74,
+              "cls": 4,
+              "center_yx": [
+                191,
+                91
+              ],
+              "interior": true,
+              "area": 150,
+              "nearest_C": 1.4142135623730951,
+              "nearest_G": 3.605551275463989
+            },
+            {
+              "object_index": 80,
+              "cls": 4,
+              "center_yx": [
+                252,
+                242
+              ],
+              "interior": false,
+              "area": 106,
+              "nearest_C": 2.0,
+              "nearest_G": 21.37755832643195
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 5,
+              "cls": 1,
+              "center_yx": [
+                57,
+                94
+              ],
+              "interior": true,
+              "area": 91,
+              "nearest_C": 15.524174696260024,
+              "nearest_G": 26.92582403567252
+            },
+            {
+              "object_index": 17,
+              "cls": 1,
+              "center_yx": [
+                123,
+                237
+              ],
+              "interior": true,
+              "area": 39,
+              "nearest_C": 6.082762530298219,
+              "nearest_G": 6.0
+            },
+            {
+              "object_index": 30,
+              "cls": 1,
+              "center_yx": [
+                203,
+                254
+              ],
+              "interior": false,
+              "area": 30,
+              "nearest_C": 20.615528128088304,
+              "nearest_G": 16.0312195418814
+            },
+            {
+              "object_index": 33,
+              "cls": 3,
+              "center_yx": [
+                8,
+                254
+              ],
+              "interior": false,
+              "area": 47,
+              "nearest_C": 22.80350850198276,
+              "nearest_G": 53.009433122794285
+            },
+            {
+              "object_index": 36,
+              "cls": 3,
+              "center_yx": [
+                21,
+                233
+              ],
+              "interior": true,
+              "area": 146,
+              "nearest_C": 3.1622776601683795,
+              "nearest_G": 40.11234224026316
+            },
+            {
+              "object_index": 40,
+              "cls": 3,
+              "center_yx": [
+                80,
+                59
+              ],
+              "interior": true,
+              "area": 161,
+              "nearest_C": 20.396078054371138,
+              "nearest_G": 3.605551275463989
+            },
+            {
+              "object_index": 41,
+              "cls": 3,
+              "center_yx": [
+                78,
+                25
+              ],
+              "interior": true,
+              "area": 77,
+              "nearest_C": 4.0,
+              "nearest_G": 4.123105625617661
+            },
+            {
+              "object_index": 42,
+              "cls": 3,
+              "center_yx": [
+                88,
+                49
+              ],
+              "interior": true,
+              "area": 188,
+              "nearest_C": 15.620499351813308,
+              "nearest_G": 9.219544457292887
+            },
+            {
+              "object_index": 57,
+              "cls": 4,
+              "center_yx": [
+                43,
+                37
+              ],
+              "interior": true,
+              "area": 214,
+              "nearest_C": 14.422205101855956,
+              "nearest_G": 29.154759474226502
+            },
+            {
+              "object_index": 59,
+              "cls": 4,
+              "center_yx": [
+                45,
+                247
+              ],
+              "interior": true,
+              "area": 87,
+              "nearest_C": 17.08800749063506,
+              "nearest_G": 17.08800749063506
+            },
+            {
+              "object_index": 60,
+              "cls": 4,
+              "center_yx": [
+                64,
+                186
+              ],
+              "interior": true,
+              "area": 315,
+              "nearest_C": 5.0990195135927845,
+              "nearest_G": 21.400934559032695
+            },
+            {
+              "object_index": 61,
+              "cls": 4,
+              "center_yx": [
+                61,
+                0
+              ],
+              "interior": false,
+              "area": 2,
+              "nearest_C": 10.44030650891055,
+              "nearest_G": 4.0
+            },
+            {
+              "object_index": 65,
+              "cls": 4,
+              "center_yx": [
+                85,
+                169
+              ],
+              "interior": true,
+              "area": 189,
+              "nearest_C": 5.0,
+              "nearest_G": 13.92838827718412
+            },
+            {
+              "object_index": 67,
+              "cls": 4,
+              "center_yx": [
+                98,
+                180
+              ],
+              "interior": true,
+              "area": 65,
+              "nearest_C": 12.041594578792296,
+              "nearest_G": 20.0
+            },
+            {
+              "object_index": 70,
+              "cls": 4,
+              "center_yx": [
+                149,
+                249
+              ],
+              "interior": false,
+              "area": 191,
+              "nearest_C": 25.709920264364882,
+              "nearest_G": 26.68332812825267
+            },
+            {
+              "object_index": 71,
+              "cls": 4,
+              "center_yx": [
+                170,
+                23
+              ],
+              "interior": true,
+              "area": 157,
+              "nearest_C": 20.12461179749811,
+              "nearest_G": 19.235384061671343
+            },
+            {
+              "object_index": 75,
+              "cls": 4,
+              "center_yx": [
+                202,
+                29
+              ],
+              "interior": true,
+              "area": 44,
+              "nearest_C": 15.811388300841896,
+              "nearest_G": 15.811388300841896
+            },
+            {
+              "object_index": 77,
+              "cls": 4,
+              "center_yx": [
+                216,
+                2
+              ],
+              "interior": false,
+              "area": 66,
+              "nearest_C": 13.92838827718412,
+              "nearest_G": 4.0
+            },
+            {
+              "object_index": 81,
+              "cls": 4,
+              "center_yx": [
+                253,
+                109
+              ],
+              "interior": false,
+              "area": 38,
+              "nearest_C": 36.235341863986875,
+              "nearest_G": 34.88552708502482
+            },
+            {
+              "object_index": 82,
+              "cls": 4,
+              "center_yx": [
+                253,
+                38
+              ],
+              "interior": false,
+              "area": 33,
+              "nearest_C": 18.027756377319946,
+              "nearest_G": 17.204650534085253
+            }
+          ]
+        },
+        {
+          "image": 584,
+          "tissue": "Breast",
+          "C": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [],
+          "lost": [],
+          "missed_both": []
+        },
+        {
+          "image": 812,
+          "tissue": "Colon",
+          "C": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 0,
+            "total": 0,
+            "candidates": 0,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [],
+          "lost": [],
+          "missed_both": []
+        },
+        {
+          "image": 1,
+          "tissue": "Breast",
+          "C": {
+            "matched": 5,
+            "total": 10,
+            "candidates": 12,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 4,
+            "total": 10,
+            "candidates": 8,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [],
+          "lost": [
+            {
+              "object_index": 3,
+              "cls": 1,
+              "center_yx": [
+                140,
+                79
+              ],
+              "interior": true,
+              "area": 1062,
+              "nearest_C": 1.0,
+              "nearest_G": 31.304951684997057
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 0,
+              "cls": 1,
+              "center_yx": [
+                23,
+                72
+              ],
+              "interior": true,
+              "area": 925,
+              "nearest_C": 107.70329614269008,
+              "nearest_G": 7.280109889280518
+            },
+            {
+              "object_index": 1,
+              "cls": 1,
+              "center_yx": [
+                20,
+                2
+              ],
+              "interior": false,
+              "area": 106,
+              "nearest_C": 114.94781424629178,
+              "nearest_G": 68.11754546370561
+            },
+            {
+              "object_index": 5,
+              "cls": 1,
+              "center_yx": [
+                188,
+                77
+              ],
+              "interior": true,
+              "area": 813,
+              "nearest_C": 23.706539182259394,
+              "nearest_G": 6.082762530298219
+            },
+            {
+              "object_index": 6,
+              "cls": 1,
+              "center_yx": [
+                209,
+                60
+              ],
+              "interior": true,
+              "area": 868,
+              "nearest_C": 34.20526275297414,
+              "nearest_G": 30.479501308256342
+            },
+            {
+              "object_index": 7,
+              "cls": 1,
+              "center_yx": [
+                20,
+                145
+              ],
+              "interior": true,
+              "area": 2818,
+              "nearest_C": 94.76286192385707,
+              "nearest_G": 5.0990195135927845
+            }
+          ]
+        },
+        {
+          "image": 7,
+          "tissue": "Breast",
+          "C": {
+            "matched": 2,
+            "total": 10,
+            "candidates": 7,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "G": {
+            "matched": 2,
+            "total": 10,
+            "candidates": 8,
+            "dead_hit": 0,
+            "dead_total": 0,
+            "small_hit": 0,
+            "small_total": 0
+          },
+          "gained": [
+            {
+              "object_index": 7,
+              "cls": 1,
+              "center_yx": [
+                251,
+                87
+              ],
+              "interior": false,
+              "area": 286,
+              "nearest_C": 124.53513560437472,
+              "nearest_G": 2.0
+            }
+          ],
+          "lost": [
+            {
+              "object_index": 5,
+              "cls": 1,
+              "center_yx": [
+                146,
+                19
+              ],
+              "interior": false,
+              "area": 2024,
+              "nearest_C": 2.8284271247461903,
+              "nearest_G": 82.46211251235322
+            }
+          ],
+          "missed_both": [
+            {
+              "object_index": 0,
+              "cls": 1,
+              "center_yx": [
+                81,
+                78
+              ],
+              "interior": true,
+              "area": 1819,
+              "nearest_C": 6.082762530298219,
+              "nearest_G": 7.0710678118654755
+            },
+            {
+              "object_index": 1,
+              "cls": 1,
+              "center_yx": [
+                113,
+                128
+              ],
+              "interior": true,
+              "area": 1002,
+              "nearest_C": 13.45362404707371,
+              "nearest_G": 15.0
+            },
+            {
+              "object_index": 2,
+              "cls": 1,
+              "center_yx": [
+                121,
+                90
+              ],
+              "interior": true,
+              "area": 1210,
+              "nearest_C": 44.77722635447622,
+              "nearest_G": 43.382023926967726
+            },
+            {
+              "object_index": 3,
+              "cls": 1,
+              "center_yx": [
+                127,
+                226
+              ],
+              "interior": true,
+              "area": 1252,
+              "nearest_C": 72.44308110509934,
+              "nearest_G": 3.1622776601683795
+            },
+            {
+              "object_index": 4,
+              "cls": 1,
+              "center_yx": [
+                130,
+                143
+              ],
+              "interior": true,
+              "area": 964,
+              "nearest_C": 9.433981132056603,
+              "nearest_G": 8.54400374531753
+            },
+            {
+              "object_index": 6,
+              "cls": 1,
+              "center_yx": [
+                188,
+                223
+              ],
+              "interior": false,
+              "area": 4986,
+              "nearest_C": 21.540659228538015,
+              "nearest_G": 20.396078054371138
+            },
+            {
+              "object_index": 9,
+              "cls": 3,
+              "center_yx": [
+                104,
+                2
+              ],
+              "interior": false,
+              "area": 62,
+              "nearest_C": 46.486557196677836,
+              "nearest_G": 72.42237223399962
+            }
+          ]
+        }
+      ],
+      "tissue_delta": {
+        "Breast": {
+          "matched": -110,
+          "extra": 79,
+          "dead_hit": 0,
+          "recall": -0.028475278281128613,
+          "precision": -0.02674858600260488
+        },
+        "Colon": {
+          "matched": -79,
+          "extra": 38,
+          "dead_hit": 10,
+          "recall": -0.033417935702199586,
+          "precision": -0.028724331445260654
+        },
+        "Lung": {
+          "matched": -6,
+          "extra": 26,
+          "dead_hit": -1,
+          "recall": -0.010600706713780883,
+          "precision": -0.04397873234547145
+        },
+        "Kidney": {
+          "matched": 2,
+          "extra": 6,
+          "dead_hit": 0,
+          "recall": 0.00990099009900991,
+          "precision": -0.029437229437229373
+        },
+        "Prostate": {
+          "matched": -26,
+          "extra": 11,
+          "dead_hit": 0,
+          "recall": -0.07536231884057965,
+          "precision": -0.04909044443928168
+        },
+        "Stomach": {
+          "matched": -15,
+          "extra": 9,
+          "dead_hit": 0,
+          "recall": -0.04491017964071853,
+          "precision": -0.033425297113752084
+        },
+        "Ovarian": {
+          "matched": 0,
+          "extra": 2,
+          "dead_hit": 0,
+          "recall": 0.0,
+          "precision": -0.006547619047619024
+        },
+        "Esophagus": {
+          "matched": -15,
+          "extra": -8,
+          "dead_hit": -2,
+          "recall": -0.020862308762169657,
+          "precision": 0.0017337757450751612
+        },
+        "Thyroid": {
+          "matched": -6,
+          "extra": 21,
+          "dead_hit": 0,
+          "recall": -0.021818181818181848,
+          "precision": -0.06265439986370214
+        },
+        "Cervix": {
+          "matched": -37,
+          "extra": 23,
+          "dead_hit": -1,
+          "recall": -0.05047748976807642,
+          "precision": -0.04131888977635778
+        },
+        "Adrenal_gland": {
+          "matched": -8,
+          "extra": 1,
+          "dead_hit": 0,
+          "recall": -0.017937219730941645,
+          "precision": -0.006605228809872243
+        },
+        "Pancreatic": {
+          "matched": -6,
+          "extra": -2,
+          "dead_hit": 0,
+          "recall": -0.025210084033613467,
+          "precision": -0.0012854388345354684
+        },
+        "Bile-duct": {
+          "matched": -21,
+          "extra": 18,
+          "dead_hit": 0,
+          "recall": -0.03626943005181338,
+          "precision": -0.035944528285299815
+        },
+        "Testis": {
+          "matched": -2,
+          "extra": 4,
+          "dead_hit": 0,
+          "recall": -0.0058651026392961825,
+          "precision": -0.012139820500708498
+        },
+        "Bladder": {
+          "matched": -5,
+          "extra": 0,
+          "dead_hit": 0,
+          "recall": -0.078125,
+          "precision": -0.010606060606060619
+        },
+        "HeadNeck": {
+          "matched": -4,
+          "extra": 6,
+          "dead_hit": 0,
+          "recall": -0.02083333333333337,
+          "precision": -0.032147742818057434
+        },
+        "Liver": {
+          "matched": 5,
+          "extra": 6,
+          "dead_hit": 0,
+          "recall": 0.017605633802816878,
+          "precision": -0.014296795591932754
+        },
+        "Skin": {
+          "matched": -15,
+          "extra": 21,
+          "dead_hit": 0,
+          "recall": -0.043352601156069315,
+          "precision": -0.06717687074829926
+        },
+        "Uterus": {
+          "matched": 1,
+          "extra": -1,
+          "dead_hit": 0,
+          "recall": 0.009090909090909038,
+          "precision": 0.009433962264150941
+        }
+      },
+      "training_time_ratio": 1.114848033905222,
+      "early_block_lr_exposure_ratio": 0.21246134990768228,
+      "warmup_loss_max_abs_difference": 0.22338422152520288,
+      "warmup_loss_differences": [
+        -0.22338422152520288,
+        -0.20730099654577572,
+        -0.06110244922360897,
+        -0.01611172309408948,
+        0.04668923659422952,
+        -0.016319626692643974,
+        0.05241842301180122,
+        -0.005271988542926653,
+        -0.0019534400611025404,
+        0.08540814059185098,
+        -0.006461367779171168,
+        -0.020847865880485372,
+        0.017857923894254668,
+        0.013011714846817624,
+        0.0018046286302744186,
+        0.012944099773507078,
+        0.004512284387465204,
+        -0.06454628194842038,
+        -0.003805459495336949,
+        0.023528291308779314,
+        0.01869496876319765,
+        0.0073156357370143255,
+        -0.00402927298130229,
+        0.0025887142835427923,
+        0.03414156907277355
+      ]
+    }
+  },
+  "scope": "Frozen reused fold1 development, 522 images; 11 interior-Dead-positive images/145 objects. Last epoch130; score .5; radius3."
+}

@@ -1,0 +1,496 @@
+[
+  {
+    "doi": "10.48550/arXiv.2003.10778",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "doi": "10.1016/j.media.2019.101563",
+    "title": [
+      "Hover-Net: Simultaneous segmentation and classification of nuclei in multi-tissue histology images"
+    ],
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-2214-8212",
+        "authenticated-orcid": false,
+        "given": "Simon",
+        "family": "Graham",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2075-9201",
+        "authenticated-orcid": false,
+        "given": "Quoc Dang",
+        "family": "Vu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1097-1738",
+        "authenticated-orcid": false,
+        "given": "Shan E Ahmed",
+        "family": "Raza",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ayesha",
+        "family": "Azam",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yee Wah",
+        "family": "Tsang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jin Tae",
+        "family": "Kwak",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nasir",
+        "family": "Rajpoot",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          12
+        ]
+      ]
+    },
+    "container": [
+      "Medical Image Analysis"
+    ],
+    "url": "https://api.crossref.org/works/10.1016/j.media.2019.101563"
+  },
+  {
+    "doi": "10.1016/j.media.2024.103143",
+    "title": [
+      "CellViT: Vision Transformers for precise cell segmentation and classification"
+    ],
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-8906-7644",
+        "authenticated-orcid": false,
+        "given": "Fabian",
+        "family": "Hörst",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7137-2624",
+        "authenticated-orcid": false,
+        "given": "Moritz",
+        "family": "Rempe",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0004-3405-0556",
+        "authenticated-orcid": false,
+        "given": "Lukas",
+        "family": "Heine",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6042-8437",
+        "authenticated-orcid": false,
+        "given": "Constantin",
+        "family": "Seibold",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5617-091X",
+        "authenticated-orcid": false,
+        "given": "Julius",
+        "family": "Keyl",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5929-0271",
+        "authenticated-orcid": false,
+        "given": "Giulia",
+        "family": "Baldini",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9384-6704",
+        "authenticated-orcid": false,
+        "given": "Selma",
+        "family": "Ugurel",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8772-4778",
+        "authenticated-orcid": false,
+        "given": "Jens",
+        "family": "Siveke",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7541-5206",
+        "authenticated-orcid": false,
+        "given": "Barbara",
+        "family": "Grünwald",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jan",
+        "family": "Egger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8686-0682",
+        "authenticated-orcid": false,
+        "given": "Jens",
+        "family": "Kleesiek",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          5
+        ]
+      ]
+    },
+    "container": [
+      "Medical Image Analysis"
+    ],
+    "url": "https://api.crossref.org/works/10.1016/j.media.2024.103143"
+  },
+  {
+    "doi": "10.1038/s41591-024-02857-3",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "doi": "10.1109/CVPR.2019.00963",
+    "title": [
+      "Panoptic Segmentation"
+    ],
+    "authors": [
+      {
+        "given": "Alexander",
+        "family": "Kirillov",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Facebook AI Reserach"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kaiming",
+        "family": "He",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Facebook AI Research"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ross",
+        "family": "Girshick",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "FAIR"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Carsten",
+        "family": "Rother",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Univ. of Heidelberg"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Piotr",
+        "family": "Dollár",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "FAIR"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          6
+        ]
+      ]
+    },
+    "container": [
+      "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    ],
+    "url": "https://api.crossref.org/works/10.1109/CVPR.2019.00963"
+  },
+  {
+    "doi": "10.1109/CVPR52688.2022.00135",
+    "title": [
+      "Masked-attention Mask Transformer for Universal Image Segmentation"
+    ],
+    "authors": [
+      {
+        "given": "Bowen",
+        "family": "Cheng",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Facebook AI Research (FAIR)"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ishan",
+        "family": "Misra",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Facebook AI Research (FAIR)"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alexander G.",
+        "family": "Schwing",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Illinois at Urbana-Champaign (UIUC)"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alexander",
+        "family": "Kirillov",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Facebook AI Research (FAIR)"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rohit",
+        "family": "Girdhar",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Facebook AI Research (FAIR)"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          6
+        ]
+      ]
+    },
+    "container": [
+      "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    ],
+    "url": "https://api.crossref.org/works/10.1109/CVPR52688.2022.00135"
+  },
+  {
+    "doi": "10.1038/s41591-024-02856-4",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]

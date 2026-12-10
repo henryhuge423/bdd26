@@ -1,0 +1,243 @@
+{
+  "passed": 59,
+  "failed": 0,
+  "scope": "Selected counts/precision/targets/source definitions for the report; no model or training rerun",
+  "checks": [
+    {
+      "check": "D39 19 added",
+      "passed": true
+    },
+    {
+      "check": "D39 19 gained",
+      "passed": true
+    },
+    {
+      "check": "D39 19 gained_dead",
+      "passed": true
+    },
+    {
+      "check": "D39 19 original Dead denominator",
+      "passed": true
+    },
+    {
+      "check": "D39 19 final Dead",
+      "passed": true
+    },
+    {
+      "check": "D39 19 all retention",
+      "passed": true
+    },
+    {
+      "check": "D39 19 combined precision",
+      "passed": true
+    },
+    {
+      "check": "D39 19 added precision",
+      "passed": true
+    },
+    {
+      "check": "D39 19 budget",
+      "passed": true
+    },
+    {
+      "check": "D39 19 training floor",
+      "passed": true
+    },
+    {
+      "check": "D39 1 added",
+      "passed": true
+    },
+    {
+      "check": "D39 1 gained",
+      "passed": true
+    },
+    {
+      "check": "D39 1 gained_dead",
+      "passed": true
+    },
+    {
+      "check": "D39 1 original Dead denominator",
+      "passed": true
+    },
+    {
+      "check": "D39 1 final Dead",
+      "passed": true
+    },
+    {
+      "check": "D39 1 all retention",
+      "passed": true
+    },
+    {
+      "check": "D39 1 combined precision",
+      "passed": true
+    },
+    {
+      "check": "D39 1 added precision",
+      "passed": true
+    },
+    {
+      "check": "D39 1 budget",
+      "passed": true
+    },
+    {
+      "check": "D39 1 training floor",
+      "passed": true
+    },
+    {
+      "check": "unmatched in-mask range",
+      "passed": true
+    },
+    {
+      "check": "all-layer duplicate original 19",
+      "passed": true
+    },
+    {
+      "check": "all-layer duplicate replacement 19",
+      "passed": true
+    },
+    {
+      "check": "all-layer duplicate original 1",
+      "passed": true
+    },
+    {
+      "check": "all-layer duplicate replacement 1",
+      "passed": true
+    },
+    {
+      "check": "development high-bin reliability 19",
+      "passed": true
+    },
+    {
+      "check": "development high-bin reliability 1",
+      "passed": true
+    },
+    {
+      "check": "P40 counts 19",
+      "passed": true
+    },
+    {
+      "check": "P40 Dead support 19",
+      "passed": true
+    },
+    {
+      "check": "P40 Dead sum 19",
+      "passed": true
+    },
+    {
+      "check": "P40 counts 1",
+      "passed": true
+    },
+    {
+      "check": "P40 Dead support 1",
+      "passed": true
+    },
+    {
+      "check": "P40 Dead sum 1",
+      "passed": true
+    },
+    {
+      "check": "E7 exact counts",
+      "passed": true
+    },
+    {
+      "check": "matched scale source .49760",
+      "passed": true
+    },
+    {
+      "check": "matched scale source .66530",
+      "passed": true
+    },
+    {
+      "check": "matched scale source .17255",
+      "passed": true
+    },
+    {
+      "check": "matched scale source .49828",
+      "passed": true
+    },
+    {
+      "check": "matched scale source .66529",
+      "passed": true
+    },
+    {
+      "check": "matched scale source .17954",
+      "passed": true
+    },
+    {
+      "check": "matched scale source +.00068",
+      "passed": true
+    },
+    {
+      "check": "matched scale source -.000009",
+      "passed": true
+    },
+    {
+      "check": "matched scale source +.00699",
+      "passed": true
+    },
+    {
+      "check": "center target sigma1 window7",
+      "passed": true
+    },
+    {
+      "check": "center loss weights",
+      "passed": true
+    },
+    {
+      "check": "max-cardinality center matching",
+      "passed": true
+    },
+    {
+      "check": "target concentration80percent",
+      "passed": true
+    },
+    {
+      "check": "point success net objects",
+      "passed": true
+    },
+    {
+      "check": "mask success net objects",
+      "passed": true
+    },
+    {
+      "check": "midterm_en.tex four members",
+      "passed": true
+    },
+    {
+      "check": "midterm_en.tex noTA names",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh.tex four members",
+      "passed": true
+    },
+    {
+      "check": "midterm_zh.tex noTA names",
+      "passed": true
+    },
+    {
+      "check": "reader_zh.tex four members",
+      "passed": true
+    },
+    {
+      "check": "reader_zh.tex noTA names",
+      "passed": true
+    },
+    {
+      "check": "figure D39 gained 19",
+      "passed": true
+    },
+    {
+      "check": "figure D39 precision 19",
+      "passed": true
+    },
+    {
+      "check": "figure D39 gained 1",
+      "passed": true
+    },
+    {
+      "check": "figure D39 precision 1",
+      "passed": true
+    }
+  ]
+}

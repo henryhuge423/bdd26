@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{10.5}\selectfont,
+ box/.style={draw=teal!55!black,fill=teal!4,rounded corners=2pt,text width=3.55cm,align=center,inner sep=4pt,minimum height=.88cm},
+ prop/.style={box,dashed,draw=violet!75!black,fill=violet!3},
+ arr/.style={-{Stealth[length=2mm]},thick,draw=teal!70!black},
+ wire/.style={thick,draw=teal!70!black}]
+\path[use as bounding box] (0,-6.8) rectangle (16,.1);
+\node[box,text width=14.9cm,minimum height=.7cm] (image) at (8,-.3) {H\&E image $3\times256\times256$};
+\node[box] (det) at (2.5,-1.5) {\textbf{Detector UNI}\\Fine-tuned, then frozen};
+\node[box,text width=4.4cm] (seg) at (8,-1.5) {\textbf{Segmentation UNI}\\Separate encoder + RGB};
+\node[prop,text width=3.2cm] (ctrl) at (13.35,-1.5) {\textbf{Matched learned queries}\\Same $K$; no coordinates};
+\draw[wire] (image.south)--(8,-.87)--(2.5,-.87);
+\draw[arr] (2.5,-.87)--(det.north);
+\draw[arr] (8,-.87)--(seg.north);
+\node[box] (dgrid) at (2.5,-2.85) {Layers 6, 12, 18, 24\\Four grids: $1024\times16\times16$};
+\node[box,text width=4.4cm] (sgrid) at (8,-2.85) {Four grids + upsampling\\Position-preserving features};
+\draw[arr] (det)--(dgrid);\draw[arr] (seg)--(sgrid);
+\node[box] (points) at (2.5,-4.2) {Center map: $256\times256$\\Select peaks $\rightarrow K$ points};
+\node[prop,text width=4.4cm] (queries) at (8,-4.2) {Point features + positions\\$\rightarrow K\times256$ query vectors};
+\draw[arr] (dgrid)--(points);\draw[arr] (sgrid)--(queries);
+\draw[arr] (points.east)--(queries.west);
+\node[prop,text width=14.8cm,minimum height=1cm] (decode) at (8,-5.75) {\textbf{Proposed comparison with a shared mask decoder and class head}\\$K$ probability masks + five-class/no-object scores; retain queries and assign pixels.\\Query initialization: point features and coordinates versus $K$ learned vectors.};
+\draw[arr] (queries.south)--(decode.north);
+\draw[arr] (ctrl.south)--(13.35,-5.15);
+\coordinate (spatialwire) at (11.0,-2.85);
+\draw[arr] (sgrid.east)--(spatialwire)--(spatialwire |- decode.north);
+\node[rotate=90,fill=white,inner sep=1pt,font=\sffamily\fontsize{8.8}{10}\selectfont] at (11.22,-4.0) {Spatial features};
+\node[anchor=south west,inner sep=0pt,font=\sffamily\fontsize{8.8}{10}\selectfont] at (0,-6.8) {Solid: available components. Dashed: proposed point connection and matched comparison.};
+\end{tikzpicture}

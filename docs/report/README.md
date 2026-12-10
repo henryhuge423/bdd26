@@ -15,3 +15,8 @@ the same evidence and limitations. Historical report bodies and audit addenda re
 A link or citation edit to TeX does not rebuild PDFs; build-verification files describe the
 build they record. New scientific results belong in a new stage or an explicitly dated
 addendum with artifact-bound verification. [Documentation index](../README.md).
+
+
+## Midterm technical status update — 2026-12-10
+
+[English ACM submission (10 pages)](midterm_report/midterm_en.pdf), [Chinese companion (8 pages)](midterm_report/midterm_zh.pdf), and [Chinese reader (3 pages)](midterm_report/reader_zh.pdf). The report integrates stages 1–10, source-bound figures, independent reviews and the remaining proposal milestones. [Sources, build and validation](midterm_report/README.md).

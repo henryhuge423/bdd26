@@ -1,0 +1,42 @@
+{
+  "D39": [
+    {
+      "seed": "19",
+      "original_precision": 86.57230992560334,
+      "added_precision": 56.64310313576218,
+      "combined_precision": 71.59956474428726,
+      "added": 5517,
+      "gained": 3125,
+      "gained_dead": 53,
+      "lost": 0
+    },
+    {
+      "seed": "1",
+      "original_precision": 86.3849765258216,
+      "added_precision": 55.088776157260625,
+      "combined_precision": 69.41459640677382,
+      "added": 6308,
+      "gained": 3475,
+      "gained_dead": 54,
+      "lost": 0
+    }
+  ],
+  "E7": {
+    "seed19": [
+      212,
+      104,
+      84
+    ],
+    "seed1": [
+      227,
+      119,
+      97
+    ],
+    "denominator": 331,
+    "training_images": 16
+  },
+  "sources": {
+    "D39": "outputs/midterm_plan_20261209/evidence/docs/report/stage_report_10/d39_analysis.json",
+    "E7": "outputs/midterm_plan_20261209/evidence/docs/report/stage_report_6/stage_report_6_en.tex"
+  }
+}

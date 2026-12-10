@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\sffamily\fontsize{9}{10.5}\selectfont]
+\begin{axis}[name=query,width=8.0cm,height=4.85cm,ybar,bar width=14pt,ymin=0,ymax=331,
+ ylabel={Targets with IoU $>0.5$},xtick={0,1,2},xticklabels={{Raw masks},{Retained},{Final}},
+ enlarge x limits=.23,ytick={0,100,200,300},grid=major,major grid style={gray!18},
+ tick label style={font=\sffamily\fontsize{9}{10}\selectfont},
+ title={A. Query-mask stage counts},title style={font=\sffamily\bfseries},
+ legend style={at={(.5,.97)},anchor=north,legend columns=2,draw=none,font=\sffamily\fontsize{9}{10}\selectfont},
+ nodes near coords,nodes near coords style={font=\sffamily\fontsize{8.8}{10}\selectfont}]
+\addplot[fill=teal!65,draw=teal!80!black] coordinates {(0,212)(1,104)(2,84)};
+\addplot[fill=orange!65,draw=orange!85!black] coordinates {(0,227)(1,119)(2,97)};
+\legend{Seed 19,Seed 1}
+\end{axis}
+\begin{axis}[at={(query.east)},anchor=west,xshift=1.0cm,width=7.0cm,height=4.85cm,
+ ybar,bar width=15pt,ymin=0,ymax=145,ylabel={Matched interior Dead nuclei},
+ xtick={0,1},xticklabels={{Cutoff 0.5},{Cutoff 0.2}},ytick={0,50,100,145},enlarge x limits=.38,
+ grid=major,major grid style={gray!18},tick label style={font=\sffamily\fontsize{9}{10}\selectfont},
+ title={B. Low-score centers},title style={font=\sffamily\bfseries},
+ legend style={at={(.5,.97)},anchor=north,legend columns=2,draw=none,font=\sffamily\fontsize{9}{10}\selectfont},
+ nodes near coords,nodes near coords style={font=\sffamily\fontsize{8.8}{10}\selectfont}]
+\addplot[fill=teal!65,draw=teal!80!black] coordinates {(0,44)(1,101)};
+\addplot[fill=orange!65,draw=orange!85!black] coordinates {(0,44)(1,99)};
+\legend{Seed 19,Seed 1}
+\end{axis}
+\end{tikzpicture}

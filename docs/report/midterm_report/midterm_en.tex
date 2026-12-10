@@ -1,0 +1,192 @@
+\documentclass[manuscript,screen,review,nonacm]{acmart}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\pgfplotsset{compat=1.18}
+\settopmatter{printacmref=false,printfolios=true}
+\setcopyright{none}
+\title{Reliable Nuclei Segmentation Across Tissues and Cell Classes}
+\subtitle{Technical Project Status Update}
+\author{Zhiyu Song}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\country{USA}}
+\author{Yuchen Ai}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\country{USA}}
+\author{Xinhao Jin}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\country{USA}}
+\author{Zheng Jian}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\country{USA}}
+\renewcommand{\shortauthors}{Song, Ai, Jin, and Jian}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\begin{document}
+\maketitle
+\begin{center}
+Biomedical Data Design I \quad EN.580.437/697\\
+Fall 2026 \quad Project 5\\
+December 10, 2026
+\end{center}
+\clearpage
+
+\section*{Abstract}
+Nucleus instance segmentation must recover individual objects, delineate their boundaries and assign cell classes. Our project studies why rare Dead nuclei remain difficult in multi-tissue histology and whether predicted centers can improve their recovery. Across ten research stages, we reproduced reference models, tested classification and data interventions, examined scale-dependent decoding, and traced losses through query-based masks and center prediction. Selective cross-scale additions improved Dead panoptic quality by 0.00699 over nine matched split--seed pairs, with approximately 6.1 times baseline inference cost. Later center experiments separated alignment, score, location and selection effects. Preserving original points while selecting supplementary candidates recovered 53 and 54 additional interior Dead nuclei in two development runs, with no original matches lost; combined precision remained 71.60\% and 69.41\%. These results support recoverable instance signals while exposing a precision gap. Remaining work connects predicted centers to a matched mask decoder and evaluates complete segmentation quality and end-to-end cost.
+
+\section{Problem Formulation and Specific Aims}
+Quantitative pathology requires a separate mask and class label for each nucleus. Merging adjacent nuclei changes counts; missing a small nucleus removes it from every subsequent class statistic. PanNuke provides five nuclear classes across 19 tissues\cite{pannuke}. Its Dead category includes apoptotic and necrotic nuclear appearances. Our goal is to improve recovery of these sparsely represented objects while preserving five-class segmentation and controlling inference cost.
+
+Figure~\ref{fig:walkthrough} introduces the task through one esophageal patch. The baseline separates touching Neoplastic nuclei 18 and 20, but represents Dead nucleus 28 as two Connective fragments. Their overlaps are insufficient for a geometric match. The center detector finds nucleus 18, while the score near nucleus 28 remains below its selection threshold. This example motivates separate questions about candidate location, mask quality and class assignment.
+
+\begin{figure}[t]
+\centering\resizebox{\linewidth}{!}{\input{figures/figure1.tex}}
+\caption{From one image to instances: PanNuke fold~1 image~2076. Reference masks, baseline masks and detector scores are measured. Nuclei 18/20 are a touching Neoplastic pair; their baseline IoUs are 0.905/0.788. Dead nucleus~28 has two Connective fragments at IoUs 0.374/0.288 and a highest center score of 0.439 within three pixels. The proposed connection is shown in Figure~\ref{fig:architecture}.}
+\label{fig:walkthrough}
+\Description{The same esophageal image passes through spatial features, foreground and directional maps to labeled masks. Enlarged nuclei show two correctly separated Neoplastic nuclei and a fragmented missed Dead nucleus; the center detector finds only the first member of the touching pair.}
+\end{figure}
+
+The revised proposal defines three aims: (1) diagnose missed nuclei through reproducible baselines and object-level evaluation; (2) improve the supply and selection of centers; and (3) test whether point-initialized mask queries improve segmentation against CellViT-UNI and a matched query control. A dedicated spatial query is intended to help propose and retain each detected nucleus; a nucleus represented by inadequate fragments also requires better mask geometry. Aim~1 is complete. Aim~2 now includes preservation and supplementary-candidate experiments. Aim~3 remains a system-level hypothesis, supported by implemented components and preliminary mask diagnostics.
+
+\section{Data and Evaluation}
+PanNuke contains 7,901 H\&E patches of $256\times256$ pixels and 189,744 annotated nuclei: Neoplastic, Inflammatory, Connective, Dead and Epithelial. Historical baseline studies use the three recorded train/validation/test assignments $1/2/3$, $2/1/3$ and $3/2/1$. Mask-development studies train on fold~1 and evaluate on fold~2: 2,523 images, 59,872 nuclei and 741 interior Dead nuclei in 60 images. Center-development studies divide fold~1 into 2,134 training and 522 evaluation images, stratified by tissue and interior-Dead presence. The latter contain 12,250 nuclei and 145 interior Dead nuclei in 11 images. Lung and colon contribute 116 of those 145 nuclei across five images.
+
+For masks $g,p$, a match requires intersection over union strictly above 0.5. With matched pairs $M$, true positives $TP$, unmatched predictions $FP$ and missed references $FN$,
+\begin{equation}
+\mathrm{IoU}(g,p)=\frac{|g\cap p|}{|g\cup p|},\qquad
+\mathrm{PQ}=\frac{\sum_{(g,p)\in M}\mathrm{IoU}(g,p)}{TP+\tfrac12 FP+\tfrac12 FN}.
+\label{eq:pq}
+\end{equation}
+PQ combines detection quality $\mathrm{DQ}=2TP/(2TP+FP+FN)$ and mean matched overlap $\mathrm{SQ}=\sum_M\mathrm{IoU}/TP$\cite{pq}. Binary PQ (bPQ) matches without class labels. Class-aware PQ matches within each class: a geometrically matched Dead nucleus labeled Connective creates a Dead FN and a Connective FP. Official mPQ computes class PQ within each image for classes present in its reference, averages these values within the image, then averages images within tissues and weights tissues equally\cite{pannukemetrics}. Dead PQ averages eligible image-level Dead scores. Our strict variant includes zero when an image has predicted Dead nuclei but no reference Dead nuclei; an image with neither is omitted. The same absent-class rule defines strict mPQ.
+
+An interior reference mask has no pixel on the original patch border. Interior Dead mask recall divides class-agnostic matched interior Dead nuclei by all eligible interior Dead nuclei; a geometrically matched prediction labeled Connective still counts. Typed recall additionally requires the Dead label. For points, the reference center is the mask pixel nearest its centroid, with row--column tie breaking. Assignment maximizes the number of unique matches within three native pixels, then minimizes squared distance. Point recall is $M/N_{GT}$ and precision is $M/N_{pred}$. Neither measures mask overlap.
+
+All reported training runs use final checkpoints. Rules are selected on training or validation images and then fixed. We retain historical benchmark results with their provenance; those outputs have informed project design. Later comparisons estimate development performance on reused cohorts. Paired, tissue-stratified image resampling provides per-seed intervals; two seeds give limited information about training variability. Sparse tissue--Dead strata are descriptive, and PanNuke identifiers do not establish patient-level separation.
+
+\section{Implemented Approach and Design Rationale}
+\subsection{Spatial features and baseline instance generation}
+CellViT-UNI combines a pathology-pretrained UNI transformer with pixel decoders\cite{cellvit,uni}. Removing prefix tokens and reshaping blocks 6, 12, 18 and 24 yields four $1024\times16\times16$ spatial feature grids. Their locations remain aligned with image tiles; the separate whole-image vector supports tissue classification. Upsampling combines these grids with a full-resolution RGB convolutional branch. Foreground probability, horizontal/vertical position maps and class scores guide watershed separation and majority non-background typing, following the map-based instance design of HoVer-Net\cite{hovernet}.
+
+The RGB branch supplies local edge and texture information absent from a coarse tile description. We separately tested an added fine-resolution residual branch and learned feature weighting to ask whether more detail or a different combination repairs missed nuclei. Their measured recall results, described below, motivated testing the instance representation itself.
+
+\begin{figure}[t]
+\centering\resizebox{\linewidth}{!}{\input{figures/figure2.tex}}
+\caption{Spatial features and the implemented/proposed instance routes. Each branch retains spatial feature grids. The proposed system freezes the adapted detector during mask training and uses a separate segmentation encoder. Its point-initialized and learned-query variants will share the same number $K$ of active queries and downstream components. Solid components are implemented; dashed connections remain to be integrated and evaluated.}
+\label{fig:architecture}
+\Description{A frozen adapted detector supplies K points. A separate segmentation encoder supplies spatial features to both the proposed point-query interface and the shared mask decoder. A learned-query control uses the same K; proposed components are dashed.}
+\end{figure}
+
+\subsection{Center prediction and supplementary selection}
+The detector projects each UNI grid to 192 channels, concatenates the branches, and applies convolution and three upsampling stages to produce a $64\times128\times128$ map. A $1\times1$ output layer produces logits, bilinearly resized to $256\times256$ before sigmoid. Decoding retains $3\times3$ local peaks scoring at least 0.5, capped at 512 per image with deterministic score/coordinate ordering.
+
+For centers $c_i$, targets take the maximum of unit-standard-deviation Gaussians, each truncated to a seven-pixel window. With target $Y_u$, score $p_u$ and $n_B$ reference objects in the effective batch, the implemented focal loss is
+\begin{equation}
+L_{center}=-\frac{1}{\max(1,n_B)}\sum_u\left[
+\mathbf{1}_{Y_u=1}(1-p_u)^2\log p_u+
+\mathbf{1}_{Y_u<1}(1-Y_u)^4p_u^2\log(1-p_u)\right].
+\label{eq:center}
+\end{equation}
+Only exact centers receive the positive term; neighboring target values reduce background penalties. The reference recipe uses AdamW, head/encoder learning rates $3\times10^{-4}/10^{-5}$, effective batch 16, physical batch 4, cosine decay and 130 epochs. Controlled studies change augmentation, trainable encoder blocks or a specified objective while retraining the same-round control.
+
+Later selection experiments process 15 shifted alignments, map peaks back to original coordinates and group low-score candidates within four pixels. A logistic model uses strongest/mean score log odds, view support, positional dispersion, score variation and maximum-minus-mean score. The supplementary model adds distance to the original predictions and learns whether a group uniquely matches an originally missed training nucleus. We fit on 120 detector-training images and select the cutoff on 120 different training images, maximizing combined F1 subject to a precision floor. Development images enter neither step. Inference preserves original points $P_0$ and adds selected groups:
+\begin{equation}
+q_j=\sigma(w^T\phi_j+b),\qquad
+S=P_0\cup\{c_j:d(c_j,P_0)>4,\ q_j\ge\tau\}.
+\label{eq:select}
+\end{equation}
+Reference masks supply training labels and diagnostic attribution; inference uses points, scores and view consistency.
+
+\subsection{Query masks and the proposed point connection}
+The implemented set decoder uses 512 learned queries, 256-dimensional embeddings, three cross/self-attention layers, eight heads and 1,024-unit feed-forward layers. Spatial memory is pooled from decoder features and receives positional encodings. A query embedding $e_j$ and 128-channel pixel features $F_u$ produce mask logits $e_j^TF_u/\sqrt{128}$. The class head predicts five classes plus no-object. Set prediction follows one-to-one query assignment\cite{mask2former}: Hungarian costs combine $-2p_j(c_i)$, $5\mathrm{BCE}$ and five times the smoothed Dice loss on a stride-eight grid augmented with reference centers. Training uses complete native masks with weights 2/5/5 for class/BCE/Dice losses, no-object class weight 0.1, and tissue-loss weight 0.1.
+
+Decoding drops queries whose winning class is no-object or whose class score is below 0.5. An eligible pixel has mask probability at least 0.5 and goes to the retained query maximizing mask probability times class score. This creates non-overlapping instances. The proposed point variant instead initializes each query from its coordinate and corresponding segmentation features. A future control receives the same $K$ active queries, initialized from learned vectors, so the comparison isolates spatial initialization. Candidate coverage inside masks diagnoses starting information; queries can move beyond their initial points, while $K$ bounds final instance count.
+
+The code separates \code{src/nucseg/data}, \code{cellvit}, \code{setmask} and \code{metrics/pannuke_eval.py}; \code{scripts/} contains center training and saved-output analyses\cite{project}. Data preparation stream-converts archives to compact arrays. Source/configuration hashes, seeds, final-model identities, per-image statistics and fixed-object coordinates connect predictions to reports. Dependencies remain pinned at Python~3.10, PyTorch~2.5.1 and NumPy~1.23.5.
+
+\section{Initial Results Across the Ten Research Stages}
+\subsection{Baseline reproduction and changes to the original plan}
+Table~\ref{tab:masks} separates historical three-split baselines, nine matched scale/addition comparisons and two-seed mask development. Early classification probes using CONCH\cite{conch} did not improve the fixed-geometry pipeline. Failure-driven copy--paste reduced Dead PQ by 0.031 in the tested run; contextual synthesis provided no convincing overall gain. External baseline evaluations and counterfactual rendering supplied robustness diagnostics, but the rendering did not reproduce the observed cross-domain ranking. These findings redirected the initial language/synthesis plan toward measured instance-generation failures.
+
+\begin{table}[t]
+\caption{Mask results under three distinct protocols, without test-time augmentation. A: historical three-split means, seed~19, own final checkpoints. B: nine matched split--seed pairs with validation-selected post-processing. C: fold~1 training/fold~2 development, seeds~19/1, final epoch~130. B uses its own matched baseline.}
+\label{tab:masks}
+\centering
+\begin{tabular}{llrrr}
+\toprule Protocol & Method & mPQ & bPQ & Dead PQ\\\midrule
+A & HoVer-Net & .4564 & .6613 & .1270\\
+A & CellViT-UNI & .4995 & .6653 & .1760\\\midrule
+B & Native scale + post-processing & .49760 & .66530 & .17255\\
+B & Selective cross-scale additions & .49828 & .66529 & .17954\\\midrule
+C & Matched CellViT-UNI & .472939 & .650651 & .131493\\
+C & Learned-query masks & .087958 & .169912 & .006287\\\bottomrule
+\end{tabular}
+\end{table}
+
+Doubling working resolution recovered some small nuclei but generated fragments and lowered overall quality. Scaling decoder constants in pixel units repaired much of this penalty. Conservative additions then retained native predictions and filtered higher-scale candidates: Dead PQ rose by 0.00699, retaining 94.3\% of the earlier gain; mean bPQ changed by $-0.000009$ and strict mPQ by $-0.00030$. Overall-metric intervals crossed zero. Measured two-model inference cost was approximately $6.1\times$ one native model, exceeding the proposal's $2\times$ budget.
+
+Additional tests separated alternative explanations. Reducing the native HV-target area cutoff reproduced only 9.59\% of the scale-associated Dead gain. A specialist-branch feasibility probe found aligned decoder gradients: mean cosine $+0.749$, with no negative composite gradient in 64 batches. Fixed-feature typing readouts gained at most 0.0002 mPQ with an interval crossing zero. Detector consensus exposed annotation/model disagreement, with expert review still outstanding. These measurements guided route selection without supplying new biological labels.
+
+\subsection{Losses between raw masks and final instances}
+Selective crop supervision did not repair the tested mask-recall deficit. Learned feature weighting increased Dead PQ by 0.0179 while interior Dead mask recall changed by $-0.0034$; an additional fine-resolution branch changed recall by $-0.0081$. These experiments show why the primary recovery endpoint must accompany class PQ.
+
+Full learned-query training remained far below the matched baseline (Table~\ref{tab:masks}). Slower learning-rate decay did not rescue it. On a fixed 16-image training batch containing 331 nuclei, 212/227 references had a raw query mask with IoU above 0.5; retained-query masks qualified 104/119, and final pixel assignments 84/97 (Figure~\ref{fig:mechanisms}). This diagnostic identifies a substantial count reduction at query rejection, alongside insufficient raw-mask quality. It motivates checking both before another full mask experiment.
+
+\begin{figure}[t]
+\centering\input{figures/figure3.tex}
+\caption{Two distinct endpoints. Reference masks select each stage's best query on the fixed 331-nucleus training batch, seeds~19/1: this is a GT-assisted diagnostic whose qualifying sets need not be nested. Lowering the translated detector's cutoff from 0.5 to 0.2 recovers centers on 522 development images, with precision 66.04\%/66.50\%.}
+\label{fig:mechanisms}
+\Description{Grouped bars show 212 and 227 of331 references with adequate raw masks,104 and119 after query retention,and84 and97 after pixel assignment. A separate point panel shows44 and44 Dead matches at cutoff0.5 versus101 and99 at0.2,with precision66.04 and66.50 percent.}
+\end{figure}
+
+\subsection{Recoverable centers and the precision gap}
+Early point experiments nearly fitted training images while transferring incompletely. Enlarging inputs, adding class supervision, averaging weights and changing regularization did not consistently satisfy the recall/precision targets. Full-depth adaptation recovered 18/20 additional interior Dead centers and 738/753 overall matches, while reducing extra points by 250/211. Equal-capacity depth studies also yielded gains: middle-twelve adaptation added 648/516 overall matches, with 215/254 fewer extras. These are same-round contrasts rather than a ranking across retrained controls.
+
+\begin{table}[t]
+\caption{Center-development comparisons on 522 images; interior Dead denominator 145. Arrows use each method's own reference; precision describes the resulting points. The quality-selection row compares separately trained translated/control detectors after the same calibration. Supplementation uses the same frozen detector's original points. Full-depth results use historical BF16 inference; saved-point studies use preserved FP32 outputs.}
+\label{tab:points}
+\centering
+\begin{tabular}{lrrr}
+\toprule Method/contrast & Dead, seed 19 & Dead, seed 1 & Precision \%, 19/1\\\midrule
+Full-depth vs last-twelve adaptation & $67\to85$ & $62\to82$ & 72.84/73.36\\
+Translated detector, cutoff $.5\to.2$ & $44\to101$ & $44\to99$ & 66.04/66.50\\
+Quality-selected groups vs paired control & $86\to98$ & $85\to99$ & 71.99/70.17\\
+Retain + supplementary points vs original & $44\to97$ & $44\to98$ & 71.60/69.41\\
+Progressive vs one-step unfreezing & $70\to68$ & $64\to70$ & 69.43/69.70\\\bottomrule
+\end{tabular}
+\end{table}
+
+Intermediate-map and alignment experiments made the next intervention concrete. Across twelve models, 1,740 observations of the same 145 Dead nuclei included 11.0\% with a strong response inside the mask but beyond the center-matching radius. On the development alignment subset, 51--61\% of nuclei matched at some grid alignments and missed at others. Offset correction gained and lost similar numbers of matches. Lowering the translated detector's cutoff recovered low-score centers but increased extras. Learned quality selection removed 676/377 extra points versus support-only selection, with paired Dead-recall gains of 8.28/9.66 percentage points over quality-selected controls; precision remained below 75\%.
+
+The latest supplementary model retains every original prediction. It adds 5,517/6,308 points, gaining 3,125/3,475 overall matches and 53/54 interior Dead matches, with zero original matches lost. Yet new-point precision is only 56.64\%/55.09\%, lowering combined precision to 71.60\%/69.41\% (Figure~\ref{fig:retention}).
+
+For original matches/predictions $M/N$, additions $a$, net new matches $t$ and target $q$,
+\nopagebreak[3]
+\begin{equation}
+\frac{M+t}{N+a}\ge q\quad\Longleftrightarrow\quad t-qa\ge qN-M.
+\label{eq:budget}
+\end{equation}
+At $q=0.75$, the observed deficits are 375 and 649.75 match-equivalents. This algebraic budget locates the remaining task: improve supplementary localization or discard more low-utility additions.
+
+\begin{figure}[t]
+\centering\resizebox{\linewidth}{!}{\input{figures/figure4.tex}}
+\caption{Preservation and supplementary selection on fixed development examples. All-layer seed~19 lung image~1037, nucleus~78, has an original point at its reference center; replacement leaves its nearest point 22.72 pixels away, while preservation retains the match. Translated seed~19 colon image~1482, nucleus~10, remains missed by the marginal rule but is recovered by support-based supplementation. Aggregate precision uses the translated detectors and the seven-feature rule selected under an 80\% training precision floor.}
+\label{fig:retention}
+\Description{Lung nucleus78 is matched originally and lost after replacement; preserving original points protects it. Colon nucleus10 is recovered by support-based supplementation but missed by the marginal rule. Bars compare original,additional and combined point precision in the translated detectors against a75percent target.}
+\end{figure}
+
+\section{Challenges, Responses and Remaining Uncertainty}
+\textbf{Separating presence from location and duplication.} On preserved outputs, 59.7--68.3\% of unmatched points fall inside an annotated nucleus with no uniquely matched center. These responses require localization rather than automatic rejection as background. Replacing all-layer predictions with selected groups also increased in-mask duplicates from 14/15 to 594/472. We therefore preserve originals, score incremental matches and record where each extra lies. Predictions outside annotation coverage require independent expert assessment.
+
+\textbf{Transfer and discrete decisions.} Training images produce much sharper center matches than unseen images; small offsets can cross the three-pixel boundary. A modeled center-location uncertainty can lower the loss-optimal score below 0.5, motivating explicit score and position diagnostics. Candidate ranking transfers better than reliability: translated-model quality AUC remains 0.886--0.888, while the highest-score bin's match rate falls from approximately 98\% on selection images to 87.34\% on development images. Additional calibration and localization are proposed responses, not completed repairs.
+
+\textbf{Controlled optimization and resources.} Progressive unfreezing reduced overall matches by 480/347 and changed Dead matches by $-2/+6$. Its shared head-only warmup also differed between runs. With identical initialization and augmented batches, a separate bounded probe first diverged at update~8 under default algorithms; deterministic algorithms preserved ten-update identity. Longer common-warmup verification is needed before attributing effects solely to unfreezing. Source/target hashes and explicit numerical modes accompany comparisons. Preserved-output CPU analyses reduce cost; fifteen detector views and two encoders still require complete end-to-end profiling.
+
+\section{Deliverable Status and Future Milestones}
+\textbf{Aim 1: completed diagnosis.} Delivered assets include the reproduced HoVer-Net/CellViT-UNI baselines, official and strict evaluator, tissue/class support audit, error decomposition and source-bound examples. They establish the failure questions and a reusable measurement pipeline.
+
+\textbf{Aim 2: implemented selection, incomplete target performance.} Alignment, offset, threshold, quality and supplementary-selection studies are complete. They confirm recoverable centers and measured protection of existing matches. Precision remains the gap. Weeks~1--2 of the remaining proposal schedule prioritize fixed numerical settings, separated presence/location/utility measurements and candidate rules selected on training images. Each seed must achieve interior Dead point recall at least 60\%, a gain of five percentage points with a positive paired lower interval, precision at least 75\%, and overall recall/precision losses no larger than two points; at least 95\% of Dead-positive images must contain a candidate.
+
+\textbf{Aim 3: prototype and matched mask comparison pending.} Week~3 connects single-view centers to segmentation features and implements the same-$K$ learned-query control. A fixed training subset must establish legal target/capacity handling, adequate raw masks, understood retention/assignment losses and feasible memory/throughput. If these checks support full runs, weeks~4--5 compare both variants at seeds~19/1 for 130 epochs, unfreezing the segmentation encoder at epoch~25, training on fold~1 and evaluating frozen final models on fold~2. Against matched CellViT-UNI, mean interior Dead mask recall must rise by three points with a positive paired lower interval, and Dead PQ by 0.005; gains must be positive in each seed. Per-seed mPQ/bPQ losses must not exceed 0.002; strict scores and merge/split rates must hold steady or improve. Full inference must remain within $2\times$ baseline latency on matched hardware.
+
+These are practical proposal targets: five points require eight net matches among 145 nuclei, and three points require 23 among 741. They are not a power calculation. Current evidence supports candidate recovery and preservation; whether spatial initialization delivers the required masks and efficiency remains open. Week~6 packages paired results, code and examples. Single-view points are the fallback for expensive or unreliable supplementation. If the mask prototype fails quality/cost checks, CellViT-UNI remains the recommended system and the final deliverable includes the completed baseline, selection and instance-chain diagnostics. New-method three-split replication, external validation and tissue holdout remain optional extensions.
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
