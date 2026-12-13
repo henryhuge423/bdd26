@@ -1,13 +1,13 @@
 \clearpage
 \section{Conclusions}
 
-The benefit of adding centers depended on the detector. For the detector trained with random shifts, the added points more than doubled the number of matched interior Dead nuclei in both runs. Across all five classes, only 56.64\% and 55.09\% of these points matched a new nucleus. When we applied the same procedure to the detector with all encoder layers fine-tuned, it selected no new points in either run~\cite{bdd}.
+The benefit of adding centers depended on the detector. For the detector trained with random shifts, the added points more than doubled the number of matched interior Dead nuclei in both runs. Across all five classes, each 100 added points yielded about 57 and 55 additional matches, respectively. When we applied the same procedure to the detector with all encoder layers fine-tuned, it selected no new points in either run~\cite{bdd}.
 
 In a separate analysis of eight detectors, 59.7--68.3\% of unmatched original points fell inside a nucleus whose center was also unmatched~\cite{bdd}. These errors suggest that refining a point's location could recover a missed center without adding another prediction. Whether a better starting location also leads to a usable mask remains the central question for the next experiment.
 
 \begin{samepage}
 \section*{Reproducibility}
 
-We report final checkpoints for seeds 19 and 1, in that order. The project repository~\cite{bdd} includes the October 15 tissue analysis and the mask experiment in stage report 6. Stage reports 9 and 10 document the center comparisons, including the earlier mixed-precision runs and the subsequent single-precision analyses. Table~\ref{tab:5} uses the D39 results for detector \texttt{P15\_J} and rule \texttt{marginal\_7f\_pf80}. Because patient identifiers were unavailable, we resampled images within each tissue and seed.
+We used final checkpoints. The historical baselines used seed 19. The tissue and cross-scale analyses used seeds 19, 1 and 2. Paired development results list seeds 19 and 1 in that order. The project repository~\cite{bdd} includes the October 15 tissue analysis and the mask experiment in stage report 6. Stage reports 9 and 10 document the center comparisons, including the earlier mixed-precision runs and the subsequent single-precision analyses. Table~\ref{tab:5} uses the D39 results for detector \texttt{P15\_J} and rule \texttt{marginal\_7f\_pf80}. For these intervals, we resampled images within tissue for each seed because patient identifiers were unavailable.
 
 \end{samepage}

@@ -39,7 +39,7 @@ Each query can produce at most one mask, so $K$ limits how many nuclei the model
   \end{tabularx}
 \end{table}
 
-We will use the same encoder initialization, decoder, losses, augmentation and optimizer for both query variants. We will train on fold 1 for 130 epochs, unfreeze the segmentation encoder at epoch 25 and evaluate the final checkpoints on fold 2 for seeds 19 and 1.
+For the comparison in Table~\ref{tab:6}, we will use the same encoder initialization, decoder, losses, augmentation and optimizer for both query variants. We will train on fold 1 for 130 epochs, unfreeze the segmentation encoder at epoch 25 and evaluate the final checkpoints on fold 2 for seeds 19 and 1.
 
 Relative to matched CellViT-UNI runs, we require a mean gain of at least three percentage points in interior Dead mask recall and 0.005 in Dead PQ. A three-point gain in one run requires at least 23 additional net matches among 741 nuclei. Both metrics must improve in each seed, and the lower bound of the paired 95\% interval for the recall gain must exceed zero. We allow a drop of at most 0.002 in mPQ or bPQ per seed. Strict scores must hold steady or improve, and merge and split rates must not increase.
 
@@ -66,4 +66,4 @@ We will measure peak memory and time the entire pipeline, including both encoder
   \end{tabularx}
 \end{table}
 
-We will report results by tissue and class alongside the number of positive images and annotated nuclei. Separation of touching nuclei is a secondary outcome. Replication across splits, external evaluation and a tissue holdout are planned extensions.
+In week 6 (Table~\ref{tab:7}), we will report results by tissue and class alongside the number of positive images and annotated nuclei. Separation of touching nuclei is a secondary outcome. Replication across splits, external evaluation and a tissue holdout are planned extensions.

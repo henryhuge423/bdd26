@@ -3,21 +3,21 @@
 
 \subsection{How we selected additional centers}
 
-We trained the detector with random image shifts and froze it for evaluation~\cite{bdd}. UNI layers 6, 12, 18 and 24 each produce a $1024\times 16\times 16$ grid~\cite{uni}. We projected each grid to 192 channels and concatenated them. Convolution and three upsampling stages produced a $64\times 128\times 128$ map. A final convolution and bilinear interpolation yielded a $256\times 256$ score map. We trained for 130 epochs with AdamW, an effective batch size of 16 and learning rates of $3\times 10^{-4}$ for the head and $10^{-5}$ for the encoder. The focal loss used Gaussian targets with a standard deviation of one pixel in a seven-pixel window~\cite{centernet}.
+We trained the detector for 130 epochs with random shifts of up to 16 pixels and then froze it~\cite{bdd}. AdamW used an effective batch size of 16 and initial learning rates of $3\times10^{-4}$ for the head and $10^{-5}$ for the last 12 UNI blocks. We projected the $1024\times16\times16$ grids from UNI blocks 6, 12, 18 and 24~\cite{uni} to 192 channels each and concatenated them. Three upsampling stages yielded a $64\times128\times128$ map. A convolution, bilinear interpolation and sigmoid produced center scores at $256\times256$ pixels. We used a focal loss~\cite{centernet} with $7\times7$ Gaussian targets (standard deviation 1 pixel).
 
-For the original view, we kept up to 512 local maxima in $3\times 3$ neighborhoods with scores of at least 0.5. These points form the set $P_0$. A shift changes where a nucleus falls relative to the encoder grid, so a weak peak in one view may be easier to detect in another (Figure~\ref{fig:3}).
+The original set $P_0$ contains up to 512 local maxima scoring at least 0.5 in $3\times3$ neighborhoods. Shifts change how nuclei align with the encoder grid and can reveal weak peaks (Figure~\ref{fig:3}).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=.94\linewidth]{figures/fig3.png}
-  \caption{The same detector processes the original patch and 15 shifted views. The upper branch retains the original points. The lower branch groups repeated predictions and adds candidates likely to match a previously missed nucleus~\cite{bdd}.}
+  \caption{The frozen detector processes one patch at 16 offsets. The lower branch selects additional centers while the upper branch preserves the original predictions~\cite{bdd}.}
   \Description{Original and translated views follow parallel routes. The detector retains the original candidates and scores grouped peaks from the shifted views.}
   \label{fig:3}
 \end{figure}
 
-We filled exposed borders by reflection and mapped peaks scoring at least 0.1 back to the original coordinates. We grouped peaks within four pixels of each group's first peak, kept the strongest peak per view in each group and averaged their coordinates to obtain $c_j$. The seven features in $\phi_j$ were the log odds of the maximum and mean scores, the fraction of views supporting the group, spatial dispersion, score standard deviation, the difference between maximum and mean scores, and distance to the nearest original point capped at 32 pixels.
+We tested the 15 nonzero offsets in $\{-8,-4,0,4\}^2$ pixels with reflected borders. We mapped peaks scoring at least 0.1 back to the image and grouped them within four pixels of the first qualifying group seed, in descending score order. Each supporting view contributed its strongest peak to the mean position $c_j$. The seven features were the logits of the maximum and mean scores, support among valid views, spatial dispersion, score standard deviation, maximum minus mean score and distance to $P_0$ capped at 32 pixels.
 
-A logistic model with weights $w$, intercept $b$ and sigmoid $\sigma$ assigns each group a score $q_j$. The final set $S$ includes a new point only if its distance $d(c_j,P_0)$ exceeds four pixels and its score reaches the cutoff $\tau$.
+Ridge logistic regression uses standardized features $\phi_j$, weights $w$, intercept $b$ and sigmoid $\sigma$. We add centers scoring at least $\tau$ whose distance $d$ to the nearest original point exceeds four pixels.
 
 \begin{equation}
   q_j=\sigma(w^{\mathsf T}\phi_j+b),
@@ -26,12 +26,12 @@ A logistic model with weights $w$, intercept $b$ and sigmoid $\sigma$ assigns ea
   \label{eq:selection}
 \end{equation}
 
-We fit the logistic model on 120 training images. A group was positive if it uniquely matched a nucleus missed by the original points. On 120 other training images, we chose $\tau$ to maximize F1, the harmonic mean of precision and recall, while keeping precision at or above 80\% for the combined set. We fixed the cutoffs at 0.45 for seed 19 and 0.40 for seed 1 before evaluating the 522 development images.
+On 120 training images, we fit the model to groups more than four pixels from $P_0$, labeling them by one-to-one matching against missed nuclei. On 120 separate training images, we maximized combined F1 (the harmonic mean of precision and recall) subject to at least 80\% precision. We fixed $\tau$ at 0.45 and 0.40 for seeds 19 and 1 before evaluating the 522 development images.
 
 \clearpage
 \subsection{Adding centers increased recall and reduced precision}
 
-For each seed, we compared the same frozen detector on the same 522 images before and after adding candidates. Both runs initially matched 44 of 145 interior Dead nuclei. The added points recovered 53 more for seed 19 and 54 more for seed 1, with no original matches lost (Table~\ref{tab:5}). Both gains exceeded our five-percentage-point target, and both lower confidence bounds were positive.
+For each seed, we compared the same frozen detector on the same 522 images before and after adding candidates. Both runs initially matched 44 of 145 interior Dead nuclei. The added points recovered 53 more for seed 19 and 54 more for seed 1, with no previously matched nuclei lost (Table~\ref{tab:5}). Both gains exceeded our five-percentage-point target, and both lower confidence bounds were positive.
 
 \begin{table}[htbp]
   \caption{Arrows show the original predictions followed by the combined set~\cite{bdd}. Recall gains are in percentage points (pp). The 95\% intervals use 1,000 paired bootstrap samples of the 11 positive images, resampled within tissue for each seed. Precision counts predictions across all five classes.}
@@ -51,8 +51,8 @@ For each seed, we compared the same frozen detector on the same 522 images befor
     All-class point recall (\%) & 38.95$\rightarrow$64.46 & 37.55$\rightarrow$65.92 \\
     All-class point precision (\%) & 86.57$\rightarrow$71.60 & 86.38$\rightarrow$69.41 \\
     Added points / new matches, all classes & 5,517 / 3,125 & 6,308 / 3,475 \\
-    Precision of added points (\%) & 56.64 & 55.09 \\
-    Original matches lost & 0 & 0 \\
+    Net new matches per added point (\%) & 56.64 & 55.09 \\
+    Previously matched nuclei lost & 0 & 0 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -66,6 +66,6 @@ For each seed, we compared the same frozen detector on the same 522 images befor
 \end{figure}
 
 \FloatBarrier
-For seed 19, 3,125 of the 5,517 added points matched a new nucleus. The other 2,392 remained unmatched, lowering precision. Compared with a single view at a threshold of 0.2 (Figure~\ref{fig:2}B), our method matched four fewer Dead nuclei for seed 19 and one fewer for seed 1. All-class precision was about 5.6 and 2.9 percentage points higher, respectively.
+For seed 19, adding 5,517 points yielded 3,125 more matches and 2,392 more unmatched predictions. Figure~\ref{fig:4} shows a recovery and a remaining miss. Compared with a single view at a threshold of 0.2 (Figure~\ref{fig:2}B), our method matched four fewer Dead nuclei for seed 19 and one fewer for seed 1. All-class precision was about 5.6 and 2.9 percentage points higher, respectively.
 
 Both runs exceeded the 60\% target for interior Dead point recall. All-class precision reached 87.07\% and 84.79\% on the images used to select the cutoffs, but only 71.60\% and 69.41\% on the development set, below our 75\% target. Relative to the original points, precision dropped by 14.97 and 16.97 percentage points, exceeding the two-point limit. We will therefore use single-view centers for the first mask experiment and refine the selection of additional points separately.

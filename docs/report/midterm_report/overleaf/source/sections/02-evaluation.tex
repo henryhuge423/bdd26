@@ -3,7 +3,7 @@
 Our PanNuke data contain 7,901 patches of $256\times 256$ pixels and 189,744 nuclei, including 2,908 labeled Dead~\cite{bdd,pannuke}. An interior nucleus does not touch the patch border. A positive image contains at least one eligible nucleus. Table~\ref{tab:2} separates the center and mask evaluations.
 
 \begin{table}[htbp]
-  \caption{Data splits~\cite{bdd}. The lower panel lists Dead nuclei / positive images. Fold 2 includes 884 Dead nuclei in 70 images and 741 interior Dead nuclei in 60 images. ``Other'' in the point cohort denotes uterus.}
+  \caption{Data splits~\cite{bdd}. The lower panel lists Dead nuclei / positive images. Fold 2 includes 884 Dead nuclei in 70 images and 741 interior Dead nuclei in 60 images. ``Other'' combines head and neck (34/6) and bile duct (6/2) for fold 2 and denotes uterus for points.}
   \label{tab:2}
   \centering\small
   \renewcommand{\arraystretch}{1.12}
@@ -14,7 +14,7 @@ Our PanNuke data contain 7,901 patches of $256\times 256$ pixels and 189,744 nuc
     \midrule
     Historical baselines & Train/validation/test folds of 1/2/3, 2/1/3 and 3/2/1 & Two configurations use fold 3 for testing. \\
     \addlinespace
-    Mask evaluation & Train on fold 1 and assess on fold 2 & 2,523 images with 59,872 nuclei. \\
+    Mask evaluation & Train on fold 1 and assess on fold 2 & 2,523 development images with 59,872 nuclei. \\
     \addlinespace
     Center evaluation & Split fold 1 into 2,134 training and 522 development images & 12,250 nuclei, including 145 interior Dead nuclei in 11 images. \\
     \bottomrule
@@ -31,7 +31,7 @@ Our PanNuke data contain 7,901 patches of $256\times 256$ pixels and 189,744 nuc
   \end{tabularx}
 \end{table}
 
-Five lung and colon images account for 116 of 145 interior Dead nuclei (80\%) in the center evaluation. We pool results and treat groups with fewer than 20 positive images as descriptive. Earlier test results informed model design. A separate holdout is needed to assess transfer to unseen tissues.
+Five lung and colon images account for 116 of 145 interior Dead nuclei (80\%) in the center evaluation. We pool results and treat groups with fewer than 20 positive images as descriptive. Earlier test results informed model design. Testing transfer to unseen tissues requires a separate tissue holdout.
 
 \clearpage
 \subsection{How we score masks, labels and centers}
@@ -72,7 +72,7 @@ We use the mask pixel nearest its centroid as the reference center, breaking tie
 
 \subsection{How a wrong label and a missed mask affect the scores}
 
-Three predictions in Table~\ref{tab:4} meet the overlap threshold. Ignoring labels gives $\mathrm{TP}=3$, $\mathrm{FP}=1$ and $\mathrm{FN}=1$, so bPQ is $(0.70+0.80+0.60)/4=0.525$. Two of the three Dead nuclei have a matching mask, but only one is labeled Dead. For this class, mask recall is $2/3$ and typed recall is $1/3$.
+Assume all four nuclei in Table~\ref{tab:4} are interior. Three predictions meet the overlap threshold. Ignoring labels gives $\mathrm{TP}=3$, $\mathrm{FP}=1$ and $\mathrm{FN}=1$, so bPQ is $(0.70+0.80+0.60)/4=0.525$. Two of the three Dead nuclei have a matching mask, but only one is labeled Dead. For this class, mask recall is $2/3$ and typed recall is $1/3$.
 
 \begin{table}[htbp]
   \caption{Four illustrative predictions. The third passes the overlap test but has the wrong label. The fourth creates both a missed reference nucleus and an unmatched prediction.}

@@ -2,10 +2,10 @@
 
 Our goal is to outline and classify each nucleus in a tissue section stained with hematoxylin and eosin (H\&E). A missed nucleus lowers the cell count, while a wrong label changes the estimated cell composition. PanNuke provides individual masks and labels for five cell classes across 19 tissues~\cite{pannuke}. We reproduced HoVer-Net and CellViT-UNI~\cite{uni,hovernet,cellvit} and examined how consistently they segmented nuclei. Even within one class, performance varied by tissue. For example, CellViT-UNI achieved a panoptic quality (PQ) of 0.2542 for Connective nuclei in lung tissue and 0.4398 in breast tissue (Table~\ref{tab:1})~\cite{bdd}.
 
-Across nine CellViT-UNI runs, the Dead class, which includes nuclei with apoptotic or necrotic features~\cite{pannuke}, had the lowest mask recall. Ignoring class labels, we found matching masks for 49.1\% of Dead nuclei and 74.5--84.1\% of nuclei in the other four classes. CellViT-UNI correctly classified 74.5\% of the Dead nuclei it matched~\cite{bdd}. Improving classification alone would leave over half of the Dead nuclei undetected. Can predicted centers help recover these missing masks while preserving segmentation quality across all five classes?
+Across nine runs with native-scale CellViT-UNI and validation-selected post-processing, the Dead class, which includes nuclei with apoptotic or necrotic features~\cite{pannuke}, had the lowest mask recall. Ignoring class labels, we found matching masks for 49.1\% of Dead nuclei and 74.5--84.1\% of nuclei in the other four classes. CellViT-UNI correctly classified 74.5\% of the Dead nuclei it matched~\cite{bdd}. Improving classification alone would leave over half of the Dead nuclei undetected. Can predicted centers help recover these missing masks while preserving segmentation quality across all five classes?
 
 \begin{table}[htbp]
-  \caption{CellViT-UNI results for four tissues~\cite{bdd}. We averaged three seeds within each split, then weighted the three splits equally. Each tissue had at least 25 images containing Connective nuclei in each test fold. Image counts exclude repeated test images.}
+  \caption{CellViT-UNI results for four tissues~\cite{bdd}. We averaged seeds 19, 1 and 2 within each split, then weighted splits equally. Each tissue had at least 25 images containing Connective nuclei in each test fold. Image counts exclude repeated test images.}
   \label{tab:1}
   \centering\small
   \renewcommand{\arraystretch}{1.12}
@@ -26,7 +26,7 @@ Figure~\ref{fig:1} illustrates why we evaluate centers and masks separately. Cel
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=1\linewidth]{figures/fig1.png}
-  \caption{Esophageal patch 2076, fold 1~\cite{bdd}. (A) CellViT-UNI uses foreground, distance and class maps to form labeled masks. (B) Nuclei 18 and 20 have separate masks, but only 18 has a matched center. (C) Both fragments of nucleus 28 fall below 0.5 IoU. The center score is 0.439. Cyan outlines and crosses mark reference masks and predicted centers. Red and blue indicate Neoplastic and Connective predictions.}
+  \caption{Esophageal patch 2076, fold 1~\cite{bdd}. (A) CellViT-UNI uses foreground, distance and class maps to form labeled masks. (B) Nuclei 18 and 20 have separate masks, but only 18 has a matched center. (C) Both fragments of nucleus 28 have intersection over union (IoU) below 0.5. The center score is 0.439. Cyan outlines and crosses mark reference masks and predicted centers. Red and blue indicate Neoplastic and Connective predictions.}
   \Description{A tissue patch and its predicted masks, with detailed views of two adjacent neoplastic nuclei and one fragmented Dead nucleus.}
   \label{fig:1}
 \end{figure}
