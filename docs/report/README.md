@@ -17,6 +17,8 @@ build they record. New scientific results belong in a new stage or an explicitly
 addendum with artifact-bound verification. [Documentation index](../README.md).
 
 
-## Midterm technical status update — 2026-12-10
+## Midterm technical status update
 
-[English ACM submission (10 pages)](midterm_report/midterm_en.pdf), [Chinese companion (8 pages)](midterm_report/midterm_zh.pdf), and [Chinese reader (3 pages)](midterm_report/reader_zh.pdf). The report integrates stages 1–10, source-bound figures, independent reviews and the remaining proposal milestones. [Sources, build and validation](midterm_report/README.md).
+[Current English ACM report (10 pages)](midterm_report/overleaf/midterm_en.pdf) · [Overleaf source, revision and build instructions](midterm_report/overleaf/README.md)
+
+The [December 10 package](midterm_report/README.md) preserves the earlier English draft, its [Chinese companion (10 pages)](midterm_report/midterm_zh.pdf), [Chinese reader (3 pages)](midterm_report/reader_zh.pdf) and supporting reviews.

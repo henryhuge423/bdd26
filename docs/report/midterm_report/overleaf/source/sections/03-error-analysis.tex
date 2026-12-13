@@ -1,0 +1,24 @@
+\clearpage
+\section{Where the Models Missed Nuclei}
+
+\subsection{Why we focused on recovering individual nuclei}
+
+Across the three historical splits, CellViT-UNI scored 0.4995 on mPQ and 0.6653 on bPQ, compared with 0.4564 and 0.6613 for HoVer-Net~\cite{bdd}. We used CellViT-UNI as our segmentation baseline. With masks fixed, reclassification improved mPQ by at most 0.0002. Reclassification with CONCH~\cite{conch}, copy--paste augmentation and synthetic examples produced no consistent gain. Adding selected masks from a higher resolution improved Dead PQ by 0.00699 over nine paired runs but increased inference cost to about $6.1\times$ that of the original model.
+
+A higher PQ could still conceal missed nuclei. Changing how the model weighted image features raised Dead PQ by 0.0179 while interior Dead mask recall fell by 0.34 percentage points. Adding a finer feature map reduced recall by 0.81 points. We therefore tracked individual nuclei through mask prediction and center detection~\cite{bdd}.
+
+\subsection{Mask filtering removed usable predictions}
+
+We tested a decoder in which each learned query represents a possible nucleus and predicts a mask and class. On fold 2, its mean mPQ was 0.087958, compared with 0.472939 for the matched CellViT-UNI baseline. To locate the losses, we examined 331 nuclei in 16 training images. For each nucleus, we found the best mask at each stage (Figure~\ref{fig:2}A). Filtering reduced the number with IoU above 0.5 by 108 in each run. After pixel assignment, only 84 and 97 nuclei met the criterion. Some nuclei lacked a good initial mask. Others had one that the decoder discarded.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.96\linewidth]{figures/fig2.png}
+  \caption{Blue and orange show seeds 19 and 1~\cite{bdd}. (A) Each stage independently counts reference nuclei with a qualifying mask on the same training batch. (B) In 522 development images, lowering the center threshold from 0.5 to 0.2 raised interior Dead matches from 44 to 101 and 99. All-class point precision fell to 66.04\% and 66.50\%, respectively.}
+  \Description{Counts at three stages of mask decoding and a comparison of two thresholds for center detection.}
+  \label{fig:2}
+\end{figure}
+
+\subsection{Why we kept the original centers}
+
+To give each query a starting location, we first needed reliable center predictions. In an earlier experiment, fine-tuning all encoder layers recovered 18 and 20 more interior Dead centers than tuning only the last 12 layers~\cite{bdd}. Some peaks were still weak or displaced. Across 12 models and 145 nuclei, 11.0\% of the 1,740 observations had a strong peak inside the mask but beyond the three-pixel radius. Lowering the threshold admitted many unmatched points (Figure~\ref{fig:2}B). Replacing the original points with predictions from shifted images discarded valid matches. We therefore kept the original points and tested which new candidates could recover a distinct nucleus.

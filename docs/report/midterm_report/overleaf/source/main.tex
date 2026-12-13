@@ -1,0 +1,45 @@
+% Biomedical Data Design I | ACM journal manuscript | Compile main.tex with pdfLaTeX and BibTeX.
+% The course requires a title page. The abstract shares it with the author and course details.
+\documentclass[manuscript,screen,nonacm]{acmart}
+\usepackage{tabularx}
+\usepackage{placeins}
+\settopmatter{printacmref=false,printfolios=true}
+\setcitestyle{numbers,square,sort&compress}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+
+\title[Recovering Missed Nuclei in PanNuke]{Reliable Nuclei Segmentation Across Tissues and Cell Classes}
+\subtitle{Midterm Report on Recovering Missed Nuclei in PanNuke}
+\author{Zhiyu Song}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\state{MD}\country{USA}}
+\author{Yuchen Ai}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\state{MD}\country{USA}}
+\author{Xinhao Jin}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\state{MD}\country{USA}}
+\author{Zheng Jian}
+\affiliation{\institution{Johns Hopkins University}\city{Baltimore}\state{MD}\country{USA}}
+\renewcommand{\shortauthors}{Song, Ai, Jin, and Jian}
+
+\begin{abstract}
+We evaluated how consistently CellViT-UNI segmented nuclei across 19 tissues and five cell classes in PanNuke. Across nine runs, only 49.1\% of nuclei labeled Dead had a matching mask, even when we ignored the predicted class. We then tested whether a separate center detector could locate more nuclei by combining predictions from multiple views of each image. We kept the original points and added selected centers from 15 shifted views. On 522 development images, the detector initially matched 44 of 145 Dead nuclei away from patch borders in each of two runs. The additions raised center recall from 30.34\% to 66.90\% and 67.59\% without losing any original matches. Across all five classes, point precision fell from 86.57\% to 71.60\% and from 86.38\% to 69.41\%, below our 75\% target. We will next test whether giving the mask decoder a starting location for each nucleus improves mask recall while preserving segmentation quality across all five classes.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\textbf{Biomedical Data Design I}\quad EN.580.437/697\\
+Fall 2026\quad Project 5\\
+December 10, 2026
+\end{center}
+\clearpage
+
+\input{sections/01-motivation}
+\input{sections/02-evaluation}
+\input{sections/03-error-analysis}
+\input{sections/04-center-recovery}
+\input{sections/05-mask-experiment}
+\input{sections/06-conclusions}
+\FloatBarrier
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

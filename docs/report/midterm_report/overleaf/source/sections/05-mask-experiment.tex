@@ -1,0 +1,69 @@
+\clearpage
+\section{From Predicted Centers to Instance Masks}
+
+\subsection{Does a starting location help the decoder recover a nucleus?}
+
+An extra center is useful for segmentation only if the decoder can turn it into a distinct mask. Our hypothesis is that initializing each query at a predicted center improves interior Dead mask recall while preserving quality across all five classes. To isolate the effect of this initialization, we will give both models the same number $K$ of queries for each image. One model will start each query at a predicted center and use the local image features. The control will start with learned vectors and receive only the count from the detector (Figure~\ref{fig:5}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.98\linewidth]{figures/fig5.png}
+  \caption{Planned comparison. The frozen detector determines the number of queries, $K$, for both branches. A separate encoder lets us train the mask model while keeping the detector and its predictions fixed. The dashed boxes show the two ways of initializing queries. Only the left branch uses the predicted coordinates.}
+  \Description{Two decoder variants receive the same number of queries. The spatial variant also receives the predicted positions and local features.}
+  \label{fig:5}
+\end{figure}
+
+The decoder uses 256-dimensional queries and three attention layers. It scores each pixel by comparing its 128-channel embedding with the mask embedding for each query~\cite{bdd,mask2former}. During training, Hungarian matching pairs queries with annotated nuclei~\cite{detr}. The classification, binary cross-entropy and Dice losses have weights of 2, 5 and 5, respectively. At inference, we discard queries that predict no object or have a class score below 0.5. Each pixel with mask probability of at least 0.5 goes to the eligible query with the highest product of mask probability and class score. This produces nonoverlapping masks.
+
+Each query can produce at most one mask, so $K$ limits how many nuclei the model can recover. We will compare $K$ with the annotated count and check which reference masks contain a candidate. We will then track the best overlap for each nucleus before filtering, after filtering and after pixel assignment. This separates a shortage of starting points from failures in mask prediction or selection.
+
+\clearpage
+\subsection{Controls, success criteria and timeline}
+
+\begin{table}[htbp]
+  \caption{The center comparison is complete. The two planned mask comparisons test different questions. The first isolates the effect of query initialization. The second measures performance against the existing segmentation baseline.}
+  \label{tab:6}
+  \centering\small
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.25\linewidth}L{.30\linewidth}Y@{}}
+    \toprule
+    \textbf{Comparison} & \textbf{Question} & \textbf{Measurements} \\
+    \midrule
+    Original points, full replacement and selective additions & Can we recover new centers while retaining existing matches? & New and lost matches, point recall, precision and duplicates. \\
+    \addlinespace
+    Learned vs. spatial queries with $K$ fixed & Does a starting location improve mask recovery? & Interior Dead mask recall and mask coverage at each decoding stage. \\
+    \addlinespace
+    Selected model vs. CellViT-UNI & Does the complete model improve segmentation within the time limit? & Dead PQ, mPQ, bPQ, strict scores, merges, splits and latency. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+We will use the same encoder initialization, decoder, losses, augmentation and optimizer for both query variants. We will train on fold 1 for 130 epochs, unfreeze the segmentation encoder at epoch 25 and evaluate the final checkpoints on fold 2 for seeds 19 and 1.
+
+Relative to matched CellViT-UNI runs, we require a mean gain of at least three percentage points in interior Dead mask recall and 0.005 in Dead PQ. A three-point gain in one run requires at least 23 additional net matches among 741 nuclei. Both metrics must improve in each seed, and the lower bound of the paired 95\% interval for the recall gain must exceed zero. We allow a drop of at most 0.002 in mPQ or bPQ per seed. Strict scores must hold steady or improve, and merge and split rates must not increase.
+
+We will measure peak memory and time the entire pipeline, including both encoders, center selection and mask decoding, on the same hardware. Our latency limit is $2\times$ that of CellViT-UNI. If the model misses the quality or latency targets, we will retain CellViT-UNI. Once the added points meet our precision criteria, we will compare them with single-view points using the same decoder.
+
+\begin{table}[htbp]
+  \caption{Six-week plan for the next experimental period. The prototype will establish whether the decoder can use the available centers before we begin full training.}
+  \label{tab:7}
+  \centering\small
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.085\linewidth}L{.365\linewidth}Y@{}}
+    \toprule
+    \textbf{Week} & \textbf{Experiment or task} & \textbf{Expected output} \\
+    \midrule
+    1--2 & Refine center localization and selection. Verify numerical settings. & Fixed candidate rules with paired recall, precision and counts of new and lost matches. \\
+    \addlinespace
+    3 & Build both query variants and match $K$ for each image. & Candidate coverage, mask examples, filtering losses, latency and peak memory on a fixed subset. \\
+    \addlinespace
+    4--5 & Train and evaluate both variants using seeds 19 and 1. & Fold 2 mask recall and PQ by class and tissue, with paired changes and total runtime. \\
+    \addlinespace
+    6 & Review errors and document results. & Report, code, configurations and annotated examples. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+We will report results by tissue and class alongside the number of positive images and annotated nuclei. Separation of touching nuclei is a secondary outcome. Replication across splits, external evaluation and a tissue holdout are planned extensions.

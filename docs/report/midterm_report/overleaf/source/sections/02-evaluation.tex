@@ -1,0 +1,95 @@
+\section{Data and Evaluation}
+
+Our PanNuke data contain 7,901 patches of $256\times 256$ pixels and 189,744 nuclei, including 2,908 labeled Dead~\cite{bdd,pannuke}. An interior nucleus does not touch the patch border. A positive image contains at least one eligible nucleus. Table~\ref{tab:2} separates the center and mask evaluations.
+
+\begin{table}[htbp]
+  \caption{Data splits~\cite{bdd}. The lower panel lists Dead nuclei / positive images. Fold 2 includes 884 Dead nuclei in 70 images and 741 interior Dead nuclei in 60 images. ``Other'' in the point cohort denotes uterus.}
+  \label{tab:2}
+  \centering\small
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.225\linewidth}L{.335\linewidth}Y@{}}
+    \toprule
+    \textbf{Analysis} & \textbf{Data split} & \textbf{Evaluation data} \\
+    \midrule
+    Historical baselines & Train/validation/test folds of 1/2/3, 2/1/3 and 3/2/1 & Two configurations use fold 3 for testing. \\
+    \addlinespace
+    Mask evaluation & Train on fold 1 and assess on fold 2 & 2,523 images with 59,872 nuclei. \\
+    \addlinespace
+    Center evaluation & Split fold 1 into 2,134 training and 522 development images & 12,250 nuclei, including 145 interior Dead nuclei in 11 images. \\
+    \bottomrule
+  \end{tabularx}
+  \par\medskip
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}Y*{7}{>{\raggedleft\arraybackslash}p{.095\linewidth}}@{}}
+    \toprule
+    \textbf{Cohort} & \textbf{Lung} & \textbf{Colon} & \textbf{Esophagus} & \textbf{Stomach} & \textbf{Cervix} & \textbf{Breast} & \textbf{Other} \\
+    \midrule
+    Fold 2, all Dead & 631/18 & 112/21 & 48/5 & 41/15 & 6/2 & 6/1 & 40/8 \\
+    Points, interior Dead & 60/3 & 56/2 & 8/1 & 4/2 & 15/1 & 1/1 & 1/1 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Five lung and colon images account for 116 of 145 interior Dead nuclei (80\%) in the center evaluation. We pool results and treat groups with fewer than 20 positive images as descriptive. Earlier test results informed model design. A separate holdout is needed to assess transfer to unseen tissues.
+
+\clearpage
+\subsection{How we score masks, labels and centers}
+
+\begin{samepage}
+We match a reference mask $g$ to a prediction $p$ when their intersection over union (IoU) exceeds 0.5. For the set of matched pairs $M$, let $\mathrm{TP}$ count matches, $\mathrm{FP}$ count unmatched predictions and $\mathrm{FN}$ count missed nuclei. Panoptic quality combines the number of matches with the overlap of each matched pair~\cite{pq}.
+
+\begin{equation}
+  \mathrm{IoU}(g,p)=\frac{|g\cap p|}{|g\cup p|},
+  \qquad
+  \mathrm{PQ}=\frac{\sum_{(g,p)\in M}\mathrm{IoU}(g,p)}
+  {\mathrm{TP}+\tfrac12\mathrm{FP}+\tfrac12\mathrm{FN}}.
+  \label{eq:pq}
+\end{equation}
+\end{samepage}
+
+Binary PQ (bPQ) ignores class labels. For multiclass PQ (mPQ), we match within each class and average the scores for classes present in the reference image~\cite{metrics}. For both metrics, we average image scores within each tissue, then weight tissues equally. Dead PQ averages the Dead class score over images with at least one annotated Dead nucleus. Strict Dead PQ and strict mPQ also assign zero to a class predicted in an image where that class is absent. Both versions omit classes absent from both the predictions and the reference.
+
+\begin{table}[htbp]
+  \caption{A mask match requires sufficient overlap. A point match requires a predicted center within three pixels of the reference center. We pool the counts below across images.}
+  \label{tab:3}
+  \centering\small
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.305\linewidth}Y@{}}
+    \toprule
+    \textbf{Measure} & \textbf{How we calculate it} \\
+    \midrule
+    Interior Dead mask recall & Fraction of interior Dead nuclei with a matching mask of any class. \\
+    Typed Dead recall & Fraction of interior Dead nuclei with a matching mask labeled Dead. \\
+    Interior Dead point recall & Fraction of interior Dead nuclei with a matched center. \\
+    All-class point precision & Fraction of all predicted points matched to a distinct reference nucleus. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+We use the mask pixel nearest its centroid as the reference center, breaking ties by row and then column. We maximize the number of one-to-one matches within three pixels at the original resolution, then minimize the sum of squared distances. A point can fall inside a nucleus and still be too far from its center to count.
+
+\subsection{How a wrong label and a missed mask affect the scores}
+
+Three predictions in Table~\ref{tab:4} meet the overlap threshold. Ignoring labels gives $\mathrm{TP}=3$, $\mathrm{FP}=1$ and $\mathrm{FN}=1$, so bPQ is $(0.70+0.80+0.60)/4=0.525$. Two of the three Dead nuclei have a matching mask, but only one is labeled Dead. For this class, mask recall is $2/3$ and typed recall is $1/3$.
+
+\begin{table}[htbp]
+  \caption{Four illustrative predictions. The third passes the overlap test but has the wrong label. The fourth creates both a missed reference nucleus and an unmatched prediction.}
+  \label{tab:4}
+  \centering\small
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.205\linewidth} L{.205\linewidth} c Y@{}}
+    \toprule
+    \textbf{Reference class} & \textbf{Predicted class} & \textbf{IoU} & \textbf{Result} \\
+    \midrule
+    Neoplastic & Neoplastic & 0.70 & Correct mask and class \\
+    Dead & Dead & 0.80 & Correct mask and class \\
+    Dead & Epithelial & 0.60 & Matched mask, wrong class \\
+    Dead & Dead & 0.40 & Insufficient overlap \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+One true positive, one false positive and two false negatives give a Dead PQ of $0.80/(1+0.5+1)=0.32$. Averaging over the two reference classes gives an image mPQ of $(0.70+0.32)/2=0.51$. Strict mPQ includes the extra Epithelial prediction as a third class with zero credit, giving $(0.70+0.32+0)/3=0.34$.
