@@ -1,16 +1,27 @@
 \begin{table}[htbp]
-  \caption{Remaining Aim~3 work plan. Full fold-2 training is gated on prototype mask coverage and runtime checks.}
+  \caption{Project deliverable status, design pivots (top), and remaining six-week Aim~3 plan (bottom).}
   \label{tab:8}
   \centering\footnotesize
+  \renewcommand{\arraystretch}{1.0}
   \setlength{\tabcolsep}{3pt}
-  \begin{tabularx}{\linewidth}{@{}lL{.32\linewidth}Y@{}}
+  \begin{tabularx}{\linewidth}{@{}llY@{}}
+    \toprule
+    \textbf{Aim} & \textbf{Status} & \textbf{Key outcome or design pivot}\\
+    \midrule
+    Aim~1 & Completed & Ruled out relabeling, crop, and adapter tweaks; query attrition $\to$ spatial seeding.\\
+    Aim~2 & Completed & 16-view screening doubled Dead recall; missed 75\% precision ($16\times$ cost) $\to$ cutoff 0.2.\\
+    Aim~3 & In progress & Capacity bounds done (78.6\% Dead coverage); PM-Net + $r$ reserves to be profiled/trained.\\
+    \bottomrule
+  \end{tabularx}
+  \par\vspace{3pt}
+  \begin{tabularx}{\linewidth}{@{}lL{.30\linewidth}Y@{}}
     \toprule
     \textbf{Week} & \textbf{Task} & \textbf{Decision or deliverable}\\
     \midrule
-    1--2 & Check query counts on fold 1. & Choose a cutoff and reserve using coverage, precision and time.\\
-    3 & Test both query variants. & Check raw masks, filtering, assignment and memory.\\
-    4--5 & Train PM-Net and learned control across both seeds. & Compare final fold-2 masks with matched baselines by tissue and class.\\
-    6 & Review errors and release results. & Provide code, settings, paired estimates and annotated cases.\\
+    1--2 & Audit fold-1 query counts. & Fix cutoff and reserve $r$ using coverage, precision, and time.\\
+    3 & Wire/profile both query arms. & Verify raw/final masks, false-seed suppression, memory, $2\times$ latency.\\
+    4--5 & Train PM-Net and control (2 seeds). & Compare fold-2 masks with matched CellViT-UNI by tissue/class.\\
+    6 & Review errors and release results. & Deliver code, settings, paired estimates, and annotated cases.\\
     \bottomrule
   \end{tabularx}
 \end{table}

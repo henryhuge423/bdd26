@@ -2,7 +2,7 @@
   \centering
   \begingroup%
 \input{figures/style.tex}\unskip%
-\resizebox{.85\linewidth}{!}{%
+\resizebox{.72\linewidth}{!}{%
 \begin{tikzpicture}[paper]
 \path (0,0) -- (432,0);
 \node[title] at (0,6) {A\quad Two encoders process the same H\&E patch};
@@ -33,16 +33,17 @@
 \draw[rule] (0,101)--(432,101);
 \node[title] at (0,114) {B\quad Query initialization};
 \node[title] at (261,114) {C\quad Same decoder design};
-\foreach \y/\col/\model/\desc in {140/fgBlue/PM-Net/Locations and local features,178/fgRed/Learned control/First $K_i$ learned vectors}{
+\foreach \y/\col/\model/\desc in {140/fgBlue/PM-Net/{Locations, features + $r$ reserves},178/fgRed/Learned control/{$K_i+r$ learned vectors}}{
   \draw[\col,line width=2bp] (2,\y-12)--(2,\y+12);
   \node[sub,text=\col,anchor=west] at (10,\y-6) {\model};
   \node[anchor=west] at (10,\y+7) {\desc};
-  \foreach \i in {0,1,2,3,4}{
+  \foreach \i in {0,1,2,3}{
     \fill[\col!15,draw=\col] (160+8*\i,\y-9) rectangle ++(5,18);
   }
+  \fill[fgSlate!15,draw=fgSlate,densely dashed] (192,\y-9) rectangle ++(5,18);
   \draw[flow] (204,\y)--(244,\y);
 }
-\node[sub] at (179,159) {$K_i\times256$};
+\node[sub] at (179,159) {$(K_i{+}r)\times256$};
 \draw[fgRule] (249,140)--(249,178);
 \foreach \d in {6,3,0}{
   \draw[feature] (263+\d,145-\d) rectangle ++(28,33);
@@ -51,12 +52,12 @@
   \draw[fgSlate] (268,\y)--(286,\y);
 }
 \node[sub,anchor=west] at (306,139) {Three attention layers};
-\node[anchor=west] at (306,153) {Queries and spatial features};
-\node[anchor=west] at (306,167) {$K_i$ masks and class scores};
+\node[anchor=west] at (306,153) {Cross-attend $32\times32$ tokens};
+\node[anchor=west] at (306,167) {$K_i{+}r$ masks and class scores};
 \node[anchor=west] at (306,181) {Filter and assign pixels};
 \end{tikzpicture}}%
 \endgroup%
-  \caption{Planned Aim~3 comparison. Both arms share a frozen UNI detector, independent segmentation encoder, and identical decoder at query count $K_i$; only PM-Net receives detected coordinates and local features (peaks schematic).}
+  \caption{Planned Aim~3 comparison. Both arms share a frozen UNI detector, independent segmentation encoder, and identical decoder at query count $K_i+r$ (dashed slot marks $r$ learned reserves); only PM-Net receives detected coordinates and local features.}
   \Description{A frozen detector supplies the count to both arms and coordinates to the spatial arm.}
   \label{fig:5}
 \end{figure}

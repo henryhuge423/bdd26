@@ -2,7 +2,7 @@
 
 \subsection{Translation-trained detector and supplementary selection}\label{sec:aim2-method}
 
-To reduce phase sensitivity to UNI's $16\times16$-pixel token grid, our translation-trained detector fine-tunes the last 12 UNI blocks under random integer image-and-center shifts of $-16$ to $+16$ pixels per axis, with white border padding matching brightfield slide background~\cite{uni}. Feature grids ($1024\times16\times16$) from blocks 6, 12, 18, and 24 are projected to 192 channels each, concatenated, and upsampled across three stages to $64\times128\times128$, followed by $1\times1$ convolution, bilinear upsampling to $256\times256$, and sigmoid activation to yield per-pixel probabilities $p_u$. Training runs 130 epochs with AdamW (effective batch 16; head and encoder learning rates $3\times10^{-4}$ and $10^{-5}$) and CenterNet focal loss~\cite{centernet} over $7\times7$ Gaussian targets $Y_u$ ($\sigma=1$ pixel), normalized by effective-batch object count $n_B$:
+To reduce phase sensitivity to UNI's $16\times16$ token grid, our translation-trained detector fine-tunes the last 12 UNI blocks under random integer image-and-center shifts of $-16$ to $+16$ pixels per axis with white slide-background padding~\cite{uni}. Feature grids ($1024\times16\times16$) from blocks 6, 12, 18, and 24 project to 192 channels each, concatenate, and upsample across three stages to $64\times128\times128$, followed by $1\times1$ convolution, bilinear upsampling to $256\times256$, and sigmoid activation to yield pixel probabilities $p_u$. Training runs 130 epochs with AdamW (effective batch 16; head/encoder LRs $3\times10^{-4}$/$10^{-5}$) and CenterNet focal loss~\cite{centernet} over $7\times7$ Gaussian targets $Y_u$ ($\sigma=1$ px), normalized by batch object count $n_B$:
 \begin{equation}
   L_{\text{center}} = -\frac{1}{\max(1,n_B)}\sum_{u}\Big[
     \mathbf{1}_{Y_u=1}(1-p_u)^2\log p_u
@@ -10,35 +10,33 @@ To reduce phase sensitivity to UNI's $16\times16$-pixel token grid, our translat
   \Big].
   \label{eq:center}
 \end{equation}
-In Eq.~\eqref{eq:center}, exact centers ($Y_u=1$) are positives, while Gaussian neighbors ($0<Y_u<1$) down-weight nearby false-positive penalties.
+Exact centers ($Y_u=1$) are positives; Gaussian neighbors ($0<Y_u<1$) down-weight nearby false-positive penalties.
 
-At inference, up to 512 local $3\times3$ maxima scoring $\ge 0.5$ in the unshifted image form $P_0$. To sample one $16\times16$ UNI tile period at 4-pixel stride, we also run the detector on the 15 nonzero translations in $\{-8,-4,0,4\}^2$ with reflected padding (Figure~\ref{fig:3}).
+At inference, up to 512 local $3\times3$ maxima $\ge 0.5$ in the unshifted image form $P_0$. Sampling one $16\times16$ tile period at 4-pixel stride runs the detector on the 15 nonzero translations in $\{-8,-4,0,4\}^2$ with reflected padding (Figure~\ref{fig:3}).
 
 \input{figures/03-shifted-views.tex}
 
-Shifted peaks ($\ge 0.1$) are mapped back to native coordinates and clustered greedily in descending score order, joining the first group seeded within 4 pixels or starting a new one. Averaging the strongest peak per supporting view yields candidate center $c_j$. Seven features describe each group: logits of max and mean scores, fraction of in-bounds (\emph{valid}) views supporting it, RMS spatial spread, score standard deviation, max minus mean score, and Euclidean distance to $P_0$ capped at 32 pixels.
-
-Standardizing features on 120 detector-training images gives $\phi_j$. $L_2$-regularized logistic regression ($\lambda=1$), fit with groups matching a nucleus missed by $P_0$ as positives, scores each group as $q_j$ and appends candidates more than 4 pixels from $P_0$ with $q_j\ge\tau$:
+Shifted peaks ($\ge 0.1$) map back to native coordinates and cluster greedily in descending score order (joining the first group seeded within 4 pixels, else starting one), with candidate center $c_j$ averaging each supporting view's strongest peak. Seven group features---logits of max and mean scores, supporting fraction of in-bounds (\emph{valid}) views, RMS spatial spread, score SD, max minus mean score, and distance to $P_0$ capped at 32 pixels---are standardized on 120 detector-training images to form $\phi_j$. $L_2$-regularized logistic regression ($\lambda=1$, positives matching nuclei missed by $P_0$) scores each group as $q_j$ and appends candidates $>4$ pixels from $P_0$ with $q_j\ge\tau$:
 \begin{equation}
   q_j=\sigma(w^{\mathsf T}\phi_j+b),
   \qquad
   S=P_0\cup\{c_j:d(c_j,P_0)>4,\ q_j\ge\tau\}.
   \label{eq:selection}
 \end{equation}
-On 120 disjoint detector-training images, maximizing combined all-class F1 subject to $\ge 80\%$ precision fixed $\tau=0.45$ and $0.40$. As a $4\times$ cheaper phase-grid control (\emph{four-view control}), we restrict shifts to $\{-8,0\}^2$ (original plus three views), recompute group features, and refit Eq.~\eqref{eq:selection} on the same 120/120 split (both seeds select $\tau=0.40$).
+On 120 disjoint training images, maximizing combined all-class F1 subject to $\ge 80\%$ precision fixed $\tau=0.45$ and $0.40$. A $4\times$ cheaper phase-grid control (\emph{four-view control}) restricts shifts to $\{-8,0\}^2$, recomputes group features, and refits Eq.~\eqref{eq:selection} on the same 120/120 split (both seeds select $\tau=0.40$).
 
-\subsection{Center recovery results and the precision gap}\label{sec:aim2-results}
+\subsection{Center recovery results, precision gap, and pivot}\label{sec:aim2-results}
 
-Table~\ref{tab:5} compares five settings per frozen detector on the 522 development images, including \emph{Full replacement}, which omits distance to $P_0$, fits logistic regression on the first six features over all matched nuclei, and replaces $P_0$ outright.
+On the 522 development images, Aim~2 compares each selection rule against single-view detections (cutoff 0.5) from the same frozen detector and seed, requiring both seeds to meet the criteria in Table~\ref{tab:4}. Table~\ref{tab:5} compares five settings per detector, including \emph{Full replacement}, which omits distance to $P_0$, fits logistic regression on the first six features over all matched nuclei, and replaces $P_0$ outright.
 
 \input{tables/05-center-recovery.tex}
 
-Retaining $P_0$ with 16 views raised interior Dead matches from 44 to 97 and 98 ($+53$ and $+54$) with zero original matches lost, versus 139 and 107 lost under full replacement. Interior Dead point recall rose by 36.55 pp (95\% CI 30.77--46.30) and 37.24 pp (30.22--49.07) across 1,000 paired, tissue-stratified bootstrap resamples of the 11 positive images per seed; lacking PanNuke patient IDs, these intervals reflect image sampling within tissues for the fixed models. Five lung and colon images contributed 40 of 53 and 42 of 54 added Dead matches. The four-view control matched 93 and 93 interior Dead centers at 67.55\% and 66.60\% precision; expanding to 16 views added 4 and 5 Dead matches and raised all-class precision by 4.05 and 2.81 pp (Table~\ref{tab:5}). Figure~\ref{fig:4} shows a recovered center (nucleus~9) and a remaining miss (nucleus~12) in colon patch~776.
+Retaining $P_0$ with 16 views raised interior Dead matches from 44 to 97 and 98 ($+53$ and $+54$) with zero original matches lost, versus 139 and 107 lost under full replacement. Interior Dead point recall rose by 36.55 pp (95\% CI 30.77--46.30) and 37.24 pp (30.22--49.07) across 1,000 paired, tissue-stratified bootstrap resamples of the 11 positive images per seed (reflecting image sampling within tissues, as PanNuke lacks patient IDs). Five lung and colon images contributed 40 of 53 and 42 of 54 added Dead matches. The four-view control matched 93 and 93 interior Dead centers at 67.55\% and 66.60\% precision; expanding to 16 views added 4 and 5 Dead matches and raised all-class precision by 4.05 and 2.81 pp (Table~\ref{tab:5}). Figure~\ref{fig:4} shows a recovered center (nucleus~9) and a remaining miss (nucleus~12) in colon patch~776.
 
 \input{figures/04-center-distances.tex}
 
-Against Aim~2 criteria, 16-view supplementation missed both precision targets (Table~\ref{tab:4}). Only 3,125 of 5,517 appended points (56.64\%) and 3,475 of 6,308 (55.09\%) matched a new nucleus, pulling all-class precision from 87.07\% and 84.79\% on the 120 selection images down to 71.60\% and 69.41\% on development images, missing both the 75\% floor and 2-pp drop limit (requiring 84.57\% and 84.38\% relative to single-view 0.5). This $\sim$15-pp gap arose because both 120-image calibration subsets came from the detector's 2,134-image training split, where peak scores exceed those on unseen development images.
+Against our Aim~2 criteria, 16-view supplementation met the recall gain and zero-loss targets but missed the precision floor (Table~\ref{tab:4}). Only 3,125 of 5,517 appended points (56.64\%) and 3,475 of 6,308 (55.09\%) matched a new nucleus, pulling all-class precision from 87.07\% and 84.79\% on the 120 selection images to 71.60\% and 69.41\% on development images---below both the 75\% floor and 2-pp drop limit (84.57\%/84.38\% required). This $\sim$15-pp gap arose because both 120-image calibration subsets came from the detector's 2,134-image training split, where peak scores exceed unseen development scores (on a 24-block fine-tuned detector, the same training-split fit added zero points because near-ceiling training recall left almost no missed-nucleus positives).
 
 \input{tables/04-selection-criteria.tex}
 
-Although 16-view aggregation beats single-view 0.2 in precision (71.60\% and 69.41\% vs.\ 66.04\% and 66.50\%), it costs $16\times$ detector compute without meeting precision targets, whereas single-view 0.2 matches 101 and 99 interior Dead centers (4 and 1 more) at $1\times$ cost. We therefore pass single-view 0.2 points directly to PM-Net to test whether the decoder rejects excess queries itself.
+Crucially, even if recalibrating $\tau$ on a clean validation split narrowed this gap, single-view cutoff 0.2 already matches slightly more interior Dead centers (101 and 99 vs.\ 97 and 98) at $1/16$ the detector compute (66.04\% and 66.50\% precision). Rather than spending $16\times$ compute to filter points externally, we pivot to single-view 0.2 initialization and test whether PM-Net's decoder rejects unmatched seeds using full spatial context.
