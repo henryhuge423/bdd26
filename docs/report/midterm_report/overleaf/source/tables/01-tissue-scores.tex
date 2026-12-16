@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+  \caption{Cross-tissue spread across nine matched CellViT-UNI runs (three seeds per split, splits weighted equally)~\cite{bdd}. Each listed tissue contained at least 25 images with Connective nuclei in every test fold. Unique test image counts count fold-3 images once even though two splits test on fold~3.}
+  \label{tab:1}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}X*{4}{>{\raggedleft\arraybackslash}p{.14\linewidth}}@{}}
+    \toprule
+    \textbf{Tissue} & \textbf{Lung} & \textbf{Skin} & \textbf{Colon} & \textbf{Breast} \\
+    \midrule
+    Connective PQ & 0.2542 & 0.3011 & 0.3967 & 0.4398 \\
+    All-class mPQ & 0.4064 & 0.4264 & 0.4370 & 0.5155 \\
+    Unique test images & 131 & 100 & 972 & 1,602 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

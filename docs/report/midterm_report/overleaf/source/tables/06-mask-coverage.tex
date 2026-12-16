@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+  \caption{Single-view query capacity on 522 images~\cite{bdd}. The bound equals $\sum_i\min(K_i,N_i)$ divided by 12,250 nuclei; coverage is the percentage of reference masks containing at least one point.}
+  \label{tab:6}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+    \toprule
+    \textbf{Cutoff} & \textbf{Seed} & \textbf{Images with $K_i<N_i$} & \textbf{Max. matches} & \textbf{Bound (\%)} & \textbf{Coverage (\%)}\\
+    \midrule
+    0.5 & 19 & 485 & 5,503 & 44.92 & \Result{C1}\\
+    0.5 & 1  & 487 & 5,314 & 43.38 & \Result{C2}\\
+    0.2 & 19 & 139 & 11,748 & 95.90 & \Result{C3}\\
+    0.2 & 1  & 128 & 11,752 & 95.93 & \Result{C4}\\
+    \bottomrule
+  \end{tabularx}
+\end{table}

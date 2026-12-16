@@ -1,0 +1,17 @@
+% Shared drawing units are big points. All graphics fit a 432 bp manuscript width.%
+\definecolor{fgInk}{HTML}{14212F}%
+\definecolor{fgSlate}{HTML}{4D6074}%
+\definecolor{fgRule}{HTML}{C5D2E0}%
+\definecolor{fgBlue}{HTML}{1356CB}%
+\definecolor{fgRed}{HTML}{C8440B}%
+\newcommand{\figfont}{\fontfamily{phv}\fontsize{9}{10.7}\selectfont}%
+\tikzset{%
+  paper/.style={x=1bp,y=-1bp,font=\figfont,text=fgInk,align=center,%
+    inner sep=0pt,outer sep=0pt,line width=.65bp,line join=round},%
+  title/.style={anchor=west,font=\figfont\bfseries\fontsize{10.5}{11}\selectfont},%
+  sub/.style={font=\figfont\bfseries},%
+  rule/.style={draw=fgRule,line width=.55bp},%
+  flow/.style={draw=fgSlate,line width=.85bp,-{Stealth[length=4.3bp,width=4bp]}},%
+  feature/.style={draw=fgSlate,fill=fgRule!20,rounded corners=1bp},%
+  tile/.style={anchor=north west}%
+}%

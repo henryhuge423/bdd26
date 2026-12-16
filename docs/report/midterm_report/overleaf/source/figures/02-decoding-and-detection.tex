@@ -1,0 +1,40 @@
+\begin{figure}[htbp]
+  \centering
+  \begingroup%
+\input{figures/style.tex}\unskip%
+\resizebox{.82\linewidth}{!}{%
+\begin{tikzpicture}[paper]
+\path (0,0) -- (432,0);
+\node[title] at (0,6) {A\quad Mask decoding};
+\node[title] at (238,6) {B\quad Center detection};
+\fill[fgBlue] (345,3) rectangle (351,9);
+\node[anchor=west] at (354,6) {Seed 19};
+\fill[fgRed] (394,3) rectangle (400,9);
+\node[anchor=west] at (405,6) {Seed 1};
+\draw[rule] (0,17)--(432,17);
+\node[anchor=west] at (0,28) {Nuclei with mask IoU $>0.5$ (of 331)};
+\node[anchor=west] at (238,28) {Interior Dead nuclei matched (of 145)};
+\foreach \t in {0,50,100,150,200,250}{
+  \draw[rule] (22,113-.28*\t)--(218,113-.28*\t);
+  \node[anchor=east] at (18,113-.28*\t) {\t};
+}
+\foreach \t in {0,30,60,90,120,145}{
+  \draw[rule] (260,113-.48*\t)--(432,113-.48*\t);
+  \node[anchor=east] at (256,113-.48*\t) {\t};
+}
+\foreach \x/\factor/\leftval/\rightval/\name in {
+  55/.28/212/227/Raw,120/.28/104/119/Retained,185/.28/84/97/Final,
+  303/.48/44/44/Cutoff 0.5,389/.48/101/99/Cutoff 0.2}{
+  \foreach \off/\v/\col in {-12/\leftval/fgBlue,12/\rightval/fgRed}{
+    \fill[\col] (\x+\off-11,113) rectangle (\x+\off+11,113-\factor*\v);
+    \node[sub,fill=white,inner sep=.65bp] at (\x+\off,106-\factor*\v) {\v};
+  }
+  \node at (\x,124) {\name};
+}
+\draw[fgSlate] (22,113)--(218,113) (260,113)--(432,113);
+\end{tikzpicture}}%
+\endgroup%
+  \caption{Seeds 19 (blue) and 1 (orange)~\cite{bdd}. (A) Reference nuclei (of 331 in 16 training patches) with a mask exceeding 0.5 IoU, evaluated independently per stage. (B) On 522 development images, lowering cutoff from 0.5 to 0.2 raised interior Dead matches from 44 to 101 and 99 (all-class precision 66.04\% and 66.50\%).}
+  \Description{Counts at three stages of mask decoding and a comparison of two thresholds for center detection.}
+  \label{fig:2}
+\end{figure}

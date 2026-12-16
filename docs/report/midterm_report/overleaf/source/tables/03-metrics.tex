@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+  \caption{Pooled recall and precision metrics used across mask and center evaluations. A mask match requires $\mathrm{IoU} > 0.5$; a center match requires a predicted point within 3 native pixels of the reference center. Counts are pooled across images.}
+  \label{tab:3}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.305\linewidth}Y@{}}
+    \toprule
+    \textbf{Measure} & \textbf{How we calculate it} \\
+    \midrule
+    Interior Dead mask recall & Fraction of interior Dead nuclei with a matching mask of any class. \\
+    Typed Dead recall & Fraction of interior Dead nuclei with a matching mask labeled Dead. \\
+    Interior Dead point recall & Fraction of interior Dead nuclei with a matched center. \\
+    All-class point precision & Fraction of all predicted points matched to a distinct reference nucleus. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

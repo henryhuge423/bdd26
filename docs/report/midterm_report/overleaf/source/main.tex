@@ -3,10 +3,13 @@
 \documentclass[manuscript,screen,nonacm]{acmart}
 \usepackage{tabularx}
 \usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \settopmatter{printacmref=false,printfolios=true}
 \setcitestyle{numbers,square,sort&compress}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{results.tex}
 \begin{document}
 
 \title[Recovering Missed Nuclei in PanNuke]{Reliable Nuclei Segmentation Across Tissues and Cell Classes}
@@ -22,16 +25,30 @@
 \renewcommand{\shortauthors}{Song, Ai, Jin, and Jian}
 
 \begin{abstract}
-We evaluated how consistently CellViT-UNI segmented nuclei across 19 tissues and five cell classes in PanNuke. Across nine runs, the mean class-agnostic mask recall for nuclei labeled Dead was 49.1\%. We then tested whether a separate center detector could locate more nuclei by combining predictions from multiple views of each image. We kept the original points and added selected centers from 15 shifted views. On 522 development images, the detector initially matched 44 of 145 Dead nuclei away from patch borders in each of two runs. The additions raised center recall from 30.34\% to 66.90\% and 67.59\% while retaining every previously matched nucleus. Across all five classes, point precision fell from 86.57\% to 71.60\% and from 86.38\% to 69.41\%, below our 75\% target. We will next test whether giving the mask decoder a starting location for each nucleus improves mask recall while preserving segmentation quality across all five classes.
+Quantitative histopathology relies on accurate detection, boundary delineation, and classification of cell nuclei, yet rare apoptotic and necrotic (Dead) nuclei are routinely missed. Across nine matched CellViT-UNI runs spanning PanNuke's 19 tissues and five nuclear classes, only 49.1\% of Dead nuclei received a matching mask even when class labels were ignored, compared with 74.5--84.1\% for the other four classes. To test whether predicted centers can guide query-based mask recovery, we evaluated a translation-trained center detector on 522 fold-1 development images. Keeping all original single-view detections and appending scored candidates from 15 shifted views raised interior Dead center matches from 44 of 145 to 97 and 98 (for training seeds 19 and 1) without losing any original match, but all-class point precision fell to 71.60\% and 69.41\%, below our 75\% target, because the selection threshold had been tuned on overconfident training-split images. Lowering the single-view detection cutoff to 0.2 recovers just as many interior Dead centers (101 and 99) and places a point inside 78.6\% of interior Dead masks at one-sixteenth the detector cost, so we adopt single-view initialization for mask decoding. Next, we will train our point-to-mask model (PM-Net), a query-count-matched learned-query control, and CellViT-UNI on fold~1, and compare interior Dead mask recall, five-class panoptic quality, and inference latency on fold~2.
 \end{abstract}
 \maketitle
 
 \begin{center}
 \textbf{Biomedical Data Design I}\quad EN.580.437/697\\
 Fall 2026\quad Project 5\\
-December 10, 2026
+December 15, 2026
 \end{center}
 \clearpage
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\floatsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
 
 \input{sections/01-motivation}
 \input{sections/02-evaluation}

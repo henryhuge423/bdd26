@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+  \caption{Data splits and Dead-nucleus distribution~\cite{bdd}. Lower-panel entries give Dead nucleus count / positive image count. Fold~2 contains 884 Dead nuclei across 70 images (741 interior Dead nuclei across 60 images); in the point cohort, ``Other'' denotes uterus.}
+  \label{tab:2}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.225\linewidth}L{.335\linewidth}Y@{}}
+    \toprule
+    \textbf{Analysis} & \textbf{Data split} & \textbf{Evaluation data} \\
+    \midrule
+    Historical baselines & Train/validation/test folds of 1/2/3, 2/1/3 and 3/2/1 & Two configurations use fold 3 for testing. \\
+    Mask evaluation & Train on fold 1 and assess on fold 2 & 2,523 images with 59,872 nuclei. \\
+    Center evaluation & Split fold 1 into 2,134 training and 522 development images & 12,250 nuclei, including 145 interior Dead nuclei in 11 images. \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}Y*{7}{>{\raggedleft\arraybackslash}p{.095\linewidth}}@{}}
+    \toprule
+    \textbf{Cohort} & \textbf{Lung} & \textbf{Colon} & \textbf{Esophagus} & \textbf{Stomach} & \textbf{Cervix} & \textbf{Breast} & \textbf{Other} \\
+    \midrule
+    Fold 2, all Dead & 631/18 & 112/21 & 48/5 & 41/15 & 6/2 & 6/1 & 40/8 \\
+    Points, interior Dead & 60/3 & 56/2 & 8/1 & 4/2 & 15/1 & 1/1 & 1/1 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

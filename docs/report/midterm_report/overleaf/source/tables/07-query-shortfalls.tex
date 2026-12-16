@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+  \caption{Development images (of 522) with $K_i+r<N_i$. A reserve of $r$ learned queries gives $K_i+r$ slots; the final column reports the largest shortfall $\max_i(N_i-K_i)$ at $r=0$.}
+  \label{tab:7}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.02}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    \textbf{Cutoff} & \textbf{Seed} & $r=0$ & $r=8$ & $r=16$ & $r=32$ & \textbf{Max. shortfall}\\
+    \midrule
+    0.5 & 19 & 485 & 290 & 136 & 35 & 138\\
+    0.5 & 1  & 487 & 283 & 137 & 35 & 141\\
+    0.2 & 19 & 139 & 9 & 4 & 2 & 55\\
+    0.2 & 1  & 128 & 9 & 3 & 2 & 55\\
+    \bottomrule
+  \end{tabular*}
+\end{table}

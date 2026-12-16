@@ -1,32 +1,15 @@
-\section{Why Some Nuclei Go Undetected}
+\section{Motivation and Specific Aims}\label{sec:motivation}
 
-Our goal is to outline and classify each nucleus in a tissue section stained with hematoxylin and eosin (H\&E). A missed nucleus lowers the cell count, while a wrong label changes the estimated cell composition. PanNuke provides individual masks and labels for five cell classes across 19 tissues~\cite{pannuke}. We reproduced HoVer-Net and CellViT-UNI~\cite{uni,hovernet,cellvit} and examined how consistently they segmented nuclei. Even within one class, performance varied by tissue. For example, CellViT-UNI achieved a panoptic quality (PQ) of 0.2542 for Connective nuclei in lung tissue and 0.4398 in breast tissue (Table~\ref{tab:1})~\cite{bdd}.
+Measuring cellular density, immune infiltration, stromal composition, and cell death in hematoxylin and eosin (H\&E) histology depends on delineating and classifying individual nuclei. Omitted nuclei depress cellularity counts, while classification errors distort cell-type ratios; in PanNuke (19 tissues, five classes)~\cite{pannuke}, missing more than half of sparse apoptotic and necrotic (Dead) nuclei directly biases cell-death estimates.
 
-Across nine runs with native-scale CellViT-UNI and validation-selected post-processing, the Dead class, which includes nuclei with apoptotic or necrotic features~\cite{pannuke}, had the lowest mask recall. Ignoring class labels, we found matching masks for 49.1\% of Dead nuclei and 74.5--84.1\% of nuclei in the other four classes. CellViT-UNI correctly classified 74.5\% of the Dead nuclei it matched~\cite{bdd}. Improving classification alone would leave over half of the Dead nuclei undetected. Can predicted centers help recover these missing masks while preserving segmentation quality across all five classes?
+We reproduced HoVer-Net~\cite{hovernet} and CellViT-UNI~\cite{uni,cellvit} to diagnose baseline failures. CellViT-UNI pairs a pathology-pretrained 24-layer Vision Transformer (UNI) with a pixel decoder (Figure~\ref{fig:1}A). Rather than collapsing a $256\times256$ patch to one vector, UNI divides it into a $16\times16$ grid of $16\times16$-pixel tiles, retaining one 1,024-dimensional token per tile at each layer. CellViT-UNI upsamples intermediate UNI grids alongside a shallow full-resolution RGB convolutional branch to predict foreground probability, centroid-distance maps, and class probabilities, then applies watershed splitting and per-instance majority voting.
 
-\begin{table}[htbp]
-  \caption{CellViT-UNI results for four tissues~\cite{bdd}. We averaged seeds 19, 1 and 2 within each split, then weighted splits equally. Each tissue had at least 25 images containing Connective nuclei in each test fold. Image counts exclude repeated test images.}
-  \label{tab:1}
-  \centering\small
-  \renewcommand{\arraystretch}{1.12}
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\linewidth}{@{}X*{4}{>{\raggedleft\arraybackslash}p{.14\linewidth}}@{}}
-    \toprule
-    \textbf{Tissue} & \textbf{Lung} & \textbf{Skin} & \textbf{Colon} & \textbf{Breast} \\
-    \midrule
-    Connective PQ & 0.2542 & 0.3011 & 0.3967 & 0.4398 \\
-    All-class mPQ & 0.4064 & 0.4264 & 0.4370 & 0.5155 \\
-    Unique test images & 131 & 100 & 972 & 1,602 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Across nine matched CellViT-UNI runs (three splits $\times$ three seeds), panoptic quality (PQ; Section~\ref{sec:metrics}) varied sharply by tissue within a single class: Connective PQ ranged from 0.2542 in lung to 0.4398 in breast (Table~\ref{tab:1})~\cite{bdd}. By class, Dead nuclei had by far the lowest detection rate: ignoring predicted labels, only 49.1\% received a matching mask ($\mathrm{IoU}>0.5$), versus 74.5--84.1\% for the other four classes, yet 74.5\% of matched Dead nuclei were typed correctly~\cite{bdd}. Better classification alone cannot recover the over half of Dead nuclei that never receive a mask.
 
-Figure~\ref{fig:1} illustrates why we evaluate centers and masks separately. CellViT-UNI separated two touching nuclei, but a separate center detector found only one of them. In the same patch, CellViT-UNI split a Dead nucleus into two small fragments. Relabeling either fragment would still leave too little overlap for a match. We therefore examined where the pipeline loses nuclei, tested a way to recover their centers, and designed a controlled experiment to measure the effect on masks.
+\input{tables/01-tissue-scores.tex}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=1\linewidth]{figures/fig1.png}
-  \caption{Esophageal patch 2076, fold 1~\cite{bdd}. (A) CellViT-UNI uses foreground, distance and class maps to form labeled masks. (B) Nuclei 18 and 20 have separate masks, but only 18 has a matched center. (C) Both fragments of nucleus 28 have intersection over union (IoU) below 0.5. The center score is 0.439. Cyan outlines and crosses mark reference masks and predicted centers. Red and blue indicate Neoplastic and Connective predictions.}
-  \Description{A tissue patch and its predicted masks, with detailed views of two adjacent neoplastic nuclei and one fragmented Dead nucleus.}
-  \label{fig:1}
-\end{figure}
+Esophageal patch 2076 illustrates how mask geometry and center detection fail in complementary ways (Figure~\ref{fig:1}B--C). CellViT-UNI cleanly separates touching Neoplastic nuclei 18 and 20 ($\mathrm{IoU}=0.905$ and $0.788$), whereas our center detector matches nucleus~18 within 3 pixels (Section~\ref{sec:metrics}) and misses nucleus~20. Conversely, CellViT-UNI splits Dead nucleus~28 into two Connective fragments ($\mathrm{IoU}=0.374$ and $0.288$, both $<0.5$), while the detector gives it a weak peak score of 0.439 with no match within 3 pixels. Unlike watershed splitting of distance maps, our point-to-mask model (PM-Net) initializes one mask-and-class query per detected center over a shared feature map, letting a recovered center form a coherent mask for nucleus~28 while risking missed coverage when a touching cell like nucleus~20 lacks a seed.
+
+\input{figures/01-mask-examples.tex}
+
+Our work spans three aims. Aim~1 (completed) audited baseline errors across tissues and classes and separated mask-formation from center-detection failures. Aim~2 (completed) evaluated a translation-trained center detector with multi-view selection; although it recovered missed Dead centers, it fell short of precision targets and motivated a pivot to single-view initialization. Aim~3 (in progress) tests whether PM-Net raises fold-2 interior Dead mask recall over a learned-query control and CellViT-UNI within $2\times$ CellViT-UNI latency.

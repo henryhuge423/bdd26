@@ -1,13 +1,9 @@
-\clearpage
-\section{Conclusions}
+\section{Conclusions}\label{sec:conclusions}
 
-The benefit of adding centers depended on the detector. For the detector trained with random shifts, the added points more than doubled the number of matched interior Dead nuclei in both runs. Across all five classes, each 100 added points yielded about 57 and 55 additional matches, respectively. When we applied the same procedure to the detector with all encoder layers fine-tuned, it selected no new points in either run~\cite{bdd}.
+Aim~1 established that missing masks rather than misclassification drive CellViT-UNI's failure on Dead nuclei, leaving over half unmatched across PanNuke's 19 tissues. In Aim~2, retaining original centers and appending scored candidates from 15 shifted views recovered 53 and 54 interior Dead centers on 522 development images with zero original matches lost, but training-split threshold calibration left all-class precision at 71.60\% and 69.41\% (below 75\%) at $16\times$ detector cost.
 
-In a separate analysis of eight detectors, 59.7--68.3\% of unmatched original points fell inside a nucleus whose center was also unmatched~\cite{bdd}. These errors suggest that refining a point's location could recover a missed center without adding another prediction. Whether a better starting location also leads to a usable mask remains the central question for the next experiment.
+Pivoting to single-view detection at cutoff 0.2 lifts the pooled recall bound above 95\%, places a point inside 78.6\% of interior Dead masks, and matches 101 and 99 interior Dead centers at $1\times$ cost ($\sim$66\% precision). Aim~3 tests whether spatial query initialization lets PM-Net reject excess queries for a $\ge 3$ pp interior Dead mask recall gain within $2\times$ latency; if either gate fails, CellViT-UNI remains our recommended model.
 
-\begin{samepage}
 \section*{Reproducibility}
 
-We used final checkpoints. The historical baselines used seed 19. The tissue and cross-scale analyses used seeds 19, 1 and 2. Paired development results list seeds 19 and 1 in that order. The project repository~\cite{bdd} includes the October 15 tissue analysis and the mask experiment in stage report 6. Stage reports 9 and 10 document the center comparisons, including the earlier mixed-precision runs and the subsequent single-precision analyses. Table~\ref{tab:5} uses the D39 results for detector \texttt{P15\_J} and rule \texttt{marginal\_7f\_pf80}. For these intervals, we resampled images within tissue for each seed because patient identifiers were unavailable.
-
-\end{samepage}
+At commit \texttt{b1a1835}~\cite{bdd}, \nolinkurl{scripts/} trains the translation-trained detector (\texttt{P15}/\texttt{P15\_J}), saves peaks (\texttt{P36}), groups shifts (\texttt{P38}), and evaluates additions (\texttt{D39}, rule \texttt{marginal\_7f\_pf80}). The learned-query prototype (\texttt{E7}), matcher, and pixel assignment reside in \nolinkurl{src/nucseg/setmask/}, and evaluators in \nolinkurl{src/nucseg/metrics/}. Bounds and shortfalls (\mbox{Tables~\ref{tab:6}--\ref{tab:7}}) come from \nolinkurl{PER_IMAGE_COUNTS.json}~\cite{bdd}. The four-view control restricted saved peaks to the four offsets in Section~\ref{sec:aim2-method} and refit the scorer and threshold before evaluating either seed; coverage counted each distinct nonzero reference ID hit once per image, and Table~\ref{tab:5} image counts require $\ge 1$ matched interior Dead center.

@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+  \caption{Center-recovery results on 522 development images~\cite{bdd}. Interior Dead reports matched centers (of 145) and images with $\ge 1$ matched interior Dead center (of 11). All-class recall uses 12,250 nuclei; Lost counts original single-view (0.5) matches that became unmatched.}
+  \label{tab:5}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.02}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{Interior Dead} & \multicolumn{3}{c}{All nuclei}\\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    \textbf{Rule} & \textbf{Matched} & \textbf{Recall (\%)} & \textbf{Images} & \textbf{Recall (\%)} & \textbf{Precision (\%)} & \textbf{Lost}\\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Seed 19}}\\
+    Single view, 0.5 & 44 & 30.34 & 8 & 38.95 & 86.57 & ---\\
+    Single view, 0.2 & 101 & 69.66 & 10 & 69.09 & 66.04 & 0\\
+    Full replacement & 98 & 67.59 & 11 & 63.75 & 71.99 & 139\\
+    Retain and add, 4 views & \Result{A1} & 64.14 & 10 & 63.00 & \Result{A3} & 0\\
+    Retain and add, 16 views & 97 & 66.90 & \Result{B1} & 64.46 & 71.60 & 0\\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Seed 1}}\\
+    Single view, 0.5 & 44 & 30.34 & 8 & 37.55 & 86.38 & ---\\
+    Single view, 0.2 & 99 & 68.28 & 10 & 69.73 & 66.50 & 0\\
+    Full replacement & 99 & 68.28 & 9 & 65.52 & 70.17 & 107\\
+    Retain and add, 4 views & \Result{A2} & 64.14 & 10 & 62.65 & \Result{A4} & 0\\
+    Retain and add, 16 views & 98 & 67.59 & \Result{B2} & 65.92 & 69.41 & 0\\
+    \bottomrule
+  \end{tabularx}
+\end{table}

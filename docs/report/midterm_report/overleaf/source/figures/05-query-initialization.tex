@@ -1,0 +1,62 @@
+\begin{figure}[htbp]
+  \centering
+  \begingroup%
+\input{figures/style.tex}\unskip%
+\resizebox{.85\linewidth}{!}{%
+\begin{tikzpicture}[paper]
+\path (0,0) -- (432,0);
+\node[title] at (0,6) {A\quad Two encoders process the same H\&E patch};
+\draw[rule] (0,17)--(432,17);
+\node[tile] at (2,27) {\includegraphics[width=54bp]{figures/assets/patch-2076/image2076_input.png}};
+\node at (29,91) {256 $\times$ 256};
+\draw[fgSlate] (59,54)--(68,54);
+\foreach \y in {35,77}{
+  \draw[flow] (68,54)--(68,\y)--(82,\y);
+  \foreach \d in {6,3,0}{
+    \draw[feature] (86+\d,\y-7-\d) rectangle ++(22,17);
+  }
+  \draw[flow] (237,\y)--(258,\y);
+}
+\node[sub,anchor=west] at (120,29) {Frozen UNI detector};
+\node[anchor=west] at (120,42) {Blocks 6, 12, 18 and 24};
+\node[sub,anchor=west] at (120,71) {Segmentation encoder};
+\node[anchor=west] at (120,84) {Independent UNI with RGB};
+\draw[fgSlate] (264,22) rectangle (290,48);
+\foreach \x/\y in {270/29,281/27,276/36,284/41,269/42}{
+  \fill[fgBlue] (\x,\y) circle[radius=1.9bp];
+}
+\draw[fgSlate] (264,64) rectangle (290,90);\draw[fgSlate,step=6.5bp,shift={(264,64)}] (0,0) grid (26,26);
+\node[sub,anchor=west] at (300,29) {Center map};
+\node[anchor=west] at (300,42) {$K_i$ peaks and their locations};
+\node[sub,anchor=west] at (300,71) {Spatial features};
+\node[anchor=west] at (300,84) {Upsampled feature grids};
+\draw[rule] (0,101)--(432,101);
+\node[title] at (0,114) {B\quad Query initialization};
+\node[title] at (261,114) {C\quad Same decoder design};
+\foreach \y/\col/\model/\desc in {140/fgBlue/PM-Net/Locations and local features,178/fgRed/Learned control/First $K_i$ learned vectors}{
+  \draw[\col,line width=2bp] (2,\y-12)--(2,\y+12);
+  \node[sub,text=\col,anchor=west] at (10,\y-6) {\model};
+  \node[anchor=west] at (10,\y+7) {\desc};
+  \foreach \i in {0,1,2,3,4}{
+    \fill[\col!15,draw=\col] (160+8*\i,\y-9) rectangle ++(5,18);
+  }
+  \draw[flow] (204,\y)--(244,\y);
+}
+\node[sub] at (179,159) {$K_i\times256$};
+\draw[fgRule] (249,140)--(249,178);
+\foreach \d in {6,3,0}{
+  \draw[feature] (263+\d,145-\d) rectangle ++(28,33);
+}
+\foreach \y in {153,161,169}{
+  \draw[fgSlate] (268,\y)--(286,\y);
+}
+\node[sub,anchor=west] at (306,139) {Three attention layers};
+\node[anchor=west] at (306,153) {Queries and spatial features};
+\node[anchor=west] at (306,167) {$K_i$ masks and class scores};
+\node[anchor=west] at (306,181) {Filter and assign pixels};
+\end{tikzpicture}}%
+\endgroup%
+  \caption{Planned Aim~3 comparison. Both arms share a frozen UNI detector, independent segmentation encoder, and identical decoder at query count $K_i$; only PM-Net receives detected coordinates and local features (peaks schematic).}
+  \Description{A frozen detector supplies the count to both arms and coordinates to the spatial arm.}
+  \label{fig:5}
+\end{figure}

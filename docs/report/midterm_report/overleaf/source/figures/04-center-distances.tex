@@ -1,0 +1,41 @@
+\begin{figure}[htbp]
+  \centering
+  \begingroup%
+\input{figures/style.tex}\unskip%
+\resizebox{.82\linewidth}{!}{%
+\begin{tikzpicture}[paper]
+\path (0,0) -- (432,0);
+\node[title] at (0,6) {A\quad Reference crops};
+\node[title] at (158,6) {B\quad Distance to nearest point (px)};
+\draw[rule] (0,17)--(432,17);
+% Preserve the two reference crops at native pixel coordinates in the source panel.
+\node[tile] at (0,25) {\includegraphics[viewport=14 108 294 388,clip,width=68bp]{figures/assets/patch-776/colon776.png}};
+\node[tile] at (76,25) {\includegraphics[viewport=340 108 620 388,clip,width=68bp]{figures/assets/patch-776/colon776.png}};
+\node[sub] at (34,104) {Nucleus 9};
+\node[sub] at (110,104) {Nucleus 12};
+\fill[fgBlue] (164,30) circle[radius=2.8bp];
+\node[anchor=west] at (171,30) {Original};
+\fill[fgRed] (218,27) rectangle (224,33);
+\node[anchor=west] at (229,30) {After additions};
+\draw[fgSlate,dashed] (314,30)--(333,30);
+\node[anchor=west] at (338,30) {3 px match radius};
+\foreach \i in {0,20,40,60,80}{
+ \draw[rule] (221+2.45*\i,42)--(221+2.45*\i,96);
+ \node at (221+2.45*\i,104) {\i};
+}
+\draw[fgSlate,dashed] (228.35,42)--(228.35,96);
+\foreach \y/\id/\orig/\added in {59/9/39.96/2.24,86/12/79.98/17.32}{
+  \node[sub,anchor=west] at (159,\y) {Nucleus \id};
+  \draw[flow] (221+2.45*\orig-4,\y)--(221+2.45*\added+4,\y);
+  \fill[fgBlue] (221+2.45*\orig,\y) circle[radius=3bp];
+  \fill[fgRed] (221+2.45*\added-3,\y-3) rectangle ++(6,6);
+  \node[sub,fill=white,inner sep=.8bp] at (221+2.45*\orig,\y-10) {\orig};
+  \node[sub,fill=white,inner sep=.8bp] at (221+2.45*\added,\y-10) {\added};
+}
+\draw[fgSlate] (221,96)--(417,96);
+\end{tikzpicture}}%
+\endgroup%
+  \caption{Colon patch 776, seed~19~\cite{bdd}. Cyan outlines show reference masks (with adjacent nucleus~13 on the right). Additions cut nearest-point distance from 39.96 to 2.24 px for Dead nucleus~9 (matched within 3 px), leaving nucleus~12 unmatched (17.32 px).}
+  \Description{Reference crops and nearest-point distances before and after adding candidates.}
+  \label{fig:4}
+\end{figure}

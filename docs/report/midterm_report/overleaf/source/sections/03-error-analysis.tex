@@ -1,24 +1,21 @@
-\clearpage
-\section{Where the Models Missed Nuclei}
+\section{Error Analysis and Design Pivots}\label{sec:aim1}
 
-\subsection{Why we focused on recovering individual nuclei}
+\subsection{Ruling out classification and scale-only fixes}\label{sec:aim1-repro}
 
-Across the three historical splits at seed 19, CellViT-UNI scored 0.4995 on mPQ and 0.6653 on bPQ, compared with 0.4564 and 0.6613 for HoVer-Net~\cite{bdd}. We used CellViT-UNI as our segmentation baseline. On split 1, recalibrating class scores with fixed masks raised mPQ from 0.4951 to 0.4953. Reclassification with CONCH~\cite{conch}, copy--paste augmentation and synthetic examples produced no consistent gain. Adding selected masks from a higher resolution improved Dead PQ by 0.00699 over nine paired runs but increased inference cost to about $6.1\times$ that of the original model.
+In our single-seed three-split reproduction, CellViT-UNI reached 0.4995 mPQ and 0.6653 bPQ versus 0.4564 and 0.6613 for HoVer-Net~\cite{bdd}, establishing CellViT-UNI as our baseline. Subsequent ablations ruled out pure classification and augmentation fixes: relabeling fixed masks changed mPQ by at most 0.0002, and neither CONCH vision-language reclassification~\cite{conch}, copy--paste oversampling, nor synthetic Dead examples gave consistent gains.
 
-A higher PQ could still conceal missed nuclei. Changing how the model weighted image features raised Dead PQ by 0.0179 while interior Dead mask recall fell by 0.34 percentage points. Adding a finer feature map reduced recall by 0.81 points. We therefore tracked individual nuclei through mask prediction and center detection~\cite{bdd}.
+Selectively adding $2\times$-resolution masks raised Dead PQ by $+0.0070$ across nine matched runs, confirming recoverable signal exists, but raised latency to $6.1\times$ baseline (above our $2\times$ budget)~\cite{bdd}. Native-scale feature edits exposed a PQ--recall split: an extra full-resolution RGB branch cut interior Dead mask recall by 0.81 pp, while learned position-dependent channel reweighting raised Dead PQ by $+0.0179$ through better overlap and typing on detected nuclei even as interior Dead mask recall fell 0.34 pp~\cite{bdd}. We therefore shifted to query-based decoding to track individual nuclei.
 
-\subsection{Mask filtering removed usable predictions}
+\subsection{Query attrition in learned-query mask decoding}\label{sec:aim1-decoder}
 
-We tested a decoder in which each learned query represents a possible nucleus and predicts a mask and class. On fold 2, its mean mPQ across seeds 19 and 1 was 0.087958, compared with 0.472939 for the matched CellViT-UNI baseline. To locate the losses, we examined 331 nuclei in 16 training images. For each nucleus, we found the best mask at each stage (Figure~\ref{fig:2}A). Filtering reduced the number with IoU above 0.5 by 108 in each run. After pixel assignment, only 84 and 97 nuclei met the criterion. Some nuclei lacked a good initial mask. Others had one that the decoder discarded.
+Our earlier learned-query prototype used 512 learned 256-dimensional queries~\cite{mask2former}, each predicting a mask probability map $m_k(x)$ and top-class probability $s_k$. At inference, \emph{filtering} discards no-object queries and those with $s_k<0.5$; \emph{pixel assignment} assigns each pixel with $m_k(x)\ge 0.5$ to the retained query maximizing $s_k m_k(x)$ (or background if none qualify). On fold~2, mean mPQ reached only 0.0880 versus 0.4729 for matched CellViT-UNI~\cite{bdd}.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=.96\linewidth]{figures/fig2.png}
-  \caption{Blue and orange show seeds 19 and 1~\cite{bdd}. (A) Each stage independently counts reference nuclei with a qualifying mask on the same training batch. (B) In 522 development images, lowering the center threshold from 0.5 to 0.2 raised interior Dead matches from 44 to 101 and 99. All-class point precision fell to 66.04\% and 66.50\%, respectively.}
-  \Description{Counts at three stages of mask decoding and a comparison of two thresholds for center detection.}
-  \label{fig:2}
-\end{figure}
+Tracing 331 nuclei in 16 training patches pinpointed the drop (Figure~\ref{fig:2}A). Taking each nucleus's highest-IoU mask per stage, 212 and 227 nuclei (64.0\% and 68.6\%) exceeded 0.5 IoU in raw masks, falling to 104 and 119 after filtering and 84 and 97 after assignment. This attrition and 64--69\% raw coverage motivated testing whether center-based spatial initialization helps queries form and retain masks.
 
-\subsection{Why we kept the original centers}
+\input{figures/02-decoding-and-detection.tex}
 
-To give each query a starting location, we first needed reliable center predictions. In a mixed-precision experiment, fine-tuning all encoder layers recovered 18 and 20 more interior Dead centers than tuning the last 12 layers~\cite{bdd}. Across 12 models and 145 nuclei, 875 of 1,740 observations were misses. In 183 of those misses (20.9\%), a retained point lay inside the mask but more than three pixels from its center. Lowering the threshold admitted many unmatched points (Figure~\ref{fig:2}B). Replacing the original points with predictions from shifted images discarded valid matches. We therefore kept the original points and tested which new candidates could recover a distinct nucleus.
+\subsection{Separating displaced centers from absent peaks}\label{sec:aim1-centers}
+
+On the 522 development images, lowering our translation-trained detector's single-view cutoff from 0.5 to 0.2 raised interior Dead matches from 44 (101 missed) to 101 and 99, while dropping all-class precision to 66.04\% and 66.50\% (Figure~\ref{fig:2}B). Replacing original detections with shifted-view candidates lost valid matches, motivating a retain-and-add rule that keeps all original points and scores supplementary candidates (Section~\ref{sec:aim2-method}). On a separate 24-block fine-tuned UNI detector, this rule added zero points in either seed because near-ceiling recall on the training-split calibration images left almost no missed-nucleus positives and no combined-F1 gain from additions~\cite{bdd}.
+
+Across eight detector variants, 59.7--68.3\% of unmatched original detections still fell inside an unmatched nuclear mask, failing only the 3-pixel center radius~\cite{bdd}. Among the 101 missed interior Dead nuclei under our translation-trained detector, however, only 3 and 5 contained such a point. Refining existing coordinates therefore rescues few Dead misses; recovery requires surfacing weak or absent peaks.

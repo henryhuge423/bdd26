@@ -1,0 +1,58 @@
+\begin{figure}[htbp]
+  \centering
+  \begingroup%
+\input{figures/style.tex}\unskip%
+\resizebox{.85\linewidth}{!}{%
+\begin{tikzpicture}[paper]
+\path (0,0) -- (432,0);
+\node[title] at (0,6) {A\quad Frozen detector};
+\node[title] at (147,6) {B\quad Candidate selection};
+\node[title] at (353,6) {C\quad Union};
+\draw[rule] (0,17)--(432,17);
+% One square per translation. Both axes run through -8, -4, 0 and 4 px.
+\foreach \y/\mode/\label/\cut in {44/0/Original/0.5,97/1/15 shifts/0.1}{
+  \foreach \i in {0,1,2,3}{
+    \foreach \j in {0,1,2,3}{
+      \pgfmathtruncatemacro{\marked}{(\i==2 && \j==2) ? 1-\mode : \mode}
+      \fill[fgRule!45] (2+9*\i,\y-17+9*\j) rectangle ++(7,7);
+      \ifnum\marked=1
+        \ifnum\mode=0 \fill[fgBlue] \else \fill[fgRed] \fi
+          (2+9*\i,\y-17+9*\j) rectangle ++(7,7);
+      \fi
+    }
+  }
+  \node[sub] at (81,\y-6) {\label};
+  \node at (81,\y+7) {Peaks $\geq\cut$};
+}
+\draw[flow] (114,44)--(142,44);
+\draw[flow] (114,97)--(137,97);
+\node[sub,anchor=west,text=fgBlue] at (148,38) {Keep every original point};
+\node[anchor=west] at (148,51) {Use native coordinates for $P_0$};
+\draw[flow,fgBlue] (280,44)--(347,44)--(347,57)--(366,57);
+\node[sub] at (181,91) {Map peaks back};
+\node at (181,104) {Group within 4 px};
+\draw[flow] (224,97)--(242,97);
+\node[sub,text=fgRed] at (292,84) {Score groups};
+\node at (292,97) {7 features, $q_j\geq\tau$};
+\node at (292,110) {$>4$ px from $P_0$};
+\draw[flow,fgRed] (334,97)--(347,97)--(347,82)--(366,82);
+\draw[fgSlate] (371,43) rectangle (425,96);
+\foreach \x/\y in {380/53,406/59,391/74,381/87,416/82}{
+  \fill[fgBlue] (\x,\y) circle[radius=2.5bp];
+}
+\foreach \x/\y in {397/53,411/73,398/87}{
+  \draw[fgRed,line width=1.7bp] (\x-3,\y)--(\x+3,\y) (\x,\y-3)--(\x,\y+3);
+}
+\node[sub] at (398,109) {Final set $S$};
+\draw[rule] (0,125)--(432,125);
+\node at (66,138) {Fit scorer on \textbf{120} images};
+\draw[flow] (129,138)--(151,138);
+\node at (215,138) {Set $\tau$ on \textbf{120} other images};
+\draw[flow] (278,138)--(300,138);
+\node at (369,138) {Evaluate on \textbf{522} images};
+\end{tikzpicture}}%
+\endgroup%
+  \caption{Multi-view retain-and-add selection~\cite{bdd}. Each square represents one offset in $\{-8,-4,0,4\}^2$: the upper branch keeps original points (blue dots), while the lower branch groups 15 shifted views and appends selected centers (orange crosses).}
+  \Description{Original and translated views follow parallel routes. The detector retains the original candidates and scores grouped peaks from the shifted views.}
+  \label{fig:3}
+\end{figure}

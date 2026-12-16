@@ -1,0 +1,41 @@
+\begin{figure}[htbp]
+  \centering
+  \begingroup%
+\input{figures/style.tex}\unskip%
+\resizebox{.85\linewidth}{!}{%
+\begin{tikzpicture}[paper]
+\path (0,0) -- (432,0);
+\node[title] at (0,6) {A\quad From tissue image to labeled masks};
+\draw[rule] (0,16)--(432,16);
+\node[tile] at (0,23) {\includegraphics[width=62bp]{figures/assets/patch-2076/image2076_input.png}};
+\node[tile] at (370,23) {\includegraphics[width=62bp]{figures/assets/patch-2076/image2076_instances.png}};
+\node[sub] at (31,94) {H\&E input};
+\node[sub] at (401,94) {Instances};
+\foreach \x/\map/\name in {103/foreground/Foreground,159/horizontal/Horizontal,215/vertical/Vertical,271/type/Classes}{
+  \node[tile] at (\x,30) {\includegraphics[width=48bp]{figures/assets/patch-2076/image2076_\map.png}};
+  \node at (\x+24,94) {\name};
+}
+\draw[flow] (65,54)--(99,54);
+\draw[flow] (322,54)--(367,54);
+\node[sub] at (82,42) {UNI};
+\node at (345,44) {Watershed};
+\node at (345,64) {Class vote};
+\draw[rule] (0,107)--(432,107);
+\node[title] at (0,119) {B\quad Neoplastic nuclei 18 and 20};
+\node[title] at (224,119) {C\quad Dead nucleus 28};
+\foreach \offset/\crop in {0/pair,224/dead}{
+  \foreach \x/\kind/\name in {0/reference/Reference,71/baseline/Masks,142/detector/Centers}{
+    \node at (\offset+\x+33,135) {\name};
+    \node[tile] at (\offset+\x,144) {\includegraphics[width=66bp]{figures/assets/patch-2076/\crop_\kind.png}};
+  }
+}
+\node at (104,221) {Mask IoU \textbf{0.905} and \textbf{0.788}};
+\node at (104,234) {Center 18 matched, center 20 missed};
+\node at (328,221) {Fragment IoU \textbf{0.374} and \textbf{0.288}};
+\node at (328,234) {Center score \textbf{0.439}, no match within 3 px};
+\end{tikzpicture}}%
+\endgroup%
+  \caption{Esophageal patch 2076, fold~1~\cite{bdd}. (A) CellViT-UNI predicts foreground, distance, and class maps to form labeled masks. (B) Nuclei~18 and~20 have separate masks, but only~18 has a matched center. (C) Both fragments of Dead nucleus~28 fall below 0.5 IoU (center score 0.439). Cyan outlines mark reference masks and cyan crosses mark predicted centers; red and blue fills indicate Neoplastic and Connective predictions.}
+  \Description{A tissue patch and its predicted masks, with detailed views of two adjacent neoplastic nuclei and one fragmented Dead nucleus.}
+  \label{fig:1}
+\end{figure}

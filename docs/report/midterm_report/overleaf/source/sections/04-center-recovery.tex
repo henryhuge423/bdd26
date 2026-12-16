@@ -1,71 +1,44 @@
-\clearpage
-\section{Recovering Centers from Shifted Images}
+\section{Multi-View Center Recovery}\label{sec:aim2}
 
-\subsection{How we selected additional centers}
+\subsection{Translation-trained detector and supplementary selection}\label{sec:aim2-method}
 
-We trained the detector for 130 epochs with random shifts of up to 16 pixels and then froze it~\cite{bdd}. AdamW used an effective batch size of 16 and initial learning rates of $3\times10^{-4}$ for the head and $10^{-5}$ for the last 12 UNI blocks. We projected the $1024\times16\times16$ grids from UNI blocks 6, 12, 18 and 24~\cite{uni} to 192 channels each and concatenated them. Three upsampling stages yielded a $64\times128\times128$ map. A convolution, bilinear interpolation and sigmoid produced center scores at $256\times256$ pixels. We used a focal loss~\cite{centernet} with $7\times7$ Gaussian targets (standard deviation 1 pixel).
+To reduce phase sensitivity to UNI's $16\times16$-pixel token grid, our translation-trained detector fine-tunes the last 12 UNI blocks under random integer image-and-center shifts of $-16$ to $+16$ pixels per axis, with white border padding matching brightfield slide background~\cite{bdd,uni}. Feature grids ($1024\times16\times16$) from blocks 6, 12, 18, and 24 are projected to 192 channels each, concatenated, and upsampled across three stages to $64\times128\times128$, followed by $1\times1$ convolution, bilinear upsampling to $256\times256$, and sigmoid activation to yield per-pixel probabilities $p_u$. Training runs 130 epochs with AdamW (effective batch 16; head and encoder learning rates $3\times10^{-4}$ and $10^{-5}$) and CenterNet focal loss~\cite{centernet} over $7\times7$ Gaussian targets $Y_u$ ($\sigma=1$ pixel), normalized by effective-batch object count $n_B$:
+\begin{equation}
+  L_{\text{center}} = -\frac{1}{\max(1,n_B)}\sum_{u}\Big[
+    \mathbf{1}_{Y_u=1}(1-p_u)^2\log p_u
+    + \mathbf{1}_{Y_u<1}(1-Y_u)^4 p_u^2\log(1-p_u)
+  \Big].
+  \label{eq:center}
+\end{equation}
+In Eq.~\eqref{eq:center}, exact centers ($Y_u=1$) are positives, while Gaussian neighbors ($0<Y_u<1$) down-weight nearby false-positive penalties.
 
-The original set $P_0$ contains up to 512 local maxima scoring at least 0.5 in $3\times3$ neighborhoods. Shifts change how nuclei align with the encoder grid and can reveal weak peaks (Figure~\ref{fig:3}).
+At inference, up to 512 local $3\times3$ maxima scoring $\ge 0.5$ in the unshifted image form $P_0$. To sample one $16\times16$ UNI tile period at 4-pixel stride, we also run the detector on the 15 nonzero translations in $\{-8,-4,0,4\}^2$ with reflected padding (Figure~\ref{fig:3}).
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=.94\linewidth]{figures/fig3.png}
-  \caption{The frozen detector processes one patch at 16 offsets. The lower branch selects additional centers while the upper branch preserves the original predictions~\cite{bdd}.}
-  \Description{Original and translated views follow parallel routes. The detector retains the original candidates and scores grouped peaks from the shifted views.}
-  \label{fig:3}
-\end{figure}
+\input{figures/03-shifted-views.tex}
 
-We tested the 15 nonzero offsets in $\{-8,-4,0,4\}^2$ pixels with reflected borders. We mapped peaks scoring at least 0.1 back to the image and grouped them within four pixels of the first qualifying group seed, in descending score order. Each supporting view contributed its strongest peak to the mean position $c_j$. The seven features were the logits of the maximum and mean scores, support among valid views, spatial dispersion, score standard deviation, maximum minus mean score and distance to $P_0$ capped at 32 pixels.
+Shifted peaks ($\ge 0.1$) are mapped back to native coordinates and clustered greedily in descending score order, joining the first group seeded within 4 pixels or starting a new one. Averaging the strongest peak per supporting view yields candidate center $c_j$. Seven features describe each group: logits of max and mean scores, fraction of in-bounds (\emph{valid}) views supporting it, RMS spatial spread, score standard deviation, max minus mean score, and Euclidean distance to $P_0$ capped at 32 pixels.
 
-Ridge logistic regression uses standardized features $\phi_j$, weights $w$, intercept $b$ and sigmoid $\sigma$. We add centers scoring at least $\tau$ whose distance $d$ to the nearest original point exceeds four pixels.
-
+Standardizing features on 120 detector-training images gives $\phi_j$. $L_2$-regularized logistic regression ($\lambda=1$), fit with groups matching a nucleus missed by $P_0$ as positives, scores each group as $q_j$ and appends candidates more than 4 pixels from $P_0$ with $q_j\ge\tau$:
 \begin{equation}
   q_j=\sigma(w^{\mathsf T}\phi_j+b),
   \qquad
-  S=P_0\cup\{c_j:d(c_j,P_0)>4,\ q_j\geq\tau\}.
+  S=P_0\cup\{c_j:d(c_j,P_0)>4,\ q_j\ge\tau\}.
   \label{eq:selection}
 \end{equation}
+On 120 disjoint detector-training images, maximizing combined all-class F1 subject to $\ge 80\%$ precision fixed $\tau=0.45$ and $0.40$. As a $4\times$ cheaper phase-grid control (\emph{four-view control}), we restrict shifts to $\{-8,0\}^2$ (original plus three views), recompute group features, and refit Eq.~\eqref{eq:selection} on the same 120/120 split (both seeds select $\tau=0.40$).
 
-On 120 training images, we fit the model to groups more than four pixels from $P_0$, labeling them by one-to-one matching against missed nuclei. On 120 separate training images, we maximized combined F1 (the harmonic mean of precision and recall) subject to at least 80\% precision. We fixed $\tau$ at 0.45 and 0.40 for seeds 19 and 1 before evaluating the 522 development images.
+\subsection{Center recovery results and the precision gap}\label{sec:aim2-results}
 
-\clearpage
-\subsection{Adding centers increased recall and reduced precision}
+Table~\ref{tab:5} compares five settings per frozen detector on the 522 development images, including \emph{Full replacement}, which omits distance to $P_0$, fits logistic regression on the first six features over all matched nuclei, and replaces $P_0$ outright.
 
-For each seed, we compared the same frozen detector on the same 522 images before and after adding candidates. Both runs initially matched 44 of 145 interior Dead nuclei. The added points recovered 53 more for seed 19 and 54 more for seed 1, with no previously matched nuclei lost (Table~\ref{tab:5}). Both gains exceeded our five-percentage-point target, and both lower confidence bounds were positive.
+\input{tables/05-center-recovery.tex}
 
-\begin{table}[htbp]
-  \caption{Arrows show the original predictions followed by the combined set~\cite{bdd}. Recall gains are in percentage points (pp). The 95\% intervals use 1,000 paired bootstrap samples of the 11 positive images, resampled within tissue for each seed. Precision counts predictions across all five classes.}
-  \label{tab:5}
-  \centering\small
-  \renewcommand{\arraystretch}{1.12}
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\linewidth}{@{}Ycc@{}}
-    \toprule
-    \textbf{Measure} & \textbf{Seed 19} & \textbf{Seed 1} \\
-    \midrule
-    Interior Dead matches, original $\rightarrow$ combined & 44$\rightarrow$97 & 44$\rightarrow$98 \\
-    Interior Dead point recall (\%) & 30.34$\rightarrow$66.90 & 30.34$\rightarrow$67.59 \\
-    Recall gain in pp (95\% interval) & 36.55 [30.77, 46.30] & 37.24 [30.22, 49.07] \\
-    Predicted points across all classes & 5,511$\rightarrow$11,028 & 5,325$\rightarrow$11,633 \\
-    Matched centers across all classes & 4,771$\rightarrow$7,896 & 4,600$\rightarrow$8,075 \\
-    All-class point recall (\%) & 38.95$\rightarrow$64.46 & 37.55$\rightarrow$65.92 \\
-    All-class point precision (\%) & 86.57$\rightarrow$71.60 & 86.38$\rightarrow$69.41 \\
-    Added points / new matches, all classes & 5,517 / 3,125 & 6,308 / 3,475 \\
-    Net new matches per added point (\%) & 56.64 & 55.09 \\
-    Previously matched nuclei lost & 0 & 0 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Retaining $P_0$ with 16 views raised interior Dead matches from 44 to 97 and 98 ($+53$ and $+54$) with zero original matches lost, versus 139 and 107 lost under full replacement. Interior Dead point recall rose by 36.55 pp (95\% CI 30.77--46.30) and 37.24 pp (30.22--49.07) across 1,000 paired, tissue-stratified bootstrap resamples of the 11 positive images per seed; lacking PanNuke patient IDs, these intervals reflect image sampling within tissues for the fixed models. Five lung and colon images contributed 40 of 53 and 42 of 54 added Dead matches. The four-view control matched \Result{A1} and \Result{A2} interior Dead centers at \Result{A3}\% and \Result{A4}\% precision; expanding to 16 views added 4 and 5 Dead matches and raised all-class precision by 4.05 and 2.81 pp (Table~\ref{tab:5}). Figure~\ref{fig:4} shows a recovered center (nucleus~9) and a remaining miss (nucleus~12) in colon patch~776.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=.96\linewidth]{figures/fig4.png}
-  \caption{Colon image 776, seed 19~\cite{bdd}. The crops show the annotated nuclei. An added point matched nucleus 9 at 2.24 pixels. The nearest point to nucleus 12 was still 17.32 pixels away, outside the three-pixel radius.}
-  \Description{Two annotated nuclei from the same colon patch illustrate a recovered center and a remaining miss.}
-  \label{fig:4}
-\end{figure}
+\input{figures/04-center-distances.tex}
 
-\FloatBarrier
-For seed 19, adding 5,517 points yielded 3,125 more matches and 2,392 more unmatched predictions. Figure~\ref{fig:4} shows a recovery and a remaining miss. Compared with a single view at a threshold of 0.2 (Figure~\ref{fig:2}B), our method matched four fewer Dead nuclei for seed 19 and one fewer for seed 1. All-class precision was about 5.6 and 2.9 percentage points higher, respectively.
+Against Aim~2 criteria, 16-view supplementation missed both precision targets (Table~\ref{tab:4}). Only 3,125 of 5,517 appended points (56.64\%) and 3,475 of 6,308 (55.09\%) matched a new nucleus, pulling all-class precision from 87.07\% and 84.79\% on the 120 selection images down to 71.60\% and 69.41\% on development images, missing both the 75\% floor and 2-pp drop limit (requiring 84.57\% and 84.38\% relative to single-view 0.5). This $\sim$15-pp gap arose because both 120-image calibration subsets came from the detector's 2,134-image training split, where peak scores exceed those on unseen development images.
 
-Both runs exceeded the 60\% target for interior Dead point recall. All-class precision reached 87.07\% and 84.79\% on the images used to select the cutoffs, but only 71.60\% and 69.41\% on the development set, below our 75\% target. Relative to the original points, precision dropped by 14.97 and 16.97 percentage points, exceeding the two-point limit. We will therefore use single-view centers for the first mask experiment and refine the selection of additional points separately.
+\input{tables/04-selection-criteria.tex}
+
+Although 16-view aggregation beats single-view 0.2 in precision (71.60\% and 69.41\% vs.\ 66.04\% and 66.50\%), it costs $16\times$ detector compute without meeting precision targets, whereas single-view 0.2 matches 101 and 99 interior Dead centers (4 and 1 more) at $1\times$ cost. We therefore pass single-view 0.2 points directly to PM-Net to test whether the decoder rejects excess queries itself.
