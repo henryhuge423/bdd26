@@ -1,6 +1,6 @@
 \section{Data and Evaluation Protocol}\label{sec:data}
 
-PanNuke provides 7,901 H\&E patches ($256\times256$ pixels) and 189,744 annotated nuclei across five classes (Neoplastic, Inflammatory, Connective, Dead, and Epithelial), including 2,908 Dead nuclei~\cite{bdd,pannuke}. A nucleus is \emph{interior} if its mask touches no patch border, and a \emph{positive image} contains at least one nucleus of the evaluated group (e.g., interior Dead). Throughout, paired values report independent training seeds 19 and 1 in that order.
+PanNuke provides 7,901 H\&E patches ($256\times256$ pixels) and 189,744 annotated nuclei across five classes (Neoplastic, Inflammatory, Connective, Dead, and Epithelial), including 2,908 Dead nuclei~\cite{pannuke}. A nucleus is \emph{interior} if its mask touches no patch border, and a \emph{positive image} contains at least one nucleus of the evaluated group (e.g., interior Dead). Throughout, paired values report independent training seeds 19 and 1 in that order.
 
 Table~\ref{tab:2} summarizes our three split protocols. Historical baselines use train/validation/test folds $1/2/3$, $2/1/3$, and $3/2/1$; because fold~3 is tested twice, Table~\ref{tab:1} counts unique test images. Center development stratifies fold~1 by tissue and interior-Dead presence into 2,134 training and 522 development images, whereas mask development trains on all 2,656 fold-1 images and evaluates on fold~2.
 
