@@ -23,7 +23,7 @@ Shifted peaks ($\ge 0.1$) map back to native coordinates and cluster greedily in
   S=P_0\cup\{c_j:d(c_j,P_0)>4,\ q_j\ge\tau\}.
   \label{eq:selection}
 \end{equation}
-On 120 disjoint training images, maximizing combined all-class F1 subject to $\ge 80\%$ precision fixed $\tau=0.45$ and $0.40$. A $4\times$ cheaper phase-grid control (\emph{four-view control}) restricts shifts to $\{-8,0\}^2$, recomputes group features, and refits Eq.~\eqref{eq:selection} on the same 120/120 split (both seeds select $\tau=0.40$).
+On 120 disjoint training images, maximizing combined all-class F1 subject to $\ge 80\%$ precision fixed $\tau=0.45$ and $0.40$. A four-view phase-grid control (four detector forward passes instead of 16) restricts shifts to $\{-8,0\}^2$, recomputes group features, and refits Eq.~\eqref{eq:selection} on the same 120/120 split (both seeds select $\tau=0.40$).
 
 \subsection{Center recovery results, precision gap, and pivot}\label{sec:aim2-results}
 
@@ -35,8 +35,8 @@ Retaining $P_0$ with 16 views raised interior Dead matches from 44 to 97 and 98 
 
 \input{figures/04-center-distances.tex}
 
-Against our Aim~2 criteria, 16-view supplementation met the recall gain and zero-loss targets but missed the precision floor (Table~\ref{tab:4}). Only 3,125 of 5,517 appended points (56.64\%) and 3,475 of 6,308 (55.09\%) matched a new nucleus, pulling all-class precision from 87.07\% and 84.79\% on the 120 selection images to 71.60\% and 69.41\% on development images---below both the 75\% floor and 2-pp drop limit (84.57\%/84.38\% required). This $\sim$15-pp gap arose because both 120-image calibration subsets came from the detector's 2,134-image training split, where peak scores exceed unseen development scores (on a 24-block fine-tuned detector, the same training-split fit added zero points because near-ceiling training recall left almost no missed-nucleus positives).
+Against our Aim~2 criteria, 16-view supplementation met recall and zero-loss targets but missed precision (Table~\ref{tab:4}). Only 3,125 of 5,517 appended points (56.64\%) and 3,475 of 6,308 (55.09\%) matched a new nucleus; on the same 522 development images, all-class precision fell from the original 86.57\%/86.38\% to 71.60\%/69.41\% ($-14.97$/$-16.97$ pp), missing both the 75\% floor and 2-pp limit (84.57\%/84.38\% required). Separately, precision dropped from 87.07\%/84.79\% on the 120 selection images to 71.60\%/69.41\% on development images, consistent with calibrating on detector-training images where peak scores are higher (a 24-block detector added zero points under the same fit), though an independent calibration split is needed to confirm the cause.
 
 \input{tables/04-selection-criteria.tex}
 
-Crucially, even if recalibrating $\tau$ on a clean validation split narrowed this gap, single-view cutoff 0.2 already matches slightly more interior Dead centers (101 and 99 vs.\ 97 and 98) at $1/16$ the detector compute (66.04\% and 66.50\% precision). Rather than spending $16\times$ compute to filter points externally, we pivot to single-view 0.2 initialization and test whether PM-Net's decoder rejects unmatched seeds using full spatial context.
+Even if a clean calibration split narrowed this precision gap, single-view cutoff 0.2 already matches slightly more interior Dead centers (101 and 99 vs.\ 97 and 98, at 66.04\%/66.50\% precision) using one detector forward pass per image instead of 16. Because detector pass counts exclude grouping, scoring, and mask decoding, we pivot to single-view 0.2 initialization and test whether PM-Net rejects unmatched seeds using spatial context.
