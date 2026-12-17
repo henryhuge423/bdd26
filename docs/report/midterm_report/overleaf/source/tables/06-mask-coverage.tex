@@ -1,11 +1,11 @@
 \begin{table}[htbp]
-  \caption{Single-view query capacity on 522 images. The bound equals $\sum_i\min(K_i,N_i)$ divided by 12,250 nuclei; coverage is the percentage of reference masks containing at least one point.}
+  \caption{Single-view query capacity without reserves ($r=0$) on 522 development images. Count bound is $\sum_i\min(K_i,N_i)/12{,}250$ (all classes); in-mask hit is the percentage of all reference masks containing $\ge 1$ predicted point.}
   \label{tab:6}
   \centering\footnotesize
   \setlength{\tabcolsep}{4pt}
   \begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
     \toprule
-    \textbf{Cutoff} & \textbf{Seed} & \textbf{Images with $K_i<N_i$} & \textbf{Max. matches} & \textbf{Bound (\%)} & \textbf{Coverage (\%)}\\
+    \textbf{Cutoff} & \textbf{Seed} & \textbf{Images with $K_i<N_i$} & \textbf{Max. matches} & \textbf{Count bound (\%)} & \textbf{In-mask hit (\%)}\\
     \midrule
     0.5 & 19 & 485 & 5,503 & 44.92 & 43.00\\
     0.5 & 1  & 487 & 5,314 & 43.38 & 41.56\\

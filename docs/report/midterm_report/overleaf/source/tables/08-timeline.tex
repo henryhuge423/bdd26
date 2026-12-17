@@ -1,16 +1,16 @@
 \begin{table}[htbp]
-  \caption{Project deliverable status, design pivots (top), and remaining six-week Aim~3 plan (bottom).}
+  \caption{Project deliverable status, design revisions (top), and remaining six-week Aim~3 plan (bottom).}
   \label{tab:8}
   \centering\footnotesize
   \renewcommand{\arraystretch}{1.0}
   \setlength{\tabcolsep}{3pt}
   \begin{tabularx}{\linewidth}{@{}llY@{}}
     \toprule
-    \textbf{Aim} & \textbf{Status} & \textbf{Key outcome or design pivot}\\
+    \textbf{Aim} & \textbf{Status} & \textbf{Key outcome or design revision}\\
     \midrule
-    Aim~1 & Completed & Tested relabeling, crop, and adapter recipes did not resolve misses; query attrition $\to$ spatial seeding.\\
+    Aim~1 & Completed & Tested relabeling, crop, and adapter modifications did not resolve misses; query attrition $\to$ spatial seeding.\\
     Aim~2 & Completed & 16-view screening doubled Dead recall; missed 75\% precision (16 detector passes) $\to$ cutoff 0.2.\\
-    Aim~3 & In progress & Capacity bounds done (78.6\% Dead coverage); PM-Net + $r$ reserves to be profiled/trained.\\
+    Aim~3 & In progress & $r=0$ count bound (95.9\%), Dead in-mask hit (78.6\%); PM-Net + $r$ reserves to be profiled/trained.\\
     \bottomrule
   \end{tabularx}
   \par\vspace{3pt}
@@ -18,8 +18,8 @@
     \toprule
     \textbf{Week} & \textbf{Task} & \textbf{Decision or deliverable}\\
     \midrule
-    1--2 & Audit fold-1 query counts. & Fix cutoff and reserve $r$ using coverage, precision, and time.\\
-    3 & Wire/profile both query arms. & Verify raw/final masks, false-seed suppression, memory, $2\times$ latency.\\
+    1--2 & Audit fold-1 query counts. & Fix cutoff and reserve $r$ using in-mask hit, precision, and time.\\
+    3 & Implement/profile both query arms. & Verify raw/final masks, recovered/false-seed fates, memory, $2\times$ latency.\\
     4--5 & Train PM-Net and control (2 seeds). & Compare fold-2 masks with matched CellViT-UNI by tissue/class.\\
     6 & Review errors and release results. & Deliver code, settings, paired estimates, and annotated cases.\\
     \bottomrule
